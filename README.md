@@ -13,6 +13,7 @@ npm install
 npm run dev        # http://localhost:5173/breachmap-au/
 npm run build      # type-check and build to dist/
 npm run preview    # serve the built site
+npm test           # run the tests (Node 22.18+)
 ```
 
 ## Project layout
@@ -39,6 +40,7 @@ npm run preview    # serve the built site
      "date_reported": "2026-12-14",
      "month": "2026-12",
      "organisation": "Example Pty Ltd",
+     "aliases": ["EPL"],
      "sector": "Retail",
      "attack_type": "Ransomware",
      "status": "Confirmed",
@@ -55,6 +57,7 @@ npm run preview    # serve the built site
    }
    ```
 
+   - `aliases` is optional: short or common names search should also find, such as `["NAB"]` for National Australia Bank. In the CSV, separate them with `; `.
    - `id` must be unique. `month` is the first 7 characters of `date_reported`.
    - `status` is `Confirmed`, `Claimed` or `Attempted`.
    - `state` is `NSW`, `VIC`, `QLD`, `WA`, `SA`, `TAS`, `ACT`, `NT`, `National` or `Unknown`.

@@ -5,6 +5,8 @@ export interface Incident {
   date_reported: string
   month: string
   organisation: string
+  /** Optional short or common names (e.g. "NAB") that search should also match. */
+  aliases?: string[]
   sector: string
   attack_type: string
   status: Status
@@ -61,7 +63,7 @@ export function matches(r: Incident, f: Filters): boolean {
     && (!f.type || r.attack_type === f.type)
     && (!f.month || r.month === f.month)
     && (!f.status || r.status === f.status)
-    && (!q || `${r.organisation} ${r.threat_actor}`.toLowerCase().includes(q))
+    && (!q || [r.organisation, ...(r.aliases ?? []), r.threat_actor].some(t => t.toLowerCase().includes(q)))
 }
 
 export const filterIncidents = (all: Incident[], f: Filters) => all.filter(r => matches(r, f))

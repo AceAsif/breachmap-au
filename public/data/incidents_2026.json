@@ -318,6 +318,9 @@
    "date_reported": "2026-04-30",
    "month": "2026-04",
    "organisation": "Australian Clinical Labs / SunDoctors",
+   "aliases": [
+    "ACL"
+   ],
    "sector": "Healthcare",
    "attack_type": "Third-party / supply chain",
    "status": "Confirmed",
@@ -489,6 +492,9 @@
    "date_reported": "2026-06-01",
    "month": "2026-06",
    "organisation": "Australian Computer Society",
+   "aliases": [
+    "ACS"
+   ],
    "sector": "Not-for-profit",
    "attack_type": "Data theft & extortion",
    "status": "Claimed",
@@ -527,6 +533,9 @@
    "date_reported": "2026-06-02",
    "month": "2026-06",
    "organisation": "Melbourne International Film Festival",
+   "aliases": [
+    "MIFF"
+   ],
    "sector": "Not-for-profit",
    "attack_type": "Third-party / supply chain",
    "status": "Confirmed",
@@ -565,6 +574,9 @@
    "date_reported": "2026-06-08",
    "month": "2026-06",
    "organisation": "University of Western Australia",
+   "aliases": [
+    "UWA"
+   ],
    "sector": "Education",
    "attack_type": "Unauthorised access",
    "status": "Confirmed",
@@ -698,6 +710,9 @@
    "date_reported": "2026-06-25",
    "month": "2026-06",
    "organisation": "NSW Rural Fire Service",
+   "aliases": [
+    "RFS"
+   ],
    "sector": "Government",
    "attack_type": "Third-party / supply chain",
    "status": "Confirmed",
@@ -2066,6 +2081,9 @@
    "date_reported": "2026-11-16",
    "month": "2026-11",
    "organisation": "Woolworths WISH gift cards",
+   "aliases": [
+    "Woolies"
+   ],
    "sector": "Retail",
    "attack_type": "Unauthorised access",
    "status": "Confirmed",
@@ -2522,6 +2540,9 @@
    "date_reported": "2026-12-04",
    "month": "2026-12",
    "organisation": "Woolworths Group (Everyday Rewards)",
+   "aliases": [
+    "Woolies"
+   ],
    "sector": "Retail",
    "attack_type": "Unauthorised access",
    "status": "Confirmed",
@@ -2674,6 +2695,9 @@
    "date_reported": "2026-12-08",
    "month": "2026-12",
    "organisation": "Australia Post",
+   "aliases": [
+    "AusPost"
+   ],
    "sector": "Transport & logistics",
    "attack_type": "Unauthorised access",
    "status": "Confirmed",
@@ -2731,6 +2755,9 @@
    "date_reported": "2026-12-09",
    "month": "2026-12",
    "organisation": "National Australia Bank",
+   "aliases": [
+    "NAB"
+   ],
    "sector": "Finance",
    "attack_type": "DDoS",
    "status": "Confirmed",
@@ -2959,6 +2986,9 @@
    "date_reported": "2026-12-11",
    "month": "2026-12",
    "organisation": "Attorney-General's Department",
+   "aliases": [
+    "AGD"
+   ],
    "sector": "Government",
    "attack_type": "Unauthorised access",
    "status": "Confirmed",
@@ -2997,6 +3027,9 @@
    "date_reported": "2026-12-11",
    "month": "2026-12",
    "organisation": "James Cook University",
+   "aliases": [
+    "JCU"
+   ],
    "sector": "Education",
    "attack_type": "Unauthorised access",
    "status": "Confirmed",
@@ -3073,6 +3106,9 @@
    "date_reported": "2026-12-11",
    "month": "2026-12",
    "organisation": "University of Sydney",
+   "aliases": [
+    "USyd"
+   ],
    "sector": "Education",
    "attack_type": "Unauthorised access",
    "status": "Confirmed",
@@ -3111,6 +3147,9 @@
    "date_reported": "2026-12-12",
    "month": "2026-12",
    "organisation": "QRIDA",
+   "aliases": [
+    "Queensland Rural and Industry Development Authority"
+   ],
    "sector": "Government",
    "attack_type": "Unauthorised access",
    "status": "Confirmed",
