@@ -1,0 +1,9 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import './themes/classic.css'
+import './themes/cyber.css'
+import './themes/terrain.css'
+import App from './App'
+
+createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)

@@ -1,0 +1,6 @@
+/* Classic: the light survey map. These are also the base values the other styles override. Follows the OS light/dark setting. */
+:root{color-scheme:light dark;
+--sea:light-dark(#bfe3ee,#0d1c24);--land:light-dark(#fbfbf2,#1b2d36);--edge:light-dark(#a8551b,#c98a55);
+--ink:light-dark(#13242e,#e8f0f2);--soft:light-dark(#46596a,#a9bcc4);--pin:light-dark(#d6127e,#ff4fae);--pin2:light-dark(#8a4fb0,#c79be6);
+--panel:light-dark(#ffffff,#13252e);--line:light-dark(#d5dde0,#2c434e);--bg:light-dark(#f3f6f2,#0a161c);--chip:light-dark(#eef3f4,#1d323c);
+--head:var(--ink);--headink:var(--bg);--herobg:var(--sea);--hfont:Overpass,system-ui,sans-serif;--lfont:Overpass,sans-serif}

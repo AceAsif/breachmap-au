@@ -1,0 +1,35 @@
+import { MONTHS, STATES, type Filters as F, type Incident, uniq } from '../lib/data'
+
+interface Props {
+  all: Incident[]
+  filters: F
+  shown: number
+  onChange: (patch: Partial<F>) => void
+  onReset: () => void
+}
+
+export default function Filters({ all, filters, shown, onChange, onReset }: Props) {
+  const select = (id: string, label: string, key: keyof F, allLabel: string, opts: [string, string][]) => (
+    <label htmlFor={id}>{label}
+      <select id={id} value={filters[key]} onChange={e => onChange({ [key]: e.target.value })}>
+        <option value="">{allLabel}</option>
+        {opts.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
+      </select>
+    </label>
+  )
+  const pairs = (vals: string[]) => vals.map(v => [v, v] as [string, string])
+  return (
+    <div className="filters" id="map-view"><div className="wrap">
+      {select('fState', 'State', 'state', 'All states', pairs(STATES))}
+      {select('fSector', 'Sector', 'sector', 'All sectors', pairs(uniq(all, 'sector')))}
+      {select('fType', 'Attack type', 'type', 'All types', pairs(uniq(all, 'attack_type')))}
+      {select('fMonth', 'Month', 'month', 'All of 2026', MONTHS.map((m, i) => [`2026-${String(i + 1).padStart(2, '0')}`, `${m} 2026`]))}
+      {select('fStatus', 'Status', 'status', 'All', pairs(uniq(all, 'status')))}
+      <label htmlFor="fQ">Search
+        <input type="search" id="fQ" placeholder="Organisation or group" value={filters.q} onChange={e => onChange({ q: e.target.value })} />
+      </label>
+      <button className="btn" type="button" onClick={onReset}>Clear filters</button>
+      <span className="count" aria-live="polite">{shown} of {all.length} incidents</span>
+    </div></div>
+  )
+}

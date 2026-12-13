@@ -1,0 +1,67 @@
+import { fmtDate, fmtN, hasPlace, safeUrl, type Incident } from '../lib/data'
+
+function IncidentView({ r }: { r: Incident }) {
+  const link = safeUrl(r.source_url)
+  const where = !hasPlace(r)
+    ? (r.state === 'National' ? 'Nationwide' : 'No place found')
+    : `${r.place}, ${r.state}${r.location_basis === 'hq' ? ' (head office)' : ''}`
+  return (
+    <>
+      <span className="when">Reported {fmtDate(r.date_reported)}</span>
+      <h2>{r.organisation}</h2>
+      <div className="tags">
+        <span className={`tag st-${r.status}`}>{r.status}</span>
+        <span className="tag">{r.attack_type}</span>
+        <span className="tag">{r.sector}</span>
+      </div>
+      <p>{r.summary}</p>
+      <dl>
+        <dt>Where</dt><dd>{where}</dd>
+        <dt>Affected</dt><dd>{r.affected_text || 'Not stated'}</dd>
+        {r.threat_actor && <><dt>Group</dt><dd>{r.threat_actor}</dd></>}
+      </dl>
+      {link
+        ? <a className="src" href={link.href} target="_blank" rel="noopener noreferrer">Read the source on {link.hostname.replace(/^www\./, '')}</a>
+        : <p className="when">Source: {r.source_url}</p>}
+    </>
+  )
+}
+
+interface Props {
+  list: Incident[]
+  place: { name: string; items: Incident[] } | null
+  selected: Incident | null
+  onSelect: (id: string) => void
+}
+
+export default function DetailPanel({ list, place, selected, onSelect }: Props) {
+  const item = (i: Incident, sub: string, current = false) => (
+    <li key={i.id}>
+      <button type="button" aria-current={current || undefined} onClick={() => onSelect(i.id)}>
+        {i.organisation}<small>{sub}</small>
+      </button>
+    </li>
+  )
+  if (place) {
+    const items = [...place.items].sort((a, b) => b.date_reported.localeCompare(a.date_reported))
+    const r = items.find(i => i.id === selected?.id) ?? items[0]
+    return (
+      <aside className="detail" aria-live="polite">
+        {r && <IncidentView r={r} />}
+        <h3>{place.name}: {items.length} incident{items.length === 1 ? '' : 's'}</h3>
+        <ul className="placelist">{items.map(i => item(i, `${fmtDate(i.date_reported)} · ${i.attack_type}`, i.id === r?.id))}</ul>
+      </aside>
+    )
+  }
+  if (selected) return <aside className="detail" aria-live="polite"><IncidentView r={selected} /></aside>
+  const top = list.filter(i => i.affected_count).sort((a, b) => b.affected_count! - a.affected_count!).slice(0, 5)
+  return (
+    <aside className="detail" aria-live="polite">
+      <p className="when">Pick a pin, a bar or a row to see the details.</p>
+      <h2>Biggest breaches in this view</h2>
+      {top.length
+        ? <ul className="placelist">{top.map(i => item(i, `${fmtN(i.affected_count)} affected · ${fmtDate(i.date_reported)}`))}</ul>
+        : <p className="when">No incident in this view has a published number of people affected.</p>}
+    </aside>
+  )
+}

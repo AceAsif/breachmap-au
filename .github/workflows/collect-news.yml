@@ -1,0 +1,34 @@
+name: Collect news candidates
+
+on:
+  schedule:
+    - cron: '0 21 * * 0' # weekly, Monday 7-8am in Sydney
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/collect_news.py --self-test
+      - run: python scripts/collect_news.py
+      # The PR may only touch the review file; the incident data is edited by hand.
+      - run: git diff --exit-code -- public/data/incidents_2026.json
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          add-paths: data/candidates.json
+          branch: news-candidates
+          delete-branch: true
+          commit-message: Update news candidates for review
+          title: News candidates for review
+          body: |
+            New possible Australian cyber incident stories from ABC News, iTnews and Cyber Daily.
+
+            Check each one, then add confirmed incidents to `public/data/incidents_2026.json` by hand (see README). This PR only changes `data/candidates.json`.

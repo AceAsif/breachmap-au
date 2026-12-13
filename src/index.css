@@ -1,0 +1,105 @@
+/* Layout shared by all three map styles. Colours and fonts come from src/themes/. */
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--pin)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+header.top{background:var(--head);color:var(--headink)}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;min-height:60px}
+.logo{font-weight:800;font-size:20px;display:flex;gap:10px;align-items:center;color:var(--headink);text-decoration:none;font-family:var(--hfont)}
+.logo svg{flex:none}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{color:var(--headink);opacity:.85;text-decoration:none;padding:10px 12px;border-radius:8px}
+nav a:hover,nav a:focus-visible{opacity:1;background:color-mix(in srgb,var(--headink) 14%,transparent)}
+.looks{display:flex;gap:2px;background:color-mix(in srgb,var(--headink) 12%,transparent);padding:3px;border-radius:10px}
+.looks button{min-height:38px;padding:4px 12px;border:0;border-radius:8px;background:none;color:var(--headink);font-size:14px;font-weight:600}
+.looks button[aria-pressed=true]{background:var(--pin);color:#fff}
+.hero{background:var(--herobg);border-bottom:1px solid var(--line)}
+.hero .wrap{padding-block:28px 20px}
+h1,h2,h3,.fig b{font-family:var(--hfont)}
+.when,.count,.mbar .m,.tag,#map .slab,#map .scount{font-family:var(--lfont)}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:0 0 10px;font-weight:800;max-width:24ch}
+.lede{color:var(--soft);margin:0 0 18px;max-width:70ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.fig{background:var(--panel);border-radius:12px;padding:12px 14px}
+.fig b{display:block;font-size:30px;line-height:1.1;font-weight:800}
+.fig span{color:var(--soft);font-size:14px}
+.fig.hot b{color:var(--pin)}
+.filters{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.filters .wrap{display:flex;flex-wrap:wrap;gap:8px;padding-block:10px;align-items:center}
+.filters label{font-size:13px;color:var(--soft);display:flex;flex-direction:column;gap:2px}
+select,input[type=search]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+input[type=search]{width:min(240px,100%)}
+button{font:inherit;cursor:pointer}
+.btn{min-height:44px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+:focus-visible{outline:3px solid var(--pin);outline-offset:2px}
+.count{margin-left:auto;font-size:14px;color:var(--soft)}
+.main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;padding-block:20px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.mapbox{background:var(--sea);border-radius:16px;position:relative;overflow:hidden}
+#map{display:block;width:100%;height:auto}
+/* The land is stroked at double width, then a fill-only copy covers the inner half, so only the coast keeps a solid line. */
+#map .land{fill:var(--land);stroke:var(--edge);stroke-width:2.8}
+#map .landtop{fill:var(--land);stroke:none}
+#map .border{fill:none;stroke:var(--edge);stroke-width:.9;stroke-dasharray:5 4;opacity:.75}
+#map .slab{font:600 15px Overpass,sans-serif;fill:var(--soft)}
+#map .scount{font:800 13px Overpass,sans-serif;fill:var(--edge)}
+#map .pin{fill:var(--pin);fill-opacity:.78;stroke:var(--panel);stroke-width:1.5;cursor:pointer}
+#map .pin.claim{fill:var(--pin2)}
+#map .pin:hover,#map .pin:focus{fill-opacity:1;stroke:var(--ink);stroke-width:2.5;outline:none}
+#map .pin.sel{fill-opacity:1;stroke:var(--ink);stroke-width:3}
+#map .plab{font:800 12px Overpass,sans-serif;fill:var(--ink);pointer-events:none}
+#map .natbox{fill:var(--panel);stroke:var(--edge);cursor:pointer}
+#map .natbox:hover,#map .natbox:focus{stroke:var(--ink);stroke-width:2;outline:none}
+#map .nattext{font:600 13px Overpass,sans-serif;fill:var(--ink);pointer-events:none}
+#map .nattext.n{font-weight:800;fill:var(--pin)}
+#map :is(.ocean,.grid,.grat,.rings,.shelf,.veg,.relief,.hud,.compass,.ring){display:none;pointer-events:none}
+.sweep{display:none}
+.legend{z-index:2;position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--ink);display:flex;gap:14px;flex-wrap:wrap;background:color-mix(in srgb,var(--panel) 85%,transparent);padding:6px 10px;border-radius:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px;background:var(--pin)}
+.legend i.c{background:var(--pin2)}
+.loading{padding:40px;color:var(--soft)}
+aside.detail{background:var(--panel);border-radius:16px;padding:18px 20px;border:1px solid var(--line);align-self:start}
+.detail h2{font-size:24px;line-height:1.15;margin:4px 0 8px}
+.detail .when{color:var(--soft);font-size:14px}
+.detail h3{margin-top:18px;font-size:17px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tag{background:var(--chip);border-radius:99px;padding:2px 10px;font-size:13px}
+.tag.st-Claimed,.tag.st-Attempted{background:color-mix(in srgb,var(--pin2) 22%,transparent)}
+.tag.st-Confirmed{background:color-mix(in srgb,var(--pin) 18%,transparent)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:12px 0;font-size:15px}
+dt{color:var(--soft)}dd{margin:0}
+.src{display:inline-flex;align-items:center;min-height:44px;font-weight:600;overflow-wrap:anywhere}
+.placelist{list-style:none;padding:0;margin:8px 0 0;max-height:280px;overflow:auto;border-top:1px solid var(--line)}
+.placelist button{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 2px;color:var(--ink);min-height:44px}
+.placelist button:hover,.placelist button[aria-current=true]{background:var(--chip)}
+.placelist small{color:var(--soft);display:block}
+h3{font-size:22px;margin:0 0 12px;line-height:1.15}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;padding-block:8px 20px}
+.card{background:var(--panel);border-radius:16px;padding:16px 18px;border:1px solid var(--line)}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:170px}
+.mbar{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;background:none;border:0;padding:0;color:var(--ink);gap:2px}
+.mbar .b{width:100%;background:var(--edge);border-radius:4px 4px 0 0;min-height:2px}
+.mbar.on .b{background:var(--pin)}
+.mbar .n{font-size:13px;font-weight:800}
+.mbar .m{font-size:13px;color:var(--soft)}
+.hb{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:14px;margin:5px 0;width:100%;background:none;border:0;color:var(--ink);text-align:left;padding:2px 0;min-height:32px}
+.hb .t{height:14px;background:var(--edge);border-radius:4px}
+.hb.on .t{background:var(--pin)}
+.hb .v{font-weight:800;text-align:right}
+.tablewrap{overflow-x:auto;background:var(--panel);border-radius:16px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th button{background:none;border:0;color:var(--soft);font-weight:600;padding:0;min-height:32px}
+th.num,td.num{text-align:right;white-space:nowrap}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr.sel{background:var(--chip)}
+.more{display:flex;justify-content:center;padding:12px}
+footer{background:var(--head);color:var(--headink);margin-top:28px}
+footer .wrap{padding-block:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;font-size:15px}
+footer a{color:var(--headink)}
+footer h4{margin:0 0 6px;font-size:16px}
+footer p{margin:0 0 8px;opacity:.85}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.pin{transition:fill-opacity .15s}}
+.rowbtn{background:none;border:0;padding:0;color:inherit;text-align:left}

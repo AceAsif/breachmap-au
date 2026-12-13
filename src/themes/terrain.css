@@ -1,0 +1,17 @@
+/* Terrain: ocean shelf, desert land, green coastal fringe and shaded relief. */
+:root[data-look=terrain]{color-scheme:light;--sea:#1d5b86;--land:#c9a36b;--edge:#7a4f25;--ink:#1f2a22;--soft:#56635b;--pin:#d9232a;--pin2:#6f45c9;--panel:#fffdf7;--line:#ddd5c4;--bg:#f0ede4;--chip:#ece5d3;--head:#22301f;--headink:#f6f2e6;--herobg:linear-gradient(180deg,#d7e7ee,#f0ede4);--hfont:'Source Serif 4',Georgia,serif}
+:root[data-look=terrain] .mapbox{box-shadow:0 12px 30px -14px #0d3556}
+:root[data-look=terrain] #map .ocean{display:inline;fill:url(#gOcean)}
+:root[data-look=terrain] #map .grat{display:inline;fill:none;stroke:#fff;stroke-opacity:.18;stroke-width:.8}
+:root[data-look=terrain] #map .shelf.s1{display:inline;fill:none;stroke:#5fa9d0;stroke-opacity:.45;stroke-width:26;stroke-linejoin:round}
+:root[data-look=terrain] #map .shelf.s2{display:inline;fill:none;stroke:#9ccfe6;stroke-opacity:.55;stroke-width:10;stroke-linejoin:round}
+:root[data-look=terrain] #map .land{stroke:#f3e7c9;stroke-width:2.4}
+:root[data-look=terrain] #map .veg{display:inline;stroke:none}
+:root[data-look=terrain] #map .ve{fill:url(#gEast)}
+:root[data-look=terrain] #map .vn{fill:url(#gNorth)}
+:root[data-look=terrain] #map .relief{display:inline;fill:#000;filter:url(#fRelief);mix-blend-mode:multiply;opacity:.4}
+:root[data-look=terrain] #map .border{stroke:#fff6df;opacity:.75}
+:root[data-look=terrain] #map :is(.slab,.scount){fill:#fff;paint-order:stroke;stroke:#3b2a18;stroke-width:3px;stroke-opacity:.65;font-family:var(--hfont)}
+:root[data-look=terrain] #map .compass{display:inline;fill:#fff;font:700 15px var(--hfont)}
+:root[data-look=terrain] #map .pin{stroke:#fff;stroke-width:2;fill-opacity:.92}
+:root[data-look=terrain] #map .plab{fill:#fff}

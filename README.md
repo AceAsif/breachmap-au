@@ -1,0 +1,92 @@
+# BreachMap AU
+
+A static website that maps cyber incidents reported against Australian organisations in 2026. Filter by state, sector, attack type, month, status or name; click a pin, bar or row to read the incident and open its source. Three map styles: **Cyber** (default), **Terrain** and **Classic**.
+
+Built with React, Vite, TypeScript and d3-geo. No server: the site reads JSON files at load time.
+
+## Run it
+
+Needs Node 20.19+ (22 recommended).
+
+```sh
+npm install
+npm run dev        # http://localhost:5173/breachmap-au/
+npm run build      # type-check and build to dist/
+npm run preview    # serve the built site
+```
+
+## Project layout
+
+| Path | What it is |
+|------|------------|
+| `public/data/incidents_2026.json` | The incident data the site shows |
+| `public/data/au-states.geojson` | State boundaries from [Natural Earth](https://www.naturalearthdata.com/) 1:50m admin-1 (public domain) |
+| `data/incidents_2026.csv` | The same data as CSV, for spreadsheets (not read by the site) |
+| `data/candidates.json` | Stories found by the news collector, waiting for review (not read by the site) |
+| `docs/design/mockup.html` | The design reference; open it in a browser |
+| `src/lib/data.ts` | Loading, filtering and formatting |
+| `src/components/` | `Map`, `StyleSwitch`, `Filters`, `DetailPanel`, `Charts`, `IncidentTable` |
+| `src/themes/` | `cyber.css`, `terrain.css`, `classic.css` |
+| `scripts/collect_news.py` | Weekly RSS collector |
+
+## Add an incident
+
+1. Open `public/data/incidents_2026.json` and add an object to `incidents`:
+
+   ```json
+   {
+     "id": "AU26-167",
+     "date_reported": "2026-12-14",
+     "month": "2026-12",
+     "organisation": "Example Pty Ltd",
+     "sector": "Retail",
+     "attack_type": "Ransomware",
+     "status": "Confirmed",
+     "state": "NSW",
+     "place": "Sydney",
+     "location_basis": "reported",
+     "lat": -33.87,
+     "lon": 151.21,
+     "affected_count": null,
+     "affected_text": "Not stated",
+     "threat_actor": "",
+     "summary": "One or two sentences on what happened.",
+     "source_url": "https://..."
+   }
+   ```
+
+   - `id` must be unique. `month` is the first 7 characters of `date_reported`.
+   - `status` is `Confirmed`, `Claimed` or `Attempted`.
+   - `state` is `NSW`, `VIC`, `QLD`, `WA`, `SA`, `TAS`, `ACT`, `NT`, `National` or `Unknown`.
+   - `location_basis` is `reported` (place named in the news), `hq` (head office), `national` or `unknown`.
+   - If there is no place, set `lat` and `lon` to `null`. The incident then goes in the "Nationwide or no place found" box instead of on the map.
+   - `source_url` must be an `http(s)` link. Every incident needs one.
+   - Use the existing `sector` and `attack_type` names where you can; a new name adds a new filter option.
+2. Add the same row to `data/incidents_2026.csv` so the two stay in step.
+3. Run `npm run build` to check, then commit.
+
+### From the news collector
+
+Every Monday the `Collect news candidates` workflow runs `scripts/collect_news.py`. It reads RSS from ABC News, iTnews and Cyber Daily, keeps stories that look like Australian cyber incidents and are not already in the data, and opens a pull request that changes only `data/candidates.json`. Review the stories and copy real incidents into the data by hand as above. The script never edits `incidents_2026.json`.
+
+Run it locally with `python scripts/collect_news.py` (Python 3.10+, no packages needed). `python scripts/collect_news.py --self-test` runs offline checks.
+
+For the workflow to open pull requests, turn on **Settings > Actions > General > Allow GitHub Actions to create and approve pull requests**.
+
+## Change the default map style
+
+Edit `DEFAULT_LOOK` in `src/components/StyleSwitch.tsx` (`'cyber'`, `'terrain'` or `'classic'`), and the matching `data-look` attribute on `<html>` in `index.html` so the first paint matches. A visitor's own choice is saved in `localStorage` (`bm-look`) and wins over the default.
+
+Colours, fonts and effects for each style live in `src/themes/`. The pulse and scan sweep only run when the visitor has not asked for reduced motion.
+
+## Deploy to GitHub Pages
+
+1. Create a GitHub repository named `breachmap-au` and push `main`. (The Vite `base` in `vite.config.ts` is `/breachmap-au/`; change it if the repository has another name.)
+2. In the repository, open **Settings > Pages** and set **Source** to **GitHub Actions**.
+3. Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it at `https://<your-user>.github.io/breachmap-au/`. You can also run it by hand from the Actions tab.
+
+## Data notes
+
+- `date_reported` is when the incident was disclosed or first reported, not always when it happened.
+- "Claimed" means only the attackers say it happened; "Attempted" means the attack failed.
+- `affected_count` is the best single figure found, blank when none was published.
