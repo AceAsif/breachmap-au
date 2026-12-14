@@ -88,6 +88,40 @@ export function fmtN(n: number | null) {
   return n.toLocaleString('en-AU')
 }
 
+const SCALE: Record<string, number> = { thousand: 1e3, k: 1e3, million: 1e6, m: 1e6, billion: 1e9, bn: 1e9 }
+const QUALIFIER = String.raw`(?:(up to|about|around|approximately|nearly|almost|more than|over|under|at least)\s+)?`
+const NUMBER = String.raw`(?<![\d.,])(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?|a(?=\s+(?:thousand|million|billion)))`
+const UNIT = String.raw`(?:\s*(thousand|million|billion)\b|(k|m|bn)\b)?`
+// Numbers that are not people or records: sizes, percentages, dates and things like clinics or documents.
+const NOT_PEOPLE = /^(?:\s*%|\s*[gtm]b\b|(?:\s+[\w-]+)?\s+(?:documents?|files?|lines?|clinics?|schools?|repositories)\b|\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b)/i
+
+/**
+ * Reads a people-affected figure from free text, e.g. "up to 14 million customers" -> 14,000,000.
+ * Returns the largest figure in the text and the words it was written with, or null if there is none.
+ */
+export function parseAffected(text: string): { value: number; label: string } | null {
+  let best: { value: number; label: string } | null = null
+  for (const m of text.matchAll(new RegExp(QUALIFIER + NUMBER + UNIT, 'gi'))) {
+    const [phrase, , num, word, short] = m
+    const scale = SCALE[(word ?? short ?? '').toLowerCase()] ?? 1
+    if (NOT_PEOPLE.test(text.slice(m.index + phrase.length))) continue
+    if (scale === 1 && /^(19|20)\d\d$/.test(num)) continue // a year, not a count
+    const value = (num.toLowerCase() === 'a' ? 1 : Number(num.replace(/,/g, ''))) * scale
+    if (!best || value > best.value) best = { value, label: phrase.trim() }
+  }
+  return best
+}
+
+/** The number used to rank incidents by size: the exact count, else the figure in the text. */
+export const affectedValue = (r: Incident) => r.affected_count ?? parseAffected(r.affected_text)?.value ?? null
+
+/** How to show that number: the exact count, or the original wording (e.g. "up to 14 million"). */
+export const affectedLabel = (r: Incident) => (r.affected_count != null ? fmtN(r.affected_count) : parseAffected(r.affected_text)?.label ?? '')
+
+/** Incidents with a known size, largest first. */
+export const bySize = (list: Incident[]) =>
+  list.filter(r => affectedValue(r) != null).sort((a, b) => affectedValue(b)! - affectedValue(a)!)
+
 /** Only http(s) links are rendered as links; anything else (e.g. javascript:) is dropped. */
 export function safeUrl(u: string): URL | null {
   try {

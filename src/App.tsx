@@ -6,17 +6,18 @@ import Filters from './components/Filters'
 import IncidentTable from './components/IncidentTable'
 import MapView, { groupPins, makeProjection, NAT, placeKey } from './components/Map'
 import StyleSwitch from './components/StyleSwitch'
-import { countBy, type Dataset, type Filters as F, filterIncidents, fmtDate, fmtN, type Incident, loadIncidents, loadJSON, MONTHS, NO_FILTERS } from './lib/data'
+import { affectedLabel, bySize, countBy, type Dataset, type Filters as F, filterIncidents, fmtDate, type Incident, loadIncidents, loadJSON, MONTHS, NO_FILTERS } from './lib/data'
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
 function Stats({ all }: { all: Incident[] }) {
   const [worst, worstN] = countBy(all, 'month')[0] ?? ['', 0]
-  const biggest = all.filter(r => r.affected_count).sort((a, b) => b.affected_count! - a.affected_count!)[0]
+  const biggest = bySize(all)[0]
+  const big = biggest && affectedLabel(biggest)
   const figs: [string, string, boolean][] = [
     [String(all.length), 'incidents reported since 1 January', false],
     [String(worstN), `in ${worst ? MONTHS[+worst.slice(5) - 1] : '-'}, the worst month`, true],
-    ...(biggest ? [[fmtN(biggest.affected_count), `${biggest.organisation.split(' (')[0]}, the biggest breach`, false] as [string, string, boolean]] : []),
+    ...(biggest ? [[big[0].toUpperCase() + big.slice(1), `${biggest.organisation.split(' (')[0]}, the biggest breach`, false] as [string, string, boolean]] : []),
     [String(all.filter(r => r.status === 'Confirmed').length), 'confirmed by the organisation', false],
     [String(all.filter(r => r.attack_type === 'Ransomware').length), 'ransomware attacks or claims', false],
   ]
