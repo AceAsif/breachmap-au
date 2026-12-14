@@ -1,0 +1,161 @@
+{
+  "note": "Possible incidents for review. Not shown on the site. Copy checked ones into public/data/incidents_2026.json by hand. already_on_site lists site incidents the story names: usually a follow-up to update, not a new incident.",
+  "updated": "2026-12-14T10:22:57+00:00",
+  "feed_errors": [],
+  "candidates": [
+    {
+      "id": "e6ed061551b0",
+      "title": "Fruit piles up at Perth's biggest market as Woolworths hack bites",
+      "url": "https://www.abc.net.au/news/2026-12-14/woolworths-cyber-hack-wa-fresh-produce-growers-impacted/107496642",
+      "published": "2026-12-14",
+      "feed": "ABC News",
+      "summary": "The Woolworths hack has left some fruits in oversupply, as the ripple effects of the cyber attack are keenly felt by fresh produce growers.",
+      "keywords": [
+        "cyber attack"
+      ],
+      "mentions_australia": true,
+      "already_on_site": [
+        "AU26-133 Woolworths"
+      ]
+    },
+    {
+      "id": "d00b12a4d497",
+      "title": "Woolworths takes initial $180m hit from cyber attacks",
+      "url": "https://www.itnews.com.au/news/woolworths-takes-initial-180m-hit-from-cyber-attacks-631086?utm_source=feed&utm_medium=rss&utm_campaign=iTnews+",
+      "published": "2026-12-14",
+      "feed": "iTnews",
+      "summary": "As ecommerce operations remain offline.",
+      "keywords": [
+        "cyber attack"
+      ],
+      "mentions_australia": false,
+      "already_on_site": [
+        "AU26-133 Woolworths"
+      ]
+    },
+    {
+      "id": "c4171a76ea41",
+      "title": "Exclusive: Hacker behind Woolworths breach offers Australia Post data for sale on hacking forum",
+      "url": "https://www.cyberdaily.au/security/14576-exclusive-hacker-behind-woolworths-breach-offers-australia-post-data-for-sale-on-hacking-forum",
+      "published": "2026-12-14",
+      "feed": "Cyber Daily",
+      "summary": "Hacker claims to have more than 6 million unique emails and more than 3 million “complete person records”; data priced at US$15,000.",
+      "keywords": [
+        "hacker",
+        "hacking"
+      ],
+      "mentions_australia": true,
+      "already_on_site": [
+        "AU26-133 Woolworths",
+        "AU26-141 Australia Post"
+      ]
+    },
+    {
+      "id": "b34e181339b5",
+      "title": "Monash IVF treatment records published to dark web",
+      "url": "https://www.cyberdaily.au/security/14574-monash-ivf-treatment-records-published-to-darkweb",
+      "published": "2026-12-13",
+      "feed": "Cyber Daily",
+      "summary": "Aussie fertility specialist Monash IVF calls the publication of records “a deeply personal violation of our patient’s privacy” after donor, partner, and patient data were published to a leak site.",
+      "keywords": [
+        "dark web",
+        "leak site"
+      ],
+      "mentions_australia": false,
+      "already_on_site": [
+        "AU26-127 Monash IVF"
+      ]
+    },
+    {
+      "id": "1cc1b29e536d",
+      "title": "David Jones customer information system breached",
+      "url": "https://www.itnews.com.au/news/david-jones-customer-information-system-breached-631063?utm_source=feed&utm_medium=rss&utm_campaign=iTnews+",
+      "published": "2026-12-11",
+      "feed": "iTnews",
+      "summary": "Joins retail casualty list in wave of cyberattacks.",
+      "keywords": [
+        "cyberattack"
+      ],
+      "mentions_australia": false,
+      "already_on_site": [
+        "AU26-157 David Jones"
+      ]
+    },
+    {
+      "id": "9d0c27f0e0d8",
+      "title": "Hacked! Qld’s Department of Justice becomes latest cyber attack victim",
+      "url": "https://www.cyberdaily.au/security/14572-hacked-queensland-s-department-of-justice-becomes-latest-cyber-attack-victim",
+      "published": "2026-12-11",
+      "feed": "Cyber Daily",
+      "summary": "The Queensland DOJ has fallen victim to an apparent phishing attack, with the state Premier due to call a meeting of the Queensland government security cabinet.",
+      "keywords": [
+        "cyber attack",
+        "hacked",
+        "phishing"
+      ],
+      "mentions_australia": true,
+      "already_on_site": []
+    },
+    {
+      "id": "ceb103eb1954",
+      "title": "Federal A-G’s Department hit by cyber attack",
+      "url": "https://www.cyberdaily.au/security/14568-federal-a-g-s-department-hit-by-cyber-attack",
+      "published": "2026-12-11",
+      "feed": "Cyber Daily",
+      "summary": "The Attorney-General’s Department is responding to a cyber incident, which it says involved unauthorised access to personal information held within its Family Dispute Resolution (FDR) Register.",
+      "keywords": [
+        "cyber attack",
+        "cyber incident",
+        "unauthorised access"
+      ],
+      "mentions_australia": false,
+      "already_on_site": [
+        "AU26-156 Attorney-General's Department"
+      ]
+    },
+    {
+      "id": "3ec7b33da5d6",
+      "title": "Act now! Aussie cyber agency issues critical alert warning about fake IT support calls",
+      "url": "https://www.cyberdaily.au/security/14567-act-now-aussie-cyber-agency-issues-critical-alert-warning-of-fake-it-support-calls",
+      "published": "2026-12-11",
+      "feed": "Cyber Daily",
+      "summary": "The ACSC has said that despite the rise of AI-automated cyber attacks, social engineering remains one of the most effective ways for hackers to access organisations and their networks.",
+      "keywords": [
+        "cyber attack",
+        "hackers"
+      ],
+      "mentions_australia": true,
+      "already_on_site": []
+    },
+    {
+      "id": "c466f68d0e67",
+      "title": "Bunnings data breach impacts 70,000 customers and suppliers",
+      "url": "https://www.itnews.com.au/news/bunnings-data-breach-impacts-70000-customers-and-suppliers-631034?utm_source=feed&utm_medium=rss&utm_campaign=iTnews+",
+      "published": "2026-12-10",
+      "feed": "iTnews",
+      "summary": "Attributed to \"system vulnerability\".",
+      "keywords": [
+        "data breach"
+      ],
+      "mentions_australia": false,
+      "already_on_site": [
+        "AU26-148 Bunnings"
+      ]
+    },
+    {
+      "id": "a028e5b91da6",
+      "title": "Australia Post reveals threat actor hit two test environments",
+      "url": "https://www.itnews.com.au/news/australia-post-reveals-threat-actor-hit-two-test-environments-631031?utm_source=feed&utm_medium=rss&utm_campaign=iTnews+",
+      "published": "2026-12-10",
+      "feed": "iTnews",
+      "summary": "Used for API development and payroll remediation.",
+      "keywords": [
+        "threat actor"
+      ],
+      "mentions_australia": true,
+      "already_on_site": [
+        "AU26-141 Australia Post"
+      ]
+    }
+  ]
+}
