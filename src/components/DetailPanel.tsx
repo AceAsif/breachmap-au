@@ -1,4 +1,4 @@
-import { fmtDate, fmtN, hasPlace, safeUrl, type Incident } from '../lib/data'
+import { bySize, fmtDate, fmtN, hasPlace, safeUrl, type Incident } from '../lib/data'
 
 function IncidentView({ r }: { r: Incident }) {
   const link = safeUrl(r.source_url)
@@ -54,13 +54,13 @@ export default function DetailPanel({ list, place, selected, onSelect }: Props) 
     )
   }
   if (selected) return <aside className="detail" aria-live="polite"><IncidentView r={selected} /></aside>
-  const top = list.filter(i => i.affected_count).sort((a, b) => b.affected_count! - a.affected_count!).slice(0, 5)
+  const top = bySize(list).slice(0, 5)
   return (
     <aside className="detail" aria-live="polite">
       <p className="when">Pick a pin, a bar or a row to see the details.</p>
       <h2>Biggest breaches in this view</h2>
       {top.length
-        ? <ul className="placelist">{top.map(i => item(i, `${fmtN(i.affected_count)} affected · ${fmtDate(i.date_reported)}`))}</ul>
+        ? <ul className="placelist">{top.map(i => item(i, `${i.affected_count != null ? `${fmtN(i.affected_count)} affected` : i.affected_text} · ${fmtDate(i.date_reported)}`))}</ul>
         : <p className="when">No incident in this view has a published number of people affected.</p>}
     </aside>
   )
