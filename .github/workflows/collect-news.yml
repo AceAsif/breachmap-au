@@ -31,4 +31,4 @@ jobs:
           body: |
             New possible Australian cyber incident stories from ABC News, iTnews and Cyber Daily.
 
-            Check each one, then add confirmed incidents to `public/data/incidents_2026.json` by hand (see README). This PR only changes `data/candidates.json`.
+            Stories with an empty `already_on_site` list name no organisation that is already on the site, so start with those; the others are usually follow-ups to existing incidents. Check each one, then add confirmed incidents to `public/data/incidents_2026.json` by hand (see README). This PR only changes `data/candidates.json`.
