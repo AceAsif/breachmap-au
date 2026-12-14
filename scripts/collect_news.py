@@ -93,9 +93,29 @@ def fetch(url: str) -> bytes:
         return res.read()
 
 
-def known_urls() -> set[str]:
+def load_incidents() -> list[dict]:
     with INCIDENTS.open(encoding="utf-8") as f:  # read-only on purpose
-        return {r["source_url"] for r in json.load(f)["incidents"]}
+        return json.load(f)["incidents"]
+
+
+def org_patterns(incidents: list[dict]) -> list[tuple[str, re.Pattern]]:
+    """One whole-word pattern per incident, from its organisation name (bracketed notes dropped) and aliases."""
+    out = []
+    for r in incidents:
+        base = re.sub(r"\s*\(.*?\)", "", r["organisation"])
+        names = re.split(r"\s*/\s*", base) + (r.get("aliases") or [])
+        names += [re.sub(r"\s+(Group|Limited|Ltd|Holdings)$", "", n) for n in names]  # "Woolworths Group" -> "Woolworths"
+        names = sorted({n for n in names if len(n) >= 3})
+        if names:
+            alts = "|".join(re.escape(n).replace("'", "['’]") for n in names)  # straight or curly apostrophe
+            out.append((f"{r['id']} {r['organisation']}", re.compile(rf"(?<!\w)(?:{alts})(?!\w)", re.I)))
+    return out
+
+
+def on_site(c: dict, patterns: list[tuple[str, re.Pattern]]) -> list[str]:
+    """Site incidents whose organisation the story names: likely a follow-up, not a new incident."""
+    text = f"{c['title']} {c['summary']}"
+    return [label for label, pat in patterns if pat.search(text)]
 
 
 def merge(old: list[dict], new: list[dict], skip: set[str]) -> list[dict]:
@@ -118,15 +138,21 @@ def main() -> int:
             errors.append(f"{feed['name']}: {e}")
             print(f"{feed['name']}: FAILED {e}", file=sys.stderr)
     old = json.loads(OUT.read_text(encoding="utf-8"))["candidates"] if OUT.exists() else []
-    candidates = merge(old, new, known_urls())
+    incidents = load_incidents()
+    candidates = merge(old, new, {r["source_url"] for r in incidents})
+    patterns = org_patterns(incidents)
+    for c in candidates:
+        c["already_on_site"] = on_site(c, patterns)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({
-        "note": "Possible incidents for review. Not shown on the site. Copy checked ones into public/data/incidents_2026.json by hand.",
+        "note": "Possible incidents for review. Not shown on the site. Copy checked ones into public/data/incidents_2026.json by hand. "
+                "already_on_site lists site incidents the story names: usually a follow-up to update, not a new incident.",
         "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "feed_errors": errors,
         "candidates": candidates,
     }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Wrote {len(candidates)} candidates to {OUT.relative_to(ROOT)}")
+    fresh = sum(not c["already_on_site"] for c in candidates)
+    print(f"Wrote {len(candidates)} candidates ({fresh} not matching a site organisation) to {OUT.relative_to(ROOT)}")
     return 1 if len(errors) == len(FEEDS) else 0
 
 
@@ -148,7 +174,20 @@ def self_test() -> None:
     assert not it[1]["mentions_australia"]
     merged = merge([dict(abc[0], title="kept")], it, skip={"https://example.com/b"})
     assert [c["title"] for c in merged] == ["kept"], merged
-    assert known_urls(), "incidents file should be readable"
+    pats = org_patterns([
+        {"id": "AU26-001", "organisation": "Woolworths Group (Everyday Rewards)", "aliases": ["Woolies"]},
+        {"id": "AU26-002", "organisation": "Canva"},
+        {"id": "AU26-003", "organisation": "Dan Murphy's (My Dan's)"},
+        {"id": "AU26-004", "organisation": "Australian Clinical Labs / SunDoctors"},
+    ])
+    hits = lambda t: [label.split()[0] for label in on_site({"title": t, "summary": ""}, pats)]
+    assert hits("Fruit piles up as Woolworths hack bites") == ["AU26-001"]
+    assert hits("WOOLIES customers warned") == ["AU26-001"]
+    assert hits("Canvas outage hits universities") == [], "whole words only"
+    assert hits("Dan Murphy’s members told to reset passwords") == ["AU26-003"], "curly apostrophe"
+    assert hits("SunDoctors patients notified") == ["AU26-004"]
+    assert hits("New council breach") == []
+    assert load_incidents(), "incidents file should be readable"
     print("self-test passed")
 
 
