@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { fmtDate, fmtN, type Incident } from '../lib/data'
+import { affectedLabel, affectedValue, fmtDate, type Incident } from '../lib/data'
 
 type SortKey = 'date_reported' | 'organisation' | 'state' | 'sector' | 'attack_type' | 'affected_count'
 const COLS: [SortKey, string][] = [['date_reported', 'Date'], ['organisation', 'Organisation'], ['state', 'State'], ['sector', 'Sector'], ['attack_type', 'Attack type'], ['affected_count', 'People affected']]
@@ -19,7 +19,8 @@ export default function IncidentTable({ list, total, selectedId, onSelect }: Pro
     setSort(k)
   }
   const rows = [...list].sort((a, b) => {
-    const x = a[sort], y = b[sort]
+    const val = (r: Incident) => (sort === 'affected_count' ? affectedValue(r) : r[sort]) // text figures like "up to 14 million" sort by their number
+    const x = val(a), y = val(b)
     if (x == null && y == null) return 0
     if (x == null) return 1 // blanks always last
     if (y == null) return -1
@@ -48,7 +49,7 @@ export default function IncidentTable({ list, total, selectedId, onSelect }: Pro
                 <td data-l="State">{r.state}</td>
                 <td data-l="Sector">{r.sector}</td>
                 <td data-l="Attack type">{r.attack_type}</td>
-                <td data-l="People affected" className="num">{fmtN(r.affected_count)}</td>
+                <td data-l="People affected" className="num" title={r.affected_count == null ? r.affected_text : undefined}>{affectedLabel(r)}</td>
               </tr>
             ))}
           </tbody>
