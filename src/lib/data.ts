@@ -8,6 +8,8 @@ export interface Incident {
   /** Optional short or common names (e.g. "NAB") that search should also match. */
   aliases?: string[]
   sector: string
+  /** A finer group inside the sector, e.g. "Banking" in Finance. "General" when no better fit. */
+  sub_sector: string
   attack_type: string
   status: Status
   state: string
@@ -33,13 +35,14 @@ export interface Dataset {
 export interface Filters {
   state: string
   sector: string
+  subSector: string
   type: string
   month: string
   status: string
   q: string
 }
 
-export const NO_FILTERS: Filters = { state: '', sector: '', type: '', month: '', status: '', q: '' }
+export const NO_FILTERS: Filters = { state: '', sector: '', subSector: '', type: '', month: '', status: '', q: '' }
 
 export const STATES = ['NSW', 'VIC', 'QLD', 'WA', 'SA', 'TAS', 'ACT', 'NT', 'National', 'Unknown']
 export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -60,6 +63,7 @@ export function matches(r: Incident, f: Filters): boolean {
   const q = f.q.trim().toLowerCase()
   return (!f.state || r.state === f.state)
     && (!f.sector || r.sector === f.sector)
+    && (!f.subSector || r.sub_sector === f.subSector)
     && (!f.type || r.attack_type === f.type)
     && (!f.month || r.month === f.month)
     && (!f.status || r.status === f.status)
@@ -67,6 +71,17 @@ export function matches(r: Incident, f: Filters): boolean {
 }
 
 export const filterIncidents = (all: Incident[], f: Filters) => all.filter(r => matches(r, f))
+
+/** The sub-sectors used in one sector, sorted; empty when no sector is chosen. */
+export const subSectorsOf = (all: Incident[], sector: string) =>
+  sector ? uniq(all.filter(r => r.sector === sector), 'sub_sector') : []
+
+/** Applies a filter change. A new sector clears the sub-sector, which belongs to the old one. */
+export function updateFilters(f: Filters, patch: Partial<Filters>): Filters {
+  const next = { ...f, ...patch }
+  if ('sector' in patch && patch.sector !== f.sector && !('subSector' in patch)) next.subSector = ''
+  return next
+}
 
 export const uniq = (all: Incident[], k: keyof Incident) =>
   [...new Set(all.map(r => String(r[k])))].sort()
