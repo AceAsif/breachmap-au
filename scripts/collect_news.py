@@ -44,6 +44,35 @@ AU_RE = re.compile(
     r"|\basx\b|\boaic\b|\basd\b|\bacsc\b",
     re.I,
 )
+# First match wins: a rough sector and sub-sector guess for the reviewer to check.
+# Use the same names as public/data/incidents_2026.json (see the README's sub-sector table).
+SECTOR_HINTS = [
+    (r"health (fund|insur)", "Healthcare", "Health insurance"),
+    (r"hospital", "Healthcare", "Hospitals"),
+    (r"aged care|nursing home|retirement village", "Healthcare", "Aged care"),
+    (r"pharmac|chemist", "Healthcare", "Pharmacy"),
+    (r"\bgp\b|clinic|medical cent|dental|dentist|telehealth", "Healthcare", "Clinics & GPs"),
+    (r"\bbank", "Finance", "Banking"),
+    (r"insur", "Finance", "Insurance"),
+    (r"lender|\bloans?\b|mortgage|credit provider", "Finance", "Lending"),
+    (r"broker|share trading|trading platform|\binvestment|\binvestor|super(annuation)? fund", "Finance", "Investing & trading"),
+    (r"payment|remittance|foreign exchange|\bfx\b", "Finance", "Payments & FX"),
+    (r"electricity|power (company|network|retailer)", "Energy & utilities", "Electricity"),
+    (r"\bgas (company|network|retailer|supplier)", "Energy & utilities", "Gas"),
+    (r"water (authority|utility|corporation)", "Energy & utilities", "Water"),
+    (r"hosting|data cent|cloud provider", "Technology", "Hosting & cloud"),
+    (r"managed service|\bit (provider|services)\b", "Technology", "IT services"),
+    (r"software|saas|\bapp\b|platform", "Technology", "Software & SaaS"),
+    (r"universit", "Education", "Universities"),
+    (r"\btafe\b|college", "Education", "Colleges & TAFE"),
+    (r"school", "Education", "Schools"),
+    (r"council", "Government", "Local councils"),
+    (r"\bcourts?\b|justice", "Government", "Courts & justice"),
+    (r"hotel|resort", "Travel & hospitality", "Hotels & resorts"),
+    (r"airline|airport|aviation", "Transport & logistics", "Aviation"),
+    (r"supermarket", "Retail", "Supermarkets & liquor"),
+]
+SECTOR_HINTS = [(re.compile(p, re.I), s, sub) for p, s, sub in SECTOR_HINTS]
 TAG_RE = re.compile(r"<[^>]+>")
 USER_AGENT = "BreachMapAU-news-collector/1.0"
 
@@ -83,8 +112,17 @@ def parse_feed(xml_bytes: bytes, feed: dict) -> list[dict]:
             "summary": summary,
             "keywords": hits,
             "mentions_australia": au,
+            **dict(zip(("suggested_sector", "suggested_sub_sector"), suggest_sector(text))),
         })
     return found
+
+
+def suggest_sector(text: str) -> tuple[str, str]:
+    """Guess (sector, sub_sector) from a story's words; ("", "General") when nothing fits."""
+    for pat, sector, sub in SECTOR_HINTS:
+        if pat.search(text):
+            return sector, sub
+    return "", "General"
 
 
 def fetch(url: str) -> bytes:
@@ -143,9 +181,12 @@ def main() -> int:
     patterns = org_patterns(incidents)
     for c in candidates:
         c["already_on_site"] = on_site(c, patterns)
+        if "suggested_sub_sector" not in c:  # candidates saved before sub-sectors existed
+            c["suggested_sector"], c["suggested_sub_sector"] = suggest_sector(f"{c['title']} {c['summary']}")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({
-        "note": "Possible incidents for review. Not shown on the site. Copy checked ones into public/data/incidents_2026.json by hand. "
+        "note": "Possible incidents for review. Not shown on the site. Copy checked ones into public/data/incidents_2026.json by hand, "
+                "with a sector and sub_sector (suggested_sector and suggested_sub_sector are only guesses). "
                 "already_on_site lists site incidents the story names: usually a follow-up to update, not a new incident.",
         "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "feed_errors": errors,
@@ -168,6 +209,12 @@ def self_test() -> None:
     abc = parse_feed(sample, {"name": "ABC", "needs_au": True})
     assert [c["url"] for c in abc] == ["https://example.com/a"], abc
     assert abc[0]["published"] == "2026-12-06" and "ransomware" in abc[0]["keywords"]
+    assert (abc[0]["suggested_sector"], abc[0]["suggested_sub_sector"]) == ("Healthcare", "Hospitals"), abc[0]
+    assert suggest_sector("Regional bank hit by DDoS") == ("Finance", "Banking")
+    assert suggest_sector("Private health insurer confirms breach") == ("Healthcare", "Health insurance")
+    assert suggest_sector("Mosman Council investigates breach") == ("Government", "Local councils")
+    assert suggest_sector("Footy club hacked") == ("", "General")
+    assert all(r.get("sub_sector") for r in load_incidents()), "every incident needs a sub_sector"
     assert "<" not in abc[0]["summary"] and "&amp;" not in abc[0]["summary"], abc[0]["summary"]
     it = parse_feed(sample, {"name": "iTnews", "needs_au": False})
     assert [c["url"] for c in it] == ["https://example.com/a", "https://example.com/b"], it

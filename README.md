@@ -1,6 +1,6 @@
 # BreachMap AU
 
-A static website that maps cyber incidents reported against Australian organisations in 2026. Filter by state, sector, attack type, month, status or name; click a pin, bar or row to read the incident and open its source. Three map styles: **Cyber** (default), **Terrain** and **Classic**.
+A static website that maps cyber incidents reported against Australian organisations in 2026. Filter by state, sector, sub-sector, attack type, month, status or name; click a pin, bar or row to read the incident and open its source. Three map styles: **Cyber** (default), **Terrain** and **Classic**.
 
 Built with React, Vite, TypeScript and d3-geo. No server: the site reads JSON files at load time.
 
@@ -42,6 +42,7 @@ npm test           # run the tests (Node 22.18+)
      "organisation": "Example Pty Ltd",
      "aliases": ["EPL"],
      "sector": "Retail",
+     "sub_sector": "Online stores",
      "attack_type": "Ransomware",
      "status": "Confirmed",
      "state": "NSW",
@@ -65,12 +66,37 @@ npm test           # run the tests (Node 22.18+)
    - If there is no place, set `lat` and `lon` to `null`. The incident then goes in the "Nationwide or no place found" box instead of on the map.
    - `source_url` must be an `http(s)` link. Every incident needs one.
    - Use the existing `sector` and `attack_type` names where you can; a new name adds a new filter option.
+   - `sub_sector` is required: a finer group inside the sector, from the table below. Base it on the organisation and summary. If none fits, or you are unsure, use `General`. Use `Other` as the sector only when no sector fits. The Sub-sector filter lists only the sub-sectors used in the chosen sector.
+
+   | Sector | Sub-sectors |
+   |--------|-------------|
+   | Automotive | Dealers, Importers |
+   | Construction | Commercial & civil, Home builders, Trades & fit-out |
+   | Education | Colleges & TAFE, Departments, Education services, Schools, Universities |
+   | Energy & utilities | Electricity, Gas, Water |
+   | Finance | Banking, Insurance, Investing & trading, Lending, Payments & FX |
+   | Food & agriculture | Farming, Food processing |
+   | Government | Courts & justice, Federal, Local councils, State & territory |
+   | Healthcare | Aged care, Clinics & GPs, Health insurance, Hospitals, Pharmacy |
+   | Manufacturing | Consumer goods, Food & drink, Industrial & electrical |
+   | Media | Arts & film, Broadcasting, Publishing |
+   | Mining | Gold, Uranium |
+   | Not-for-profit | Charities, Community care, Member bodies |
+   | Other | General (all) |
+   | Professional services | Accounting, Consulting, Design & creative, Science & engineering |
+   | Real estate | Agencies, Property management, Retirement living |
+   | Retail | Fashion & beauty, Home & hardware, Online stores, Specialty stores, Supermarkets & liquor |
+   | Technology | Hardware, Hosting & cloud, IT services, Software & SaaS |
+   | Telecommunications | Radio networks |
+   | Transport & logistics | Aviation, Postal & freight, Road transport |
+   | Travel & hospitality | Attractions, Clubs & pubs, Hotels & resorts, Travel agents |
+
 2. Add the same row to `data/incidents_2026.csv` so the two stay in step.
 3. Run `npm run build` to check, then commit.
 
 ### From the news collector
 
-Every Monday the `Collect news candidates` workflow runs `scripts/collect_news.py`. It reads RSS from ABC News, iTnews and Cyber Daily, keeps stories that look like Australian cyber incidents and are not already in the data, and opens a pull request that changes only `data/candidates.json`. Each story has an `already_on_site` list: the site incidents whose organisation name or alias it mentions. A story with an empty list is a likely new incident; one with matches is usually a follow-up, which may still be worth using to update that incident. Matching is by whole name only, so a story that shortens a name (e.g. "Qld" for "Queensland") is not matched; adding that short name to the incident's `aliases` fixes it. Review the stories and copy real incidents into the data by hand as above. The script never edits `incidents_2026.json`.
+Every Monday the `Collect news candidates` workflow runs `scripts/collect_news.py`. It reads RSS from ABC News, iTnews and Cyber Daily, keeps stories that look like Australian cyber incidents and are not already in the data, and opens a pull request that changes only `data/candidates.json`. Each story has an `already_on_site` list: the site incidents whose organisation name or alias it mentions. A story with an empty list is a likely new incident; one with matches is usually a follow-up, which may still be worth using to update that incident. Matching is by whole name only, so a story that shortens a name (e.g. "Qld" for "Queensland") is not matched; adding that short name to the incident's `aliases` fixes it. Each story also has `suggested_sector` and `suggested_sub_sector`, a rough guess from its words (`General` when nothing matched); check them against the table above before you use them. Review the stories and copy real incidents into the data by hand as above, always with a `sub_sector`. The script never edits `incidents_2026.json`.
 
 Run it locally with `python scripts/collect_news.py` (Python 3.10+, no packages needed). `python scripts/collect_news.py --self-test` runs offline checks.
 
