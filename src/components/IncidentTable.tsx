@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { affectedLabel, affectedValue, fmtDate, type Incident } from '../lib/data'
 
-type SortKey = 'date_reported' | 'organisation' | 'state' | 'sector' | 'attack_type' | 'affected_count'
-const COLS: [SortKey, string][] = [['date_reported', 'Date'], ['organisation', 'Organisation'], ['state', 'State'], ['sector', 'Sector'], ['attack_type', 'Attack type'], ['affected_count', 'People affected']]
+type SortKey = 'date_reported' | 'organisation' | 'state' | 'sector' | 'sub_sector' | 'attack_type' | 'affected_count'
+const COLS: [SortKey, string][] = [['date_reported', 'Date'], ['organisation', 'Organisation'], ['state', 'State'], ['sector', 'Sector'], ['sub_sector', 'Sub-sector'], ['attack_type', 'Attack type'], ['affected_count', 'People affected']]
 const PAGE = 25
 
 interface Props { list: Incident[]; total: number; selectedId: string | null; onSelect: (r: Incident) => void }
@@ -48,6 +48,7 @@ export default function IncidentTable({ list, total, selectedId, onSelect }: Pro
                 </td>
                 <td data-l="State">{r.state}</td>
                 <td data-l="Sector">{r.sector}</td>
+                <td data-l="Sub-sector">{r.sub_sector}</td>
                 <td data-l="Attack type">{r.attack_type}</td>
                 <td data-l="People affected" className="num" title={r.affected_count == null ? r.affected_text : undefined}>{affectedLabel(r)}</td>
               </tr>

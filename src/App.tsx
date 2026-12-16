@@ -6,7 +6,7 @@ import Filters from './components/Filters'
 import IncidentTable from './components/IncidentTable'
 import MapView, { groupPins, makeProjection, NAT, placeKey } from './components/Map'
 import StyleSwitch from './components/StyleSwitch'
-import { affectedLabel, bySize, countBy, type Dataset, type Filters as F, filterIncidents, fmtDate, type Incident, loadIncidents, loadJSON, MONTHS, NO_FILTERS } from './lib/data'
+import { affectedLabel, bySize, countBy, type Dataset, type Filters as F, filterIncidents, fmtDate, type Incident, loadIncidents, loadJSON, MONTHS, NO_FILTERS, updateFilters } from './lib/data'
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
@@ -57,7 +57,7 @@ export default function App() {
     : cluster ? (g => g && { name: g.names.join(', '), items: g.items })(groups.find(g => g.key === cluster)) ?? null : null
   const selected = all.find(r => r.id === selId) ?? null
 
-  const change = (patch: Partial<F>) => { setFilters(f => ({ ...f, ...patch })); setPlace(null); setSelId(null) }
+  const change = (patch: Partial<F>) => { setFilters(f => updateFilters(f, patch)); setPlace(null); setSelId(null) }
   const toggle = (k: 'month' | 'type' | 'sector', v: string) => change({ [k]: filters[k] === v ? '' : v })
   const pickIncident = (r: Incident) => { setSelId(r.id); setPlace(placeKey(r)) }
 
