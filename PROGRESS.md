@@ -7,7 +7,7 @@ finished before this branch was made. Nothing is merged.
 
 ## Done
 - Feature 1: feature/timeline-player - PR https://github.com/AceAsif/breachmap-au/pull/9
-- Feature 2: feature/stats-page - PR (opening)
+- Feature 2: feature/stats-page - PR https://github.com/AceAsif/breachmap-au/pull/10
 
 ## Next step
 - Feature 3: branch feature/am-i-affected from latest main
