@@ -54,7 +54,8 @@ npm test           # run the tests (Node 22.18+)
      "affected_text": "Not stated",
      "threat_actor": "",
      "summary": "One or two sentences on what happened.",
-     "source_url": "https://..."
+     "source_url": "https://...",
+     "entry_method": "Stolen logins"
    }
    ```
 
@@ -66,6 +67,7 @@ npm test           # run the tests (Node 22.18+)
    - If there is no place, set `lat` and `lon` to `null`. The incident then goes in the "Nationwide or no place found" box instead of on the map.
    - `source_url` must be an `http(s)` link. Every incident needs one.
    - Use the existing `sector` and `attack_type` names where you can; a new name adds a new filter option.
+   - `entry_method` is optional: how the attackers got in. Use one of `Stolen logins`, `Vendor breach`, `Misconfiguration`, `Software flaw`, `Phishing` or `Insider`, and only when a source says so; otherwise leave the key out (empty in the CSV). It feeds the **How they got in** filter, which lists only values in use. `attack_type` (e.g. Ransomware) stays the separate **Attack type** filter.
    - `sub_sector` is required: a finer group inside the sector, from the table below. Base it on the organisation and summary. If none fits, or you are unsure, use `General`. Use `Other` as the sector only when no sector fits. The Sub-sector filter lists only the sub-sectors used in the chosen sector.
 
    | Sector | Sub-sectors |
@@ -96,7 +98,7 @@ npm test           # run the tests (Node 22.18+)
 
 ### From the news collector
 
-Every Monday the `Collect news candidates` workflow runs `scripts/collect_news.py`. It reads RSS from ABC News, iTnews and Cyber Daily, keeps stories that look like Australian cyber incidents and are not already in the data, and opens a pull request that changes only `data/candidates.json`. Each story has an `already_on_site` list: the site incidents whose organisation name or alias it mentions. A story with an empty list is a likely new incident; one with matches is usually a follow-up, which may still be worth using to update that incident. Matching is by whole name only, so a story that shortens a name (e.g. "Qld" for "Queensland") is not matched; adding that short name to the incident's `aliases` fixes it. Each story also has `suggested_sector` and `suggested_sub_sector`, a rough guess from its words (`General` when nothing matched); check them against the table above before you use them. Review the stories and copy real incidents into the data by hand as above, always with a `sub_sector`. The script never edits `incidents_2026.json`.
+Every Monday the `Collect news candidates` workflow runs `scripts/collect_news.py`. It reads RSS from ABC News, iTnews and Cyber Daily, keeps stories that look like Australian cyber incidents and are not already in the data, and opens a pull request that changes only `data/candidates.json`. Each story has an `already_on_site` list: the site incidents whose organisation name or alias it mentions. A story with an empty list is a likely new incident; one with matches is usually a follow-up, which may still be worth using to update that incident. Matching is by whole name only, so a story that shortens a name (e.g. "Qld" for "Queensland") is not matched; adding that short name to the incident's `aliases` fixes it. Each story also has `suggested_sector` and `suggested_sub_sector`, a rough guess from its words (`General` when nothing matched); check them against the table above before you use them. `suggested_entry_method` is a similar guess for `entry_method`; set it only if the story says how the attackers got in. Review the stories and copy real incidents into the data by hand as above, always with a `sub_sector`. The script never edits `incidents_2026.json`.
 
 Run it locally with `python scripts/collect_news.py` (Python 3.10+, no packages needed). `python scripts/collect_news.py --self-test` runs offline checks.
 

@@ -73,6 +73,16 @@ SECTOR_HINTS = [
     (r"supermarket", "Retail", "Supermarkets & liquor"),
 ]
 SECTOR_HINTS = [(re.compile(p, re.I), s, sub) for p, s, sub in SECTOR_HINTS]
+# First match wins: a rough "how they got in" guess (entry_method) for the reviewer to check.
+ENTRY_HINTS = [
+    (r"third[- ]party|supplier|vendor|supply chain|service provider", "Vendor breach"),
+    (r"credential|stolen (login|password)|log-?in details|account takeover", "Stolen logins"),
+    (r"misconfigur|exposed (database|server|bucket)|publicly accessible|unsecured", "Misconfiguration"),
+    (r"vulnerab|unpatched|zero-day|exploit|\bflaw\b", "Software flaw"),
+    (r"phish|social engineer|impersonat", "Phishing"),
+    (r"insider|former (staff|employee)|rogue (staff|employee)", "Insider"),
+]
+ENTRY_HINTS = [(re.compile(p, re.I), m) for p, m in ENTRY_HINTS]
 TAG_RE = re.compile(r"<[^>]+>")
 USER_AGENT = "BreachMapAU-news-collector/1.0"
 
@@ -113,6 +123,7 @@ def parse_feed(xml_bytes: bytes, feed: dict) -> list[dict]:
             "keywords": hits,
             "mentions_australia": au,
             **dict(zip(("suggested_sector", "suggested_sub_sector"), suggest_sector(text))),
+            "suggested_entry_method": suggest_entry(text),
         })
     return found
 
@@ -123,6 +134,11 @@ def suggest_sector(text: str) -> tuple[str, str]:
         if pat.search(text):
             return sector, sub
     return "", "General"
+
+
+def suggest_entry(text: str) -> str:
+    """Guess entry_method from a story's words; "" when nothing fits."""
+    return next((m for pat, m in ENTRY_HINTS if pat.search(text)), "")
 
 
 def fetch(url: str) -> bytes:
@@ -183,11 +199,14 @@ def main() -> int:
         c["already_on_site"] = on_site(c, patterns)
         if "suggested_sub_sector" not in c:  # candidates saved before sub-sectors existed
             c["suggested_sector"], c["suggested_sub_sector"] = suggest_sector(f"{c['title']} {c['summary']}")
+        if "suggested_entry_method" not in c:  # candidates saved before entry_method existed
+            c["suggested_entry_method"] = suggest_entry(f"{c['title']} {c['summary']}")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({
         "note": "Possible incidents for review. Not shown on the site. Copy checked ones into public/data/incidents_2026.json by hand, "
                 "with a sector and sub_sector (suggested_sector and suggested_sub_sector are only guesses). "
-                "already_on_site lists site incidents the story names: usually a follow-up to update, not a new incident.",
+                "already_on_site lists site incidents the story names: usually a follow-up to update, not a new incident. "
+                "suggested_entry_method is a guess: set entry_method only if the story says how the attackers got in.",
         "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "feed_errors": errors,
         "candidates": candidates,
@@ -215,6 +234,13 @@ def self_test() -> None:
     assert suggest_sector("Mosman Council investigates breach") == ("Government", "Local councils")
     assert suggest_sector("Footy club hacked") == ("", "General")
     assert all(r.get("sub_sector") for r in load_incidents()), "every incident needs a sub_sector"
+    assert suggest_entry("Hackers used stolen credentials to log in") == "Stolen logins"
+    assert suggest_entry("Breach at a third-party supplier exposed data") == "Vendor breach"
+    assert suggest_entry("Misconfigured server left records open") == "Misconfiguration"
+    assert suggest_entry("Attackers exploited an unpatched server") == "Software flaw"
+    assert suggest_entry("Council hit by ransomware") == ""
+    methods = {"Vendor breach", "Stolen logins", "Misconfiguration", "Software flaw", "Phishing", "Insider"}
+    assert all(r.get("entry_method", "") in methods | {""} for r in load_incidents()), "unknown entry_method"
     assert "<" not in abc[0]["summary"] and "&amp;" not in abc[0]["summary"], abc[0]["summary"]
     it = parse_feed(sample, {"name": "iTnews", "needs_au": False})
     assert [c["url"] for c in it] == ["https://example.com/a", "https://example.com/b"], it

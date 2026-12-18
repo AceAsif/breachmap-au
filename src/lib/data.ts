@@ -22,6 +22,8 @@ export interface Incident {
   threat_actor: string
   summary: string
   source_url: string
+  /** Optional: how the attackers got in, e.g. "Stolen logins" or "Vendor breach". Set only when a source says so. */
+  entry_method?: string
 }
 
 export interface Dataset {
@@ -37,12 +39,13 @@ export interface Filters {
   sector: string
   subSector: string
   type: string
+  entry: string
   month: string
   status: string
   q: string
 }
 
-export const NO_FILTERS: Filters = { state: '', sector: '', subSector: '', type: '', month: '', status: '', q: '' }
+export const NO_FILTERS: Filters = { state: '', sector: '', subSector: '', type: '', entry: '', month: '', status: '', q: '' }
 
 export const STATES = ['NSW', 'VIC', 'QLD', 'WA', 'SA', 'TAS', 'ACT', 'NT', 'National', 'Unknown']
 export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -65,6 +68,7 @@ export function matches(r: Incident, f: Filters): boolean {
     && (!f.sector || r.sector === f.sector)
     && (!f.subSector || r.sub_sector === f.subSector)
     && (!f.type || r.attack_type === f.type)
+    && (!f.entry || r.entry_method === f.entry)
     && (!f.month || r.month === f.month)
     && (!f.status || r.status === f.status)
     && (!q || [r.organisation, ...(r.aliases ?? []), r.threat_actor].some(t => t.toLowerCase().includes(q)))
@@ -82,6 +86,9 @@ export function updateFilters(f: Filters, patch: Partial<Filters>): Filters {
   if ('sector' in patch && patch.sector !== f.sector && !('subSector' in patch)) next.subSector = ''
   return next
 }
+
+/** The "how they got in" values used in the data, sorted; incidents without one are skipped. */
+export const entryMethods = (all: Incident[]) => uniq(all.filter(r => r.entry_method), 'entry_method')
 
 export const uniq = (all: Incident[], k: keyof Incident) =>
   [...new Set(all.map(r => String(r[k])))].sort()
