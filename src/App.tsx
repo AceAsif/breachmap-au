@@ -6,6 +6,7 @@ import Filters from './components/Filters'
 import IncidentTable from './components/IncidentTable'
 import MapView, { groupPins, makeProjection, NAT, placeKey } from './components/Map'
 import StyleSwitch from './components/StyleSwitch'
+import TimelinePlayer from './components/TimelinePlayer'
 import { affectedLabel, bySize, countBy, type Dataset, type Filters as F, filterIncidents, fmtDate, type Incident, loadIncidents, loadJSON, MONTHS, NO_FILTERS, updateFilters } from './lib/data'
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
@@ -74,6 +75,7 @@ export default function App() {
       <main>
         <Stats all={all} />
         <Filters all={all} filters={filters} shown={list.length} onChange={change} onReset={() => change(NO_FILTERS)} />
+        <TimelinePlayer month={filters.month} onMonth={month => change({ month })} />
         <div className="wrap main">
           <MapView geo={geo} proj={proj} groups={groups} list={list} selected={cluster} onPick={k => { setPlace(k); setSelId(null) }} />
           <DetailPanel list={list} place={placeView} selected={selected} onSelect={id => { setSelId(id); if (!place) pickIncident(all.find(r => r.id === id)!) }} />
