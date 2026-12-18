@@ -6,6 +6,7 @@ import Filters from './components/Filters'
 import IncidentTable from './components/IncidentTable'
 import MapView, { groupPins, makeProjection, NAT, placeKey } from './components/Map'
 import StyleSwitch from './components/StyleSwitch'
+import { incidentFromHash } from './lib/share'
 import { affectedLabel, bySize, countBy, type Dataset, type Filters as F, filterIncidents, fmtDate, type Incident, loadIncidents, loadJSON, MONTHS, NO_FILTERS, updateFilters } from './lib/data'
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
@@ -43,6 +44,19 @@ export default function App() {
       .then(([d, g]) => { setData(d); setGeo(g) })
       .catch(e => setError(String(e.message ?? e)))
   }, [])
+
+  // Shared links (#incident=AU26-001) open that incident on the map.
+  useEffect(() => {
+    const open = () => {
+      const r = data?.incidents.find(x => x.id === incidentFromHash(location.hash))
+      if (!r) return
+      setSelId(r.id); setPlace(placeKey(r))
+      requestAnimationFrame(() => document.getElementById('map-view')?.scrollIntoView())
+    }
+    open()
+    addEventListener('hashchange', open)
+    return () => removeEventListener('hashchange', open)
+  }, [data])
 
   const all = useMemo(() => data?.incidents ?? [], [data])
   const list = useMemo(() => filterIncidents(all, filters), [all, filters])
