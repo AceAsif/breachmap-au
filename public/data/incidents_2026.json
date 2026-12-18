@@ -167,7 +167,8 @@
    "affected_text": "Not stated",
    "threat_actor": "",
    "summary": "Court files exposed after transcription work was subcontracted to another firm.",
-   "source_url": "https://www.cybernewscentre.com/22nd-february-2026-cyber-update-australian-court-data-exposed-in-major-third-party-breach-2/"
+   "source_url": "https://www.cybernewscentre.com/22nd-february-2026-cyber-update-australian-court-data-exposed-in-major-third-party-breach-2/",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-009",
@@ -290,7 +291,8 @@
    "affected_text": "More than 5,600 restricted documents",
    "threat_actor": "",
    "summary": "A staff member was charged over the alleged transfer of restricted documents.",
-   "source_url": "https://www.smh.com.au/politics/nsw/treasury-official-charged-over-alleged-data-breach-involving-thousands-of-government-documents-20260421-p5zpts.html"
+   "source_url": "https://www.smh.com.au/politics/nsw/treasury-official-charged-over-alleged-data-breach-involving-thousands-of-government-documents-20260421-p5zpts.html",
+   "entry_method": "Insider"
   },
   {
    "id": "AU26-015",
@@ -353,7 +355,8 @@
    "affected_text": "around 280,000 people notified",
    "threat_actor": "",
    "summary": "Breach at an external IT provider; people notified in June as a precaution.",
-   "source_url": "https://manofmany.com/tech/australian-cyber-attacks-2026"
+   "source_url": "https://manofmany.com/tech/australian-cyber-attacks-2026",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-018",
@@ -477,7 +480,8 @@
    "affected_text": "Students and staff at many Australian institutions",
    "threat_actor": "ShinyHunters",
    "summary": "Global learning platform breach exposed student and staff information across Australia.",
-   "source_url": "https://www.oaic.gov.au/news/media-centre/statement-on-instructure-canvas-cyber-incident"
+   "source_url": "https://www.oaic.gov.au/news/media-centre/statement-on-instructure-canvas-cyber-incident",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-024",
@@ -517,7 +521,8 @@
    "affected_text": "Students and staff",
    "threat_actor": "ShinyHunters",
    "summary": "Students and staff affected through the Instructure (QLearn) breach.",
-   "source_url": "https://www.cyberdaily.au/security/13562-queensland-department-of-education-confirms-students-staff-impacted-by-shinyhunters-data-breach"
+   "source_url": "https://www.cyberdaily.au/security/13562-queensland-department-of-education-confirms-students-staff-impacted-by-shinyhunters-data-breach",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-026",
@@ -626,7 +631,8 @@
    "affected_text": "Students (potentially)",
    "threat_actor": "",
    "summary": "Student information database accessed after credentials were published online in May.",
-   "source_url": "https://www.cyberdaily.au/security/13735-student-data-compromised-in-second-university-of-western-australia-data-breach-in-six-months"
+   "source_url": "https://www.cyberdaily.au/security/13735-student-data-compromised-in-second-university-of-western-australia-data-breach-in-six-months",
+   "entry_method": "Stolen logins"
   },
   {
    "id": "AU26-031",
@@ -706,7 +712,8 @@
    "affected_text": "more than 25,000 patients (hacker's claim)",
    "threat_actor": "2019",
    "summary": "Clinic patient data potentially compromised through a third-party provider.",
-   "source_url": "https://www.cyberdaily.au/security/13740-exclusive-ochre-health-confirms-patient-data-from-its-tuggeranong-clinic-potentially-compromised"
+   "source_url": "https://www.cyberdaily.au/security/13740-exclusive-ochre-health-confirms-patient-data-from-its-tuggeranong-clinic-potentially-compromised",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-035",
@@ -910,7 +917,8 @@
    "affected_text": "Some patients' DVA ID numbers",
    "threat_actor": "",
    "summary": "A mailbox accessed in April exposed a year of emails.",
-   "source_url": "https://www.cyberdaily.au/security/13944-go2-health-confirms-limited-data-breach-patient-data-remains-largely-secure"
+   "source_url": "https://www.cyberdaily.au/security/13944-go2-health-confirms-limited-data-breach-patient-data-remains-largely-secure",
+   "entry_method": "Phishing"
   },
   {
    "id": "AU26-045",
@@ -1013,7 +1021,8 @@
    "affected_text": "About 1.99 million customers",
    "threat_actor": "",
    "summary": "Database attack through a provider's software flaw. Included ID numbers and about 46,700 card numbers with CVV.",
-   "source_url": "https://www.sbs.com.au/news/article/nearly-two-million-quest-apartment-hotels-customers-affected-by-data-breach/6eu396nng"
+   "source_url": "https://www.sbs.com.au/news/article/nearly-two-million-quest-apartment-hotels-customers-affected-by-data-breach/6eu396nng",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-050",
@@ -1273,7 +1282,8 @@
    "affected_text": "more than 1 million students, staff and parents",
    "threat_actor": "",
    "summary": "Internal reporting system reached through an unpatched Metabase server.",
-   "source_url": "https://www.cyberdaily.au/security/14148-breached-tutoring-platform-mathspace-says-1m-plus-aussies-implicated-by-data-breach"
+   "source_url": "https://www.cyberdaily.au/security/14148-breached-tutoring-platform-mathspace-says-1m-plus-aussies-implicated-by-data-breach",
+   "entry_method": "Software flaw"
   },
   {
    "id": "AU26-063",
@@ -1333,7 +1343,8 @@
    "affected_text": "Guests",
    "threat_actor": "",
    "summary": "Third-party hotel reservation platform compromised; names, emails and phones possibly exposed.",
-   "source_url": "https://www.crownhotels.com.au/crown-notification-Sept2026"
+   "source_url": "https://www.crownhotels.com.au/crown-notification-Sept2026",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-066",
@@ -1373,7 +1384,8 @@
    "affected_text": "Stake customers",
    "threat_actor": "",
    "summary": "Breach at US trading partner exposed personal and account details.",
-   "source_url": "https://www.cyberdaily.au/security/14240-stake-and-revolut-both-impacted-by-third-party-cyber-attack"
+   "source_url": "https://www.cyberdaily.au/security/14240-stake-and-revolut-both-impacted-by-third-party-cyber-attack",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-068",
@@ -1622,7 +1634,8 @@
    "affected_text": "Enterprise business contacts",
    "threat_actor": "Seven Deadly Sins (claimed)",
    "summary": "Third-party feedback tool exposed business contact details.",
-   "source_url": "https://www.cyberdaily.au/security/14317-exclusive-aussie-software-giant-canva-confirms-third-party-data-incident"
+   "source_url": "https://www.cyberdaily.au/security/14317-exclusive-aussie-software-giant-canva-confirms-third-party-data-incident",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-080",
@@ -1885,7 +1898,8 @@
    "affected_text": "Holiday park guests",
    "threat_actor": "",
    "summary": "Booking platform breach led to scams using real booking details.",
-   "source_url": "https://www.abc.net.au/news/2026-10-27/rms-holiday-booking-software-hacked/107315194"
+   "source_url": "https://www.abc.net.au/news/2026-10-27/rms-holiday-booking-software-hacked/107315194",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-093",
@@ -1925,7 +1939,8 @@
    "affected_text": "Not stated",
    "threat_actor": "",
    "summary": "Customer data may be exposed through the Amadeus booking system breach.",
-   "source_url": "https://www.cyberdaily.au/security/14385-qantas-customer-data-possibly-exposed-in-amadeus-hack"
+   "source_url": "https://www.cyberdaily.au/security/14385-qantas-customer-data-possibly-exposed-in-amadeus-hack",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-095",
@@ -2028,7 +2043,8 @@
    "affected_text": "Customers",
    "threat_actor": "",
    "summary": "US marketing software provider breach exposed names, contacts and spending totals.",
-   "source_url": "https://www.abc.net.au/news/2026-11-08/who-gives-a-crap-hack/107359858"
+   "source_url": "https://www.abc.net.au/news/2026-11-08/who-gives-a-crap-hack/107359858",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-100",
@@ -2174,7 +2190,8 @@
    "affected_text": "Not stated",
    "threat_actor": "",
    "summary": "Gift card industry incident affected its Connect service.",
-   "source_url": "https://www.listcorp.com/asx/gti/gratifii-limited/news/gift-card-cyber-incident-3437519.html"
+   "source_url": "https://www.listcorp.com/asx/gti/gratifii-limited/news/gift-card-cyber-incident-3437519.html",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-107",
@@ -2277,7 +2294,8 @@
    "affected_text": "Customers (historic data)",
    "threat_actor": "",
    "summary": "Web supplier's CMS flaw exploited.",
-   "source_url": "https://www.cabcharge.com.au/cabcharge-data-breach"
+   "source_url": "https://www.cabcharge.com.au/cabcharge-data-breach",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-112",
@@ -2423,7 +2441,8 @@
    "affected_text": "About 500,000 customers",
    "threat_actor": "",
    "summary": "Third-party accommodation booking system; some passport and health details.",
-   "source_url": "https://www.sbs.com.au/news/article/flight-centre-data-breach-passport-information-exposed/hcftztmc4"
+   "source_url": "https://www.sbs.com.au/news/article/flight-centre-data-breach-passport-information-exposed/hcftztmc4",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-119",
@@ -2467,7 +2486,8 @@
    "affected_text": "Users",
    "threat_actor": "",
    "summary": "Support platform breach exposed tickets, some with ID documents.",
-   "source_url": "https://support.airtasker.com/hc/en-au/articles/64280722804505-November-2026-Third-Party-Security-Incident"
+   "source_url": "https://support.airtasker.com/hc/en-au/articles/64280722804505-November-2026-Third-Party-Security-Incident",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-121",
@@ -2487,7 +2507,8 @@
    "affected_text": "Customers",
    "threat_actor": "",
    "summary": "Provider held names, contacts and purchase histories.",
-   "source_url": "https://www.news.com.au/finance/business/retail/lorna-jane-hacked-warns-customers-to-please-be-cautious/news-story/5e1e895692cbc61c68df62cf7f922abc"
+   "source_url": "https://www.news.com.au/finance/business/retail/lorna-jane-hacked-warns-customers-to-please-be-cautious/news-story/5e1e895692cbc61c68df62cf7f922abc",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-122",
@@ -2507,7 +2528,8 @@
    "affected_text": "Students and staff",
    "threat_actor": "",
    "summary": "Some data compromised in an incident at Turnitin.",
-   "source_url": "https://www.murdoch.edu.au/mymurdoch/announcements/cybersecurity-incident--turnitin"
+   "source_url": "https://www.murdoch.edu.au/mymurdoch/announcements/cybersecurity-incident--turnitin",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-123",
@@ -2576,7 +2598,8 @@
    "affected_text": "About 10,000 Crown Rewards members",
    "threat_actor": "",
    "summary": "Rewards data held by a third party accessed; referred to AFP and ACSC.",
-   "source_url": "https://www.crownresorts.com.au/media-centre/announcements/security-incident-update"
+   "source_url": "https://www.crownresorts.com.au/media-centre/announcements/security-incident-update",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-126",
@@ -2706,7 +2729,8 @@
    "affected_text": "Annual pass holders",
    "threat_actor": "",
    "summary": "Booking provider breach exposed pass holders' details.",
-   "source_url": "https://www.news.com.au/technology/online/hacking/personal-details-of-sea-life-melbourne-aquarium-pass-holders-exposed-in-data-breach/news-story/39a4d032875082a1b4edcce203fac9d8"
+   "source_url": "https://www.news.com.au/technology/online/hacking/personal-details-of-sea-life-melbourne-aquarium-pass-holders-exposed-in-data-breach/news-story/39a4d032875082a1b4edcce203fac9d8",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-132",
@@ -2731,7 +2755,8 @@
    "affected_text": "Online ticket buyers",
    "threat_actor": "",
    "summary": "Ticketing provider accesso compromised from about 22 November.",
-   "source_url": "https://7news.com.au/news/cyber-attack/urgent-warning-for-gold-coast-theme-park-visitors-after-village-roadshow-data-breach-exposes-personal-details-c-23255728"
+   "source_url": "https://7news.com.au/news/cyber-attack/urgent-warning-for-gold-coast-theme-park-visitors-after-village-roadshow-data-breach-exposes-personal-details-c-23255728",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-133",
@@ -2901,7 +2926,8 @@
    "affected_text": "Online customers",
    "threat_actor": "",
    "summary": "US data provider Triple Whale breached on 30 October.",
-   "source_url": "https://www.news.com.au/technology/online/hacking/customer-records-exposed-as-fashion-brand-scanlan-theodore-caught-in-cyber-breach/news-story/ccb6d1ce9ec28713c6d7af239ddc9387"
+   "source_url": "https://www.news.com.au/technology/online/hacking/customer-records-exposed-as-fashion-brand-scanlan-theodore-caught-in-cyber-breach/news-story/ccb6d1ce9ec28713c6d7af239ddc9387",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-141",
@@ -3054,7 +3080,8 @@
    "affected_text": "about 15,000 Vibe Rewards members",
    "threat_actor": "",
    "summary": "Vibe Rewards provider hit; names, birthdays and contacts exposed.",
-   "source_url": "https://tickernews.co/boost-juice-rewards-program-hacked-15000-members-affected/"
+   "source_url": "https://tickernews.co/boost-juice-rewards-program-hacked-15000-members-affected/",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-148",
@@ -3097,7 +3124,8 @@
    "affected_text": "Customers",
    "threat_actor": "",
    "summary": "Review platform Bazaarvoice breached 24 Nov; also hit Sparky Direct and other retailers.",
-   "source_url": "https://www.cyberdaily.au/security/14513-bazaarvoice-hack-review-platform-used-by-hundreds-of-australian-retailers-discloses-global-data-breach"
+   "source_url": "https://www.cyberdaily.au/security/14513-bazaarvoice-hack-review-platform-used-by-hundreds-of-australian-retailers-discloses-global-data-breach",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-150",
@@ -3117,7 +3145,8 @@
    "affected_text": "Not stated",
    "threat_actor": "",
    "summary": "Some systems hit through technology shared with Woolworths.",
-   "source_url": "https://assured.au/insights/australian-breach-tracker/"
+   "source_url": "https://assured.au/insights/australian-breach-tracker/",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-151",
@@ -3137,7 +3166,8 @@
    "affected_text": "Commercial and education portal customers",
    "threat_actor": "",
    "summary": "Third-party portal taken offline; contact and partial payment details exposed.",
-   "source_url": "https://www.nine.com.au/business-news/woolworths-australia-post-hack-cybersecurity-incidents-australia-20261210-p61l6c.html"
+   "source_url": "https://www.nine.com.au/business-news/woolworths-australia-post-hack-cybersecurity-incidents-australia-20261210-p61l6c.html",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-152",
@@ -3205,7 +3235,8 @@
    "affected_text": "more than 11,000 department documents",
    "threat_actor": "",
    "summary": "A staff member gave log-in details to a scammer; court documents accessed.",
-   "source_url": "https://www.brisbanetimes.com.au/national/queensland/auditor-found-glaring-holes-in-qld-cybersecurity-nine-months-before-hacks-20261213-p61m2d.html"
+   "source_url": "https://www.brisbanetimes.com.au/national/queensland/auditor-found-glaring-holes-in-qld-cybersecurity-nine-months-before-hacks-20261213-p61m2d.html",
+   "entry_method": "Phishing"
   },
   {
    "id": "AU26-155",
@@ -3229,7 +3260,8 @@
    "affected_text": "Some guest reservations",
    "threat_actor": "",
    "summary": "Reservation details on a third-party platform accessed on 7 Dec.",
-   "source_url": "https://travelweekly.com.au/tfe-hotels-confirms-data-breach-with-hannah-st-hotel-and-adina-guests-among-those-notified/"
+   "source_url": "https://travelweekly.com.au/tfe-hotels-confirms-data-breach-with-hannah-st-hotel-and-adina-guests-among-those-notified/",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-156",
@@ -3252,7 +3284,8 @@
    "affected_text": "Family Dispute Resolution register of about 2,500 practitioners",
    "threat_actor": "",
    "summary": "Family Dispute Resolution Register accessed through a flaw, now fixed.",
-   "source_url": "https://www.abc.net.au/news/2026-12-11/australian-attorney-general-department-hit-by-cyber-attack/107489054"
+   "source_url": "https://www.abc.net.au/news/2026-12-11/australian-attorney-general-department-hit-by-cyber-attack/107489054",
+   "entry_method": "Software flaw"
   },
   {
    "id": "AU26-157",
@@ -3757,7 +3790,8 @@
    "affected_text": "Not stated",
    "threat_actor": "ShinyHunters",
    "summary": "The department said it had been identified as impacted by the Canvas (Instructure) breach, with student and staff names and emails possibly involved.",
-   "source_url": "https://pulsetasmania.com.au/news/tasmanian-student-data-feared-exposed-in-global-learning-platform-hack/"
+   "source_url": "https://pulsetasmania.com.au/news/tasmanian-student-data-feared-exposed-in-global-learning-platform-hack/",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-181",
@@ -3780,7 +3814,8 @@
    "affected_text": "Not stated",
    "threat_actor": "ShinyHunters",
    "summary": "Instructure confirmed on 6 May that the Canvas breach hit the University of Canberra.",
-   "source_url": "https://www.canberra.edu.au/about-uc/media/media-releases/2026/may/australia-wide-canvas-learning-management-platform-breach"
+   "source_url": "https://www.canberra.edu.au/about-uc/media/media-releases/2026/may/australia-wide-canvas-learning-management-platform-breach",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-182",
@@ -3803,7 +3838,8 @@
    "affected_text": "Not stated",
    "threat_actor": "",
    "summary": "RMIT University has disclosed possible exposure in the Canvas incident at vendor Instructure.",
-   "source_url": "https://www.rmit.edu.au/news/media-releases-and-expert-comments/2026/may/canvas-incident"
+   "source_url": "https://www.rmit.edu.au/news/media-releases-and-expert-comments/2026/may/canvas-incident",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-183",
@@ -3843,7 +3879,8 @@
    "affected_text": "Not stated",
    "threat_actor": "ShinyHunters",
    "summary": "TasTAFE says Instructure first notified it on 2 May and that data tied to some Canvas customer accounts was affected.",
-   "source_url": "https://pulsetasmania.com.au/news/tasmanian-schools-locked-out-of-canvas-tastafe-says-student-data-accessed-in-hack/"
+   "source_url": "https://pulsetasmania.com.au/news/tasmanian-schools-locked-out-of-canvas-tastafe-says-student-data-accessed-in-hack/",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-185",
@@ -3866,7 +3903,8 @@
    "affected_text": "Not stated",
    "threat_actor": "ShinyHunters",
    "summary": "Instructure has confirmed that University of Melbourne data was part of the Canvas breach, including seven years of Canvas messages.",
-   "source_url": "https://www.news.com.au/technology/online/hacking/canvas-owner-strikes-deal-with-hackers-after-global-education-data-breach-affecting-australian-universities/news-story/ea8080e6b5c723cd754cb8a6e596c4c2"
+   "source_url": "https://www.news.com.au/technology/online/hacking/canvas-owner-strikes-deal-with-hackers-after-global-education-data-breach-affecting-australian-universities/news-story/ea8080e6b5c723cd754cb8a6e596c4c2",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-186",
@@ -3889,7 +3927,8 @@
    "affected_text": "Not stated",
    "threat_actor": "ShinyHunters",
    "summary": "University of Technology Sydney has disclosed possible exposure in the Canvas incident at vendor Instructure.",
-   "source_url": "https://www.uts.edu.au/news/2026/05/canvas-cyber-incident"
+   "source_url": "https://www.uts.edu.au/news/2026/05/canvas-cyber-incident",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-187",
@@ -3912,7 +3951,8 @@
    "affected_text": "Not stated",
    "threat_actor": "ShinyHunters",
    "summary": "Western Sydney University has disclosed possible exposure in the Canvas incident at vendor Instructure.",
-   "source_url": "https://www.westernsydney.edu.au/news-centre/stories/2026/canvas-cyber-incident"
+   "source_url": "https://www.westernsydney.edu.au/news-centre/stories/2026/canvas-cyber-incident",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-188",
@@ -4015,7 +4055,8 @@
    "affected_text": "Not stated",
    "threat_actor": "",
    "summary": "Menzies Group confirms a cyber incident after a third-party IT provider was breached.",
-   "source_url": "https://www.cyberdaily.au/security/13614-exclusive-major-cleaning-and-facility-services-firm-confirms-third-party-cyber-incident"
+   "source_url": "https://www.cyberdaily.au/security/13614-exclusive-major-cleaning-and-facility-services-firm-confirms-third-party-cyber-incident",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-193",
@@ -4135,7 +4176,8 @@
    "affected_text": "Not stated",
    "threat_actor": "",
    "summary": "Mosman Council is investigating a breach of a third-party platform used for some community services.",
-   "source_url": "https://mosman.nsw.gov.au/news/council-news/cyber-incident"
+   "source_url": "https://mosman.nsw.gov.au/news/council-news/cyber-incident",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-199",
@@ -4378,7 +4420,8 @@
    "affected_text": "Not stated",
    "threat_actor": "",
    "summary": "Keylend has disclosed a data breach.",
-   "source_url": "https://www.cyberdaily.au/security/13754-exclusive-keylend-warns-of-phishing-incident-following-single-account-breach"
+   "source_url": "https://www.cyberdaily.au/security/13754-exclusive-keylend-warns-of-phishing-incident-following-single-account-breach",
+   "entry_method": "Phishing"
   },
   {
    "id": "AU26-211",
@@ -4482,7 +4525,8 @@
    "affected_text": "Not stated",
    "threat_actor": "",
    "summary": "The AFP has charged two men after an EY graduate seconded to the Commonwealth Bank allegedly accessed the Prime Minister's banking details.",
-   "source_url": "https://thewest.com.au/politics/federal-politics/cba-anthony-albanese-banking-details-allegedly-accessed-by-ey-graduates-at-commonwealth-bank-c-22505822"
+   "source_url": "https://thewest.com.au/politics/federal-politics/cba-anthony-albanese-banking-details-allegedly-accessed-by-ey-graduates-at-commonwealth-bank-c-22505822",
+   "entry_method": "Insider"
   },
   {
    "id": "AU26-216",
@@ -4889,7 +4933,8 @@
    "affected_text": "Not stated",
    "threat_actor": "",
    "summary": "The charity suspended payments after a cyber incident at an external provider of its customer management platform, as it stated on 9 September.",
-   "source_url": "https://www.cyberdaily.au/security/14173-exclusive-not-for-profit-way-forward-suspends-payments-following-external-cyber-incident"
+   "source_url": "https://www.cyberdaily.au/security/14173-exclusive-not-for-profit-way-forward-suspends-payments-following-external-cyber-incident",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-236",
@@ -4972,7 +5017,8 @@
    "affected_text": "Not stated",
    "threat_actor": "",
    "summary": "An unauthorised email was distributed from a third-party mailing system; a small number of individuals are to be notified.",
-   "source_url": "https://www.wolfiq.com.au/australian-data-breaches"
+   "source_url": "https://www.wolfiq.com.au/australian-data-breaches",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-240",
@@ -4992,7 +5038,8 @@
    "affected_text": "Not stated",
    "threat_actor": "",
    "summary": "Names, phone numbers, addresses and booking data of guests at three K'gari tourism businesses may have been taken via the booking supplier.",
-   "source_url": "https://www.kingfisherbay.com/important-update-cybersecurity-incident/"
+   "source_url": "https://www.kingfisherbay.com/important-update-cybersecurity-incident/",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-241",
@@ -5015,7 +5062,8 @@
    "affected_text": "Not stated",
    "threat_actor": "",
    "summary": "Reflections Holidays and G'Day Parks warn customers about phishing emails referring to genuine bookings, after a breach at cloud provider RMS Cloud.",
-   "source_url": "https://www.cyberdaily.au/security/14364-aussie-holiday-park-operators-compromised-by-rms-cloud-third-party-breach"
+   "source_url": "https://www.cyberdaily.au/security/14364-aussie-holiday-park-operators-compromised-by-rms-cloud-third-party-breach",
+   "entry_method": "Vendor breach"
   },
   {
    "id": "AU26-242",
