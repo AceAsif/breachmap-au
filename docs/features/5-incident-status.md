@@ -24,8 +24,8 @@ Only dates that the incident's own `source_url` states, checked on 2026-12-18:
 | AU26-204 Kalkine Media | claimed_date | 2026-06-06 | "Over the weekend (6 June), threat actor 2019 listed" |
 | AU26-205 Kinetic Education | claimed_date | 2026-06-08 | "in an 8 June leak post" |
 | AU26-221 West African Resources | claimed_date | 2026-07-26 | "in a leak post dated 26 July" |
-| AU26-230 (Victorian dental practice) | claimed_date | 2026-08-12 | "in a 12 August post on its darknet leak site" |
-| AU26-231 (truck trailer firm) | claimed_date | 2026-08-12 | "The company was listed on 12 August" |
+| AU26-230 Brighton East Dental Clinic | claimed_date | 2026-08-12 | "in a 12 August post on its darknet leak site" |
+| AU26-231 Midland | claimed_date | 2026-08-12 | "The company was listed on 12 August" |
 | AU26-237 Leisure Coast Kitchens | claimed_date | 2026-09-16 | "in a 16 September leak post" |
 | AU26-181 University of Canberra | confirmed_date | 2026-05-06 | "advice from Instructure received on 6 May 2026, confirmed that the incident..." |
 
