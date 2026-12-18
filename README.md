@@ -22,7 +22,7 @@ npm test           # run the tests (Node 22.18+)
 |------|------------|
 | `public/data/incidents_2026.json` | The incident data the site shows |
 | `public/data/au-states.geojson` | State boundaries from [Natural Earth](https://www.naturalearthdata.com/) 1:50m admin-1 (public domain) |
-| `data/incidents_2026.csv` | The same data as CSV, for spreadsheets (not read by the site) |
+| `data/incidents_2026.csv` | The same data as CSV, for spreadsheets. Not read by the site, but the build copies it to `dist/data/` for the **Download CSV** button |
 | `data/candidates.json` | Stories found by the news collector, waiting for review (not read by the site) |
 | `docs/design/mockup.html` | The design reference; open it in a browser |
 | `src/lib/data.ts` | Loading, filtering and formatting |
