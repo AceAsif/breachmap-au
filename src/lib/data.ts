@@ -92,6 +92,22 @@ export const countBy = (list: Incident[], k: keyof Incident) => {
   return [...c.entries()].sort((a, b) => b[1] - a[1])
 }
 
+/** A group's name without the "(claimed)" note, e.g. "Qilin (claimed)" -> "Qilin". */
+export const actorName = (t: string) => t.replace(/\s*\(claimed\)\s*$/i, '').trim()
+
+/** Incidents grouped by threat actor (names compared ignoring case), biggest group first. */
+export function byActor(list: Incident[]) {
+  const groups = new Map<string, { name: string; items: Incident[] }>()
+  for (const r of list) {
+    const name = actorName(r.threat_actor)
+    if (!name) continue
+    const g = groups.get(name.toLowerCase()) ?? groups.set(name.toLowerCase(), { name, items: [] }).get(name.toLowerCase())!
+    g.items.push(r)
+  }
+  for (const g of groups.values()) g.items.sort((a, b) => b.date_reported.localeCompare(a.date_reported))
+  return [...groups.values()].sort((a, b) => b.items.length - a.items.length || a.name.localeCompare(b.name))
+}
+
 export function fmtDate(d: string) {
   const [y, m, dd] = d.split('-')
   return `${+dd} ${MONTHS[+m - 1]} ${y}`
