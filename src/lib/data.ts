@@ -47,13 +47,19 @@ export const NO_FILTERS: Filters = { state: '', sector: '', subSector: '', type:
 export const STATES = ['NSW', 'VIC', 'QLD', 'WA', 'SA', 'TAS', 'ACT', 'NT', 'National', 'Unknown']
 export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
-const url = (file: string) => `${import.meta.env.BASE_URL}data/${file}`
+export const dataUrl = (file: string) => `${import.meta.env.BASE_URL}data/${file}`
 
 export async function loadJSON<T>(file: string): Promise<T> {
-  const res = await fetch(url(file))
+  const res = await fetch(dataUrl(file))
   if (!res.ok) throw new Error(`Could not load ${file} (${res.status})`)
   return res.json() as Promise<T>
 }
+
+/** Files for the open-data download buttons (the CSV is copied into the build by vite.config.ts). */
+export const DOWNLOADS = [
+  { label: 'Download CSV', file: 'incidents_2026.csv' },
+  { label: 'Download JSON', file: 'incidents_2026.json' },
+]
 
 export const loadIncidents = () => loadJSON<Dataset>('incidents_2026.json')
 
