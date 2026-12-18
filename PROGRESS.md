@@ -1,26 +1,23 @@
-# Progress - Add sub-sectors under each sector
-Branch: add-sub-sectors
-Last updated: 2026-12-16
+# Progress - 10 site features (one branch and PR each)
+Branch: feature/incident-status
+Last updated: 2026-12-18 19:57
+
+Each feature branch starts from main, so this file only lists the features
+finished before this branch was made. Nothing is merged.
 
 ## Done
-- Step 1: Added `sub_sector` to data/incidents_2026.csv (after `sector`), public/data/incidents_2026.json and the `Incident` type in src/lib/data.ts.
-- Step 2: Filled `sub_sector` for all 243 incidents from organisation and summary; `General` where unsure.
-- Step 3: Moved AU26-032 Goodstone Group from Other to Travel & hospitality ("Tasmanian hospitality group"). The other 6 "Other" incidents stay.
-- Step 4: Sub-sector filter next to Sector (only the chosen sector's sub-sectors, resets when the sector changes, also from the sector chart); sub-sector in the detail panel and a table column.
-- Step 5: collect_news.py adds `suggested_sector` / `suggested_sub_sector` to each candidate; README documents `sub_sector` with a table of names.
-- Step 6: Tests (10/10) and build pass; news script self-test passes. New tests in tests/subsector.test.ts.
-- Step 7: Commit, push, PR.
-
-## In progress
-- Nothing.
+- Feature 1: feature/timeline-player - PR https://github.com/AceAsif/breachmap-au/pull/9
+- Feature 2: feature/stats-page - PR https://github.com/AceAsif/breachmap-au/pull/10
+- Feature 3: feature/am-i-affected - PR https://github.com/AceAsif/breachmap-au/pull/11
+- Feature 4: feature/rss-digest - PR https://github.com/AceAsif/breachmap-au/pull/12
+- Feature 5: feature/incident-status - PR (opening)
 
 ## Next step
-- Review and squash-merge the PR.
+- Feature 6: branch feature/threat-actor-pages from latest main
 
 ## Decisions
-- One commit with the message the user asked for, instead of one per step.
-- The sub-sector select is disabled ("Pick a sector first") until a sector is chosen.
-- Sub-sector lists in the filter come from the data, so a new name in the data shows up automatically.
+- Every branch starts from main; PRs touching the same lines (App.tsx, CSV header, PROGRESS.md) will need a small rebase when merged one after another.
+- New data fields stay empty unless a source supports them. See each docs/features report.
 
 ## Problems / questions for the user
-- The `ponytail` skill and `claude-mem` are not installed in this environment.
+- See the "Limits" part of each docs/features report.
