@@ -1,26 +1,25 @@
-# Progress - Add sub-sectors under each sector
-Branch: add-sub-sectors
-Last updated: 2026-12-16
+# Progress - Add AMP Bank breach (Simpology)
+Branch: add-amp-bank
+Last updated: 2026-12-19
 
 ## Done
-- Step 1: Added `sub_sector` to data/incidents_2026.csv (after `sector`), public/data/incidents_2026.json and the `Incident` type in src/lib/data.ts.
-- Step 2: Filled `sub_sector` for all 243 incidents from organisation and summary; `General` where unsure.
-- Step 3: Moved AU26-032 Goodstone Group from Other to Travel & hospitality ("Tasmanian hospitality group"). The other 6 "Other" incidents stay.
-- Step 4: Sub-sector filter next to Sector (only the chosen sector's sub-sectors, resets when the sector changes, also from the sector chart); sub-sector in the detail panel and a table column.
-- Step 5: collect_news.py adds `suggested_sector` / `suggested_sub_sector` to each candidate; README documents `sub_sector` with a table of names.
-- Step 6: Tests (10/10) and build pass; news script self-test passes. New tests in tests/subsector.test.ts.
-- Step 7: Commit, push, PR.
+- Step 1: Branch add-amp-bank from up-to-date main.
+- Step 2: Checked open PRs #8-#19. Highest id in use is AU26-247 (PR #8), so the new row is AU26-248. No AMP or Simpology row on main or in any open PR.
+- Step 3: Added AU26-248 AMP Bank to data/incidents_2026.csv: Finance / Banking, Third-party / supply chain, Confirmed, Sydney NSW (hq), 4950 affected.
+- Step 4: Added the same incident to public/data/incidents_2026.json (indent 1, CRLF, as before); coverage now ends 2026-12-18, compiled 2026-12-19. No extra fields: claimed/confirmed/notified dates (PR #13) and entry_method (PR #15) are not on main.
+- Step 5: tests/subsector.test.ts no longer hardcodes 243 rows; it uses the same line as PR #8. Tests 10/10 and build pass.
+- Step 6: Commit, push, PR.
 
 ## In progress
 - Nothing.
 
 ## Next step
-- Review and squash-merge the PR.
+- Review and squash-merge the PR. If PR #8 is merged first, rebase this branch and keep both sets of new rows.
 
 ## Decisions
-- One commit with the message the user asked for, instead of one per step.
-- The sub-sector select is disabled ("Pick a sector first") until a sector is chosen.
-- Sub-sector lists in the filter come from the data, so a new name in the data shows up automatically.
+- attack_type is "Third-party / supply chain": the breach was at a vendor (Simpology), and the file uses this value for other vendor breaches.
+- Location: AMP head office is 50 Bridge St, Sydney; used the Sydney coordinates already in the file.
+- One commit with the message the user asked for.
 
 ## Problems / questions for the user
-- The `ponytail` skill and `claude-mem` are not installed in this environment.
+- This PR and PR #8 both append rows at the end of the CSV and JSON and change coverage/compiled, so whichever merges second needs a small conflict fix.
