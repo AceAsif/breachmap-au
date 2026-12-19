@@ -8,7 +8,7 @@ const all = (JSON.parse(readFileSync(new URL('../public/data/incidents_2026.json
 const csv = readFileSync(new URL('../data/incidents_2026.csv', import.meta.url), 'utf8')
 
 test('every incident has a sub-sector, and each sector uses at most 5 besides "General"', () => {
-  assert.equal(all.length, 243)
+  assert.equal(all.length, csv.trim().split('\n').length - 1) // JSON and CSV hold the same rows
   for (const r of all) assert.ok(r.sub_sector?.trim(), r.id)
   for (const s of uniq(all, 'sector')) {
     const subs = subSectorsOf(all, s).filter(x => x !== 'General')
