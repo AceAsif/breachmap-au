@@ -1,7 +1,7 @@
 {
  "title": "Australian cyber incidents reported in 2026",
- "coverage": "2026-01-01 to 2026-12-15",
- "compiled": "2026-12-17",
+ "coverage": "2026-01-01 to 2026-12-18",
+ "compiled": "2026-12-19",
  "notes": [
   "date_reported is the date the incident was disclosed or first reported, not always when it happened.",
   "location_basis: reported = place named in news; hq = organisation head office (inferred); national = nationwide or global platform; unknown = no place found.",
@@ -5208,6 +5208,30 @@
    "threat_actor": "",
    "summary": "Unauthorised access to customer systems at bill management subsidiary 1Bill, found by Origin security testing; systems taken offline. Data involved not yet known.",
    "source_url": "https://announcements.asx.com.au/asxpdf/20261214/pdf/077szg01ttlq1v.pdf"
+  },
+  {
+   "id": "AU26-248",
+   "date_reported": "2026-12-18",
+   "month": "2026-12",
+   "organisation": "AMP Bank",
+   "aliases": [
+    "AMP",
+    "Simpology"
+   ],
+   "sector": "Finance",
+   "sub_sector": "Banking",
+   "attack_type": "Third-party / supply chain",
+   "status": "Confirmed",
+   "state": "NSW",
+   "place": "Sydney",
+   "location_basis": "hq",
+   "lat": -33.8688,
+   "lon": 151.2093,
+   "affected_count": 4950,
+   "affected_text": "About 4,950 home loan customers (preliminary)",
+   "threat_actor": "",
+   "summary": "Unauthorised access at Simpology, a provider for AMP Bank's mortgage lending, exposed identity documents, personal details and mortgage application records. AMP says savings and transaction accounts were not affected.",
+   "source_url": "https://www.abc.net.au/news/2026-12-18/amp-confirms-cyber-attack-affecting-nearly-5000-people/107518942"
   }
  ]
 }
