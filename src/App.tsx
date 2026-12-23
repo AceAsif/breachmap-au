@@ -5,8 +5,10 @@ import DetailPanel from './components/DetailPanel'
 import Filters from './components/Filters'
 import IncidentTable from './components/IncidentTable'
 import MapView, { groupPins, makeProjection, NAT, placeKey } from './components/Map'
+import StatsPage from './components/StatsPage'
 import AffectedCheck from './components/AffectedCheck'
 import StyleSwitch from './components/StyleSwitch'
+import TimelinePlayer from './components/TimelinePlayer'
 import { affectedLabel, bySize, countBy, type Dataset, type Filters as F, filterIncidents, fmtDate, type Incident, loadIncidents, loadJSON, MONTHS, NO_FILTERS, updateFilters } from './lib/data'
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
@@ -31,7 +33,7 @@ function Stats({ all }: { all: Incident[] }) {
   )
 }
 
-/** The page hash, e.g. "#/check". Plain anchors like "#trends" stay on the map page. */
+/** The page hash, e.g. "#/stats". Plain anchors like "#trends" stay on the map page. */
 function useHash() {
   const [hash, setHash] = useState(location.hash)
   useEffect(() => {
@@ -81,12 +83,14 @@ export default function App() {
     <>
       <header className="top"><div className="wrap">
         <a className="logo" href="#map-view"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="14" cy="14" r="6" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="14" cy="14" r="2.5" style={{ fill: 'var(--pin)' }} /></svg>BreachMap AU</a>
-        <nav aria-label="Main"><a href="#map-view">Map</a><a href="#trends">Trends</a><a href="#list">All incidents</a><a href="#/check">Am I affected?</a><a href="#about">About the data</a></nav>
+        <nav aria-label="Main"><a href="#map-view">Map</a><a href="#trends">Trends</a><a href="#list">All incidents</a><a href="#/stats">Stats</a><a href="#C:/Program Files/Git/check">Am I affected?</a><a href="#about">About the data</a></nav>
         <StyleSwitch />
       </div></header>
-      {hash === '#/check' ? <main><AffectedCheck all={all} /></main> : <main>
+      {hash === '#/check' ? <main><AffectedCheck all={all} /></main>
+        : hash === '#/stats' ? <main><StatsPage all={all} /></main> : <main>
         <Stats all={all} />
         <Filters all={all} filters={filters} shown={list.length} onChange={change} onReset={() => change(NO_FILTERS)} />
+        <TimelinePlayer month={filters.month} onMonth={month => change({ month })} />
         <div className="wrap main">
           <MapView geo={geo} proj={proj} groups={groups} list={list} selected={cluster} onPick={k => { setPlace(k); setSelId(null) }} />
           <DetailPanel list={list} place={placeView} selected={selected} onSelect={id => { setSelId(id); if (!place) pickIncident(all.find(r => r.id === id)!) }} />

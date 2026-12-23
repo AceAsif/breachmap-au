@@ -2,7 +2,7 @@ name: Collect news candidates
 
 on:
   schedule:
-    - cron: '0 21 * * 0' # weekly, Monday 7-8am in Sydney
+    - cron: '17 */3 * * *' # every 3 hours: ABC's feed only holds about 7 hours of stories
   workflow_dispatch:
 
 permissions:
@@ -18,6 +18,13 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/collect_news.py --self-test
+      # The review file lives on the PR branch, not main: load it so earlier suggestions are kept.
+      - run: |
+          branch=$(git ls-remote --heads origin news-candidates)
+          if [ -n "$branch" ]; then
+            git fetch --depth=1 origin news-candidates
+            git show FETCH_HEAD:data/candidates.json > data/candidates.json
+          fi
       - run: python scripts/collect_news.py
       # The PR may only touch the review file; the incident data is edited by hand.
       - run: git diff --exit-code -- public/data/incidents_2026.json

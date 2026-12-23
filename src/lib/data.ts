@@ -47,6 +47,12 @@ export const NO_FILTERS: Filters = { state: '', sector: '', subSector: '', type:
 export const STATES = ['NSW', 'VIC', 'QLD', 'WA', 'SA', 'TAS', 'ACT', 'NT', 'National', 'Unknown']
 export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
+/** The month after `m` ('' counts as before January); null after December. */
+export function nextMonth(m: string): string | null {
+  const i = m ? +m.slice(5) : 0
+  return i >= 12 ? null : `2026-${String(i + 1).padStart(2, '0')}`
+}
+
 const url = (file: string) => `${import.meta.env.BASE_URL}data/${file}`
 
 export async function loadJSON<T>(file: string): Promise<T> {
@@ -106,6 +112,16 @@ export function parsePicked(raw: string | null): string[] {
   } catch {
     return []
   }
+}
+
+/** Incidents per month of 2026, split by status. */
+export function monthTable(list: Incident[]) {
+  const rows = MONTHS.map((name, i) => ({ month: `2026-${String(i + 1).padStart(2, '0')}`, name, total: 0, Confirmed: 0, Claimed: 0, Attempted: 0 }))
+  for (const r of list) {
+    const row = rows[+r.month.slice(5) - 1]
+    if (row) { row.total++; row[r.status]++ }
+  }
+  return rows
 }
 
 export function fmtDate(d: string) {

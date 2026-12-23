@@ -41,6 +41,12 @@ button{font:inherit;cursor:pointer}
 .orglist input{width:20px;height:20px;accent-color:var(--pin)}
 .hit{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
 .hit h3{margin:0 0 4px}
+.stats{padding-block:24px}
+.stats tbody tr{cursor:auto}
+.stats caption{text-align:left;padding:10px 12px}
+.player{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-block:12px 0}
+.player input[type=range]{flex:1 1 240px;accent-color:var(--pin);min-height:44px}
+.player output{font-family:var(--lfont);min-width:9em}
 .count{margin-left:auto;font-size:14px;color:var(--soft)}
 .main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;padding-block:20px}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
