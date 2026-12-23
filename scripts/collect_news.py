@@ -83,6 +83,13 @@ ENTRY_HINTS = [
     (r"insider|former (staff|employee)|rogue (staff|employee)", "Insider"),
 ]
 ENTRY_HINTS = [(re.compile(p, re.I), m) for p, m in ENTRY_HINTS]
+# Words that point to a step on the incident timeline. The reviewer still takes the date from the source.
+STATUS_HINTS = [
+    (re.compile(r"leak site|listed|claim(s|ed)? (to have|responsibility)|threat actor claims", re.I), "claimed_date"),
+    (re.compile(r"\bconfirm(s|ed)\b", re.I), "confirmed_date"),
+    (re.compile(r"notif(y|ies|ied|ying)|(told|contact(ed|ing)|emailed|warn(ed|ing)) (customers|patients|members|students|staff|users)", re.I), "notified_date"),
+]
+DATE_FIELDS = ("claimed_date", "confirmed_date", "notified_date")
 TAG_RE = re.compile(r"<[^>]+>")
 USER_AGENT = "BreachMapAU-news-collector/1.0"
 
@@ -124,6 +131,7 @@ def parse_feed(xml_bytes: bytes, feed: dict) -> list[dict]:
             "mentions_australia": au,
             **dict(zip(("suggested_sector", "suggested_sub_sector"), suggest_sector(text))),
             "suggested_entry_method": suggest_entry(text),
+            "status_hints": status_hints(text),
         })
     return found
 
@@ -139,6 +147,11 @@ def suggest_sector(text: str) -> tuple[str, str]:
 def suggest_entry(text: str) -> str:
     """Guess entry_method from a story's words; "" when nothing fits."""
     return next((m for pat, m in ENTRY_HINTS if pat.search(text)), "")
+
+
+def status_hints(text: str) -> list[str]:
+    """Timeline fields (claimed_date, confirmed_date, notified_date) the story may give a date for."""
+    return [field for pat, field in STATUS_HINTS if pat.search(text)]
 
 
 def fetch(url: str) -> bytes:
@@ -172,6 +185,19 @@ def on_site(c: dict, patterns: list[tuple[str, re.Pattern]]) -> list[str]:
     return [label for label, pat in patterns if pat.search(text)]
 
 
+def actor_patterns(incidents: list[dict]) -> list[tuple[str, re.Pattern]]:
+    """Known group names from the data ("Qilin (claimed)" -> "Qilin"), matched as whole words, case-sensitive."""
+    names = {re.sub(r"\s*\(claimed\)$", "", r.get("threat_actor") or "", flags=re.I).strip() for r in incidents}
+    names = sorted(n for n in names if len(n) >= 3 and not n.isdigit())  # bare numbers like "2019" match too much
+    return [(n, re.compile(rf"(?<!\w){re.escape(n)}(?!\w)")) for n in names]
+
+
+def actor_hints(c: dict, patterns: list[tuple[str, re.Pattern]]) -> list[str]:
+    """Known threat actors the story names. A hint for threat_actor only: check the story."""
+    text = f"{c['title']} {c['summary']}"
+    return [name for name, pat in patterns if pat.search(text)]
+
+
 def merge(old: list[dict], new: list[dict], skip: set[str]) -> list[dict]:
     """Keep earlier candidates (a reviewer may be part-way through), add new ones, drop ones already mapped."""
     by_url = {c["url"]: c for c in old}
@@ -194,19 +220,25 @@ def main() -> int:
     old = json.loads(OUT.read_text(encoding="utf-8"))["candidates"] if OUT.exists() else []
     incidents = load_incidents()
     candidates = merge(old, new, {r["source_url"] for r in incidents})
-    patterns = org_patterns(incidents)
+    patterns, actors = org_patterns(incidents), actor_patterns(incidents)
     for c in candidates:
         c["already_on_site"] = on_site(c, patterns)
+        c["threat_actor_hints"] = actor_hints(c, actors)
         if "suggested_sub_sector" not in c:  # candidates saved before sub-sectors existed
             c["suggested_sector"], c["suggested_sub_sector"] = suggest_sector(f"{c['title']} {c['summary']}")
         if "suggested_entry_method" not in c:  # candidates saved before entry_method existed
             c["suggested_entry_method"] = suggest_entry(f"{c['title']} {c['summary']}")
+        if "status_hints" not in c:  # candidates saved before the status timeline existed
+            c["status_hints"] = status_hints(f"{c['title']} {c['summary']}")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({
         "note": "Possible incidents for review. Not shown on the site. Copy checked ones into public/data/incidents_2026.json by hand, "
                 "with a sector and sub_sector (suggested_sector and suggested_sub_sector are only guesses). "
                 "already_on_site lists site incidents the story names: usually a follow-up to update, not a new incident. "
-                "suggested_entry_method is a guess: set entry_method only if the story says how the attackers got in.",
+                "suggested_entry_method is a guess: set entry_method only if the story says how the attackers got in. "
+                "threat_actor_hints lists known groups the story names: set threat_actor only if the story says that group did it. "
+                "status_hints names the timeline dates (claimed_date, confirmed_date, notified_date) the story may support: "
+                "fill one only with a date the source states.",
         "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "feed_errors": errors,
         "candidates": candidates,
@@ -241,6 +273,13 @@ def self_test() -> None:
     assert suggest_entry("Council hit by ransomware") == ""
     methods = {"Vendor breach", "Stolen logins", "Misconfiguration", "Software flaw", "Phishing", "Insider"}
     assert all(r.get("entry_method", "") in methods | {""} for r in load_incidents()), "unknown entry_method"
+    assert status_hints("Qilin listed the company on its leak site") == ["claimed_date"]
+    assert status_hints("Insurer confirms breach and has notified customers") == ["confirmed_date", "notified_date"]
+    assert status_hints("Council investigates outage") == []
+    for r in load_incidents():  # optional timeline dates must be real YYYY-MM-DD dates in 2026
+        for f in DATE_FIELDS:
+            if r.get(f):
+                assert datetime.strptime(r[f], "%Y-%m-%d").year == 2026, (r["id"], f, r[f])
     assert "<" not in abc[0]["summary"] and "&amp;" not in abc[0]["summary"], abc[0]["summary"]
     it = parse_feed(sample, {"name": "iTnews", "needs_au": False})
     assert [c["url"] for c in it] == ["https://example.com/a", "https://example.com/b"], it
@@ -261,6 +300,11 @@ def self_test() -> None:
     assert hits("SunDoctors patients notified") == ["AU26-004"]
     assert hits("New council breach") == []
     assert load_incidents(), "incidents file should be readable"
+    acts = actor_patterns([{"threat_actor": "Qilin (claimed)"}, {"threat_actor": "2019"}, {"threat_actor": ""}, {"threat_actor": "Play"}])
+    assert [n for n, _ in acts] == ["Play", "Qilin"], acts
+    hint = lambda t: actor_hints({"title": t, "summary": ""}, acts)
+    assert hint("Qilin claims attack on clinic") == ["Qilin"]
+    assert hint("Kids at play after the 2019 floods") == [], "case-sensitive, no bare numbers"
     print("self-test passed")
 
 

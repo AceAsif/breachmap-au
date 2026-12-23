@@ -1,0 +1,14 @@
+// Run with `npm test` (Node's built-in runner; Node 22.18+ runs TypeScript directly).
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { nextMonth } from '../src/lib/data.ts'
+
+test('the timeline steps January to December, then stops', () => {
+  assert.equal(nextMonth(''), '2026-01')
+  assert.equal(nextMonth('2026-01'), '2026-02')
+  assert.equal(nextMonth('2026-09'), '2026-10')
+  assert.equal(nextMonth('2026-12'), null)
+  let m = '', steps = 0
+  for (let n = nextMonth(m); n; n = nextMonth(m)) { m = n; steps++ }
+  assert.equal(steps, 12)
+})
