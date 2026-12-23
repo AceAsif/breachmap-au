@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { shareUrl } from '../lib/share'
-import { bySize, fmtDate, fmtN, hasPlace, safeUrl, type Incident } from '../lib/data'
+import { adviceFor } from '../lib/advice'
+import { actorName, bySize, fmtDate, fmtN, hasPlace, safeUrl, statusSteps, type Incident } from '../lib/data'
 
 function ShareLink({ id }: { id: string }) {
   const [copied, setCopied] = useState(false)
@@ -19,6 +20,7 @@ function ShareLink({ id }: { id: string }) {
 
 function IncidentView({ r }: { r: Incident }) {
   const link = safeUrl(r.source_url)
+  const advice = adviceFor(r)
   const where = !hasPlace(r)
     ? (r.state === 'National' ? 'Nationwide' : 'No place found')
     : `${r.place}, ${r.state}${r.location_basis === 'hq' ? ' (head office)' : ''}`
@@ -35,13 +37,25 @@ function IncidentView({ r }: { r: Incident }) {
       <dl>
         <dt>Where</dt><dd>{where}</dd>
         <dt>Sector</dt><dd>{r.sector}{r.sub_sector ? ` · ${r.sub_sector}` : ''}</dd>
+        {r.entry_method && <><dt>How they got in</dt><dd>{r.entry_method}</dd></>}
         <dt>Affected</dt><dd>{r.affected_text || 'Not stated'}</dd>
-        {r.threat_actor && <><dt>Group</dt><dd>{r.threat_actor}</dd></>}
+        {r.threat_actor && <><dt>Group</dt><dd><a href={`#/groups/${encodeURIComponent(actorName(r.threat_actor))}`}>{r.threat_actor}</a></dd></>}
       </dl>
+      <h3>Timeline</h3>
+      <ol className="steps">
+        {statusSteps(r).map(s => <li key={s.label}><span className="when">{fmtDate(s.date)}</span> {s.label}</li>)}
+      </ol>
       {link
         ? <a className="src" href={link.href} target="_blank" rel="noopener noreferrer">Read the source on {link.hostname.replace(/^www\./, '')}</a>
         : <p className="when">Source: {r.source_url}</p>}
       <ShareLink key={r.id} id={r.id} />
+      {advice.length > 0 && (
+        <div className="todo">
+          <h3>What to do now</h3>
+          <p className="when">The report mentions:</p>
+          <ul>{advice.map(a => <li key={a.key}><a href={`#/help/${a.key}`}>{a.label}</a></li>)}</ul>
+        </div>
+      )}
     </>
   )
 }
