@@ -4,3 +4,4 @@ __pycache__
 *.log
 .claude
 grok-review
+PROGRESS.md
