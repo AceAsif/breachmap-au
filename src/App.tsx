@@ -83,7 +83,7 @@ export default function App() {
     <>
       <header className="top"><div className="wrap">
         <a className="logo" href="#map-view"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="14" cy="14" r="6" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="14" cy="14" r="2.5" style={{ fill: 'var(--pin)' }} /></svg>BreachMap AU</a>
-        <nav aria-label="Main"><a href="#map-view">Map</a><a href="#trends">Trends</a><a href="#list">All incidents</a><a href="#/stats">Stats</a><a href="#C:/Program Files/Git/check">Am I affected?</a><a href="#about">About the data</a></nav>
+        <nav aria-label="Main"><a href="#map-view">Map</a><a href="#trends">Trends</a><a href="#list">All incidents</a><a href="#/stats">Stats</a><a href="#/check">Am I affected?</a><a href="#about">About the data</a></nav>
         <StyleSwitch />
       </div></header>
       {hash === '#/check' ? <main><AffectedCheck all={all} /></main>
@@ -102,7 +102,7 @@ export default function App() {
         }} />
       </main>}
       <footer id="about"><div className="wrap">
-        <div><h4>About the data</h4><p>Compiled on {fmtDate(data.compiled)} from public trackers (Ironsights, Assured, Man of Many, CyberSecurity Hunter) and news reports from ABC, SBS, iTnews and Cyber Daily. Each incident links to its source.</p></div>
+        <div><h4>About the data</h4><p>Compiled on {fmtDate(data.compiled)} from public trackers (Ironsights, Assured, Man of Many, CyberSecurity Hunter) and news reports from ABC, SBS, iTnews and Cyber Daily. Each incident links to its source. <a href={`${import.meta.env.BASE_URL}feed.xml`}>Weekly digest (RSS)</a></p></div>
         <div><h4>How to read it</h4><p>Dates are when the incident was reported. Pins sit at the place named in the news, or the organisation's head office when no place was given. "Claimed" means only the attackers say it happened.</p></div>
         <div><h4>Map</h4><p>State boundaries from <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain). Covers {data.coverage}.</p></div>
       </div></footer>
