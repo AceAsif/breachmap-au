@@ -22,6 +22,10 @@ export interface Incident {
   threat_actor: string
   summary: string
   source_url: string
+  /** Optional YYYY-MM-DD dates, set only when a source gives them. */
+  claimed_date?: string
+  confirmed_date?: string
+  notified_date?: string
 }
 
 export interface Dataset {
@@ -96,6 +100,18 @@ export const countBy = (list: Incident[], k: keyof Incident) => {
   const c = new Map<string, number>()
   for (const r of list) c.set(String(r[k]), (c.get(String(r[k])) ?? 0) + 1)
   return [...c.entries()].sort((a, b) => b[1] - a[1])
+}
+
+/** The known steps of an incident (reported, claimed, confirmed, people told), in date order. */
+export function statusSteps(r: Incident): { label: string; date: string }[] {
+  // Same-day ties keep this order: a claim or confirmation is usually what gets reported.
+  const steps = [
+    { label: 'Claimed by attackers', date: r.claimed_date ?? '' },
+    { label: 'Confirmed by the organisation', date: r.confirmed_date ?? '' },
+    { label: 'First reported', date: r.date_reported },
+    { label: 'Customers told', date: r.notified_date ?? '' },
+  ]
+  return steps.filter(s => s.date).sort((a, b) => a.date.localeCompare(b.date))
 }
 
 /** Incidents for the organisations a person picked, newest first. */

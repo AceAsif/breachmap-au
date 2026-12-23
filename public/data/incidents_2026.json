@@ -3553,7 +3553,8 @@
    "affected_text": "Not stated",
    "threat_actor": "Anubis (claimed)",
    "summary": "Anubis listed the company on 4 April and claims 57 GB and over 68,000 files, including aircraft documents and access cards.",
-   "source_url": "https://www.cyberdaily.au/security/13437-exclusive-anubis-ransomware-gang-claims-hack-of-wa-based-shine-aviation"
+   "source_url": "https://www.cyberdaily.au/security/13437-exclusive-anubis-ransomware-gang-claims-hack-of-wa-based-shine-aviation",
+   "claimed_date": "2026-04-04"
   },
   {
    "id": "AU26-171",
@@ -3573,7 +3574,8 @@
    "affected_text": "Not stated",
    "threat_actor": "Space Bears (claimed)",
    "summary": "Space Bears listed the hotel on 6 April and claims to hold personal data on guests and staff and financial documents.",
-   "source_url": "https://www.cyberdaily.au/security/13440-exclusive-victorian-resort-hotel-allegedly-breached-by-space-bears-ransomware"
+   "source_url": "https://www.cyberdaily.au/security/13440-exclusive-victorian-resort-hotel-allegedly-breached-by-space-bears-ransomware",
+   "claimed_date": "2026-04-06"
   },
   {
    "id": "AU26-172",
@@ -3673,7 +3675,8 @@
    "affected_text": "Not stated",
    "threat_actor": "SafePay",
    "summary": "SafePay listed the society on 16 April and threatened to publish data.",
-   "source_url": "https://www.cyberdaily.au/security/13499-exclusive-sa-genealogical-research-firm-confirms-cyber-incident-following-safepay-ransom-claims"
+   "source_url": "https://www.cyberdaily.au/security/13499-exclusive-sa-genealogical-research-firm-confirms-cyber-incident-following-safepay-ransom-claims",
+   "claimed_date": "2026-04-16"
   },
   {
    "id": "AU26-177",
@@ -3780,7 +3783,8 @@
    "affected_text": "Not stated",
    "threat_actor": "ShinyHunters",
    "summary": "Instructure confirmed on 6 May that the Canvas breach hit the University of Canberra.",
-   "source_url": "https://www.canberra.edu.au/about-uc/media/media-releases/2026/may/australia-wide-canvas-learning-management-platform-breach"
+   "source_url": "https://www.canberra.edu.au/about-uc/media/media-releases/2026/may/australia-wide-canvas-learning-management-platform-breach",
+   "confirmed_date": "2026-05-06"
   },
   {
    "id": "AU26-182",
@@ -4095,7 +4099,8 @@
    "affected_text": "Not stated",
    "threat_actor": "Qilin (claimed)",
    "summary": "Qilin listed the company on 24 May in a leak post with few details.",
-   "source_url": "https://www.cyberdaily.au/security/13644-exclusive-marketing-merchandise-firm-branded-products-listed-by-qilin-ransomware"
+   "source_url": "https://www.cyberdaily.au/security/13644-exclusive-marketing-merchandise-firm-branded-products-listed-by-qilin-ransomware",
+   "claimed_date": "2026-05-24"
   },
   {
    "id": "AU26-197",
@@ -4258,7 +4263,8 @@
    "affected_text": "about 2,900 records (hacker's claim)",
    "threat_actor": "",
    "summary": "The hacker 2019 listed Kalkine Media on 6 June, claiming personal data on more than 2,900 customers.",
-   "source_url": "https://www.cyberdaily.au/security/13712-exclusive-2019-claims-cyber-incident-on-aussie-asx-and-financial-market-research-firm"
+   "source_url": "https://www.cyberdaily.au/security/13712-exclusive-2019-claims-cyber-incident-on-aussie-asx-and-financial-market-research-firm",
+   "claimed_date": "2026-06-06"
   },
   {
    "id": "AU26-205",
@@ -4278,7 +4284,8 @@
    "affected_text": "Not stated",
    "threat_actor": "Qilin (claimed)",
    "summary": "Qilin listed the company on 8 June with few details.",
-   "source_url": "https://www.cyberdaily.au/security/13766-exclusive-qilin-ransomware-claims-hack-of-aussie-k-12-tutoring-provider"
+   "source_url": "https://www.cyberdaily.au/security/13766-exclusive-qilin-ransomware-claims-hack-of-aussie-k-12-tutoring-provider",
+   "claimed_date": "2026-06-08"
   },
   {
    "id": "AU26-206",
@@ -4606,7 +4613,8 @@
    "affected_text": "Not stated",
    "threat_actor": "Deadlock (claimed)",
    "summary": "Deadlock claimed the company in a leak post dated 26 July.",
-   "source_url": "https://www.cyberdaily.au/security/13961-exclusive-australian-mining-firm-west-african-resources-suffers-alleged-data-breach"
+   "source_url": "https://www.cyberdaily.au/security/13961-exclusive-australian-mining-firm-west-african-resources-suffers-alleged-data-breach",
+   "claimed_date": "2026-07-26"
   },
   {
    "id": "AU26-222",
@@ -4789,7 +4797,8 @@
    "affected_text": "Not stated",
    "threat_actor": "INC Ransom (claimed)",
    "summary": "INC Ransom claimed the breach on 12 August and published what appears to be patient data, including X-rays and specialist reports.",
-   "source_url": "https://www.cyberdaily.au/security/14057-exclusive-patient-data-potentially-compromised-in-alleged-dental-clinic-data-breach"
+   "source_url": "https://www.cyberdaily.au/security/14057-exclusive-patient-data-potentially-compromised-in-alleged-dental-clinic-data-breach",
+   "claimed_date": "2026-08-12"
   },
   {
    "id": "AU26-231",
@@ -4809,7 +4818,8 @@
    "affected_text": "Not stated",
    "threat_actor": "Cl0p (claimed)",
    "summary": "Cl0p listed the firm on 12 August among dozens of victims, claiming half a gigabyte including project information and a database.",
-   "source_url": "https://www.cyberdaily.au/security/14048-exclusive-australian-truck-trailer-company-midland-among-dozens-of-victims-listed-by-cl0p-cyber-extortion-group"
+   "source_url": "https://www.cyberdaily.au/security/14048-exclusive-australian-truck-trailer-company-midland-among-dozens-of-victims-listed-by-cl0p-cyber-extortion-group",
+   "claimed_date": "2026-08-12"
   },
   {
    "id": "AU26-232",
@@ -4929,7 +4939,8 @@
    "affected_text": "Not stated",
    "threat_actor": "Kairos (claimed)",
    "summary": "Kairos listed the firm on 16 September and claims 540 GB.",
-   "source_url": "https://www.cyberdaily.au/security/14200-exclusive-shellharbour-based-leisure-coast-kitchens-listed-by-kairos-ransomware-group"
+   "source_url": "https://www.cyberdaily.au/security/14200-exclusive-shellharbour-based-leisure-coast-kitchens-listed-by-kairos-ransomware-group",
+   "claimed_date": "2026-09-16"
   },
   {
    "id": "AU26-238",
