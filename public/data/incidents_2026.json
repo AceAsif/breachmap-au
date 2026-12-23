@@ -1,7 +1,7 @@
 {
  "title": "Australian cyber incidents reported in 2026",
- "coverage": "2026-01-01 to 2026-12-12",
- "compiled": "2026-12-14",
+ "coverage": "2026-01-01 to 2026-12-15",
+ "compiled": "2026-12-17",
  "notes": [
   "date_reported is the date the incident was disclosed or first reported, not always when it happened.",
   "location_basis: reported = place named in news; hq = organisation head office (inferred); national = nationwide or global platform; unknown = no place found.",
@@ -347,8 +347,8 @@
    "state": "National",
    "place": "Australia (national)",
    "location_basis": "national",
-   "lat": -25.2744,
-   "lon": 133.7751,
+   "lat": null,
+   "lon": null,
    "affected_count": null,
    "affected_text": "around 280,000 people notified",
    "threat_actor": "",
@@ -1503,7 +1503,7 @@
   },
   {
    "id": "AU26-074",
-   "date_reported": "2026-10-07",
+   "date_reported": "2026-10-02",
    "month": "2026-10",
    "organisation": "OFX Group",
    "sector": "Finance",
@@ -1518,7 +1518,7 @@
    "affected_count": null,
    "affected_text": "Clients and job applicants",
    "threat_actor": "",
-   "summary": "Data accessed; client accounts and funds not affected.",
+   "summary": "Data accessed; client accounts and funds not affected. In December OFX said the databases behind its client platforms were not accessed and the affected files held no copies of identity documents.",
    "source_url": "https://www.marketindex.com.au/asx/ofx/announcements/cybersecurity-incident-2A1701353"
   },
   {
@@ -1586,7 +1586,7 @@
   },
   {
    "id": "AU26-078",
-   "date_reported": "2026-10-05",
+   "date_reported": "2026-10-14",
    "month": "2026-10",
    "organisation": "Mandurah SES",
    "sector": "Government",
@@ -1601,7 +1601,7 @@
    "affected_count": null,
    "affected_text": "Historic records on one server",
    "threat_actor": "The Gentlemen",
-   "summary": "Operations unaffected.",
+   "summary": "Operations unaffected. WA Government was notified on 5 Oct.",
    "source_url": "https://www.cyberdaily.au/security/14294-exclusive-mandurah-ses-confirms-operations-unaffected-by-ransomware-attack"
   },
   {
@@ -2511,7 +2511,7 @@
   },
   {
    "id": "AU26-123",
-   "date_reported": "2026-12-10",
+   "date_reported": "2026-12-03",
    "month": "2026-12",
    "organisation": "Albury Wodonga Health",
    "aliases": [
@@ -2530,11 +2530,11 @@
    "affected_text": "Not stated",
    "threat_actor": "2027 Dataleaks",
    "summary": "Unauthorised access to internal information; care not affected.",
-   "source_url": "https://www.awh.org.au/news/cyber-security-incident-at-albury-wodonga-health-december-11-update/"
+   "source_url": "https://www.awh.org.au/news/cyber-security-incident-at-albury-wodonga-health/"
   },
   {
    "id": "AU26-124",
-   "date_reported": "2026-12-10",
+   "date_reported": "2026-12-03",
    "month": "2026-12",
    "organisation": "Cabrini Health",
    "aliases": [
@@ -2622,7 +2622,7 @@
    "affected_count": null,
    "affected_text": "hackers claim data on more than 18,000 patients",
    "threat_actor": "2027 Dataleaks",
-   "summary": "Social engineering plus a website flaw; health and treatment data copied.",
+   "summary": "Social engineering plus a website flaw; health and treatment data copied. Financial information of 53 patients, mainly bank account details, was also affected. On 14 Dec Monash IVF told the ASX the stolen data had been published online.",
    "source_url": "https://www.abc.net.au/news/2026-12-10/monash-ivf-hacker-threatens-data-release/107484078"
   },
   {
@@ -2809,8 +2809,8 @@
    "state": "National",
    "place": "Australia (national)",
    "location_basis": "national",
-   "lat": -25.2744,
-   "lon": 133.7751,
+   "lat": null,
+   "lon": null,
    "affected_count": null,
    "affected_text": "Staff records and lab data (claimed)",
    "threat_actor": "2027 Dataleaks",
@@ -2920,11 +2920,11 @@
    "location_basis": "hq",
    "lat": -37.8136,
    "lon": 144.9631,
-   "affected_count": null,
+   "affected_count": 5335000,
    "affected_text": "about 5 million customers and more than 335,000 current and former staff",
    "threat_actor": "",
    "summary": "Found 4 Dec. Names, addresses and emails; staff salary and super details. No bank, card or ID data.",
-   "source_url": "https://www.itnews.com.au/tools/print.aspx?ciid=631031"
+   "source_url": "https://www.itnews.com.au/news/australia-post-says-data-accessed-in-cyber-incident-630976"
   },
   {
    "id": "AU26-142",
@@ -3076,8 +3076,8 @@
    "affected_count": 70000,
    "affected_text": "70,000 customer and supplier records",
    "threat_actor": "",
-   "summary": "Database accessed through a flaw, now fixed. No card or transaction data.",
-   "source_url": "https://www.theguardian.com/australia-news/2026/dec/10/tony-burke-warns-of-new-era-of-cyber-attacks-as-woolworths-online-shopping-outage-enters-third-day"
+   "summary": "Database accessed through a flaw, now fixed. No card or transaction data. On 14 Dec Wesfarmers said customer information on the ecommerce platforms that process orders was also accessed, so 70,000 is likely a minimum.",
+   "source_url": "https://www.itnews.com.au/news/bunnings-hack-hit-more-systems-in-ecommerce-stack-631099"
   },
   {
    "id": "AU26-149",
@@ -3553,7 +3553,8 @@
    "affected_text": "Not stated",
    "threat_actor": "Anubis (claimed)",
    "summary": "Anubis listed the company on 4 April and claims 57 GB and over 68,000 files, including aircraft documents and access cards.",
-   "source_url": "https://www.cyberdaily.au/security/13437-exclusive-anubis-ransomware-gang-claims-hack-of-wa-based-shine-aviation"
+   "source_url": "https://www.cyberdaily.au/security/13437-exclusive-anubis-ransomware-gang-claims-hack-of-wa-based-shine-aviation",
+   "claimed_date": "2026-04-04"
   },
   {
    "id": "AU26-171",
@@ -3573,7 +3574,8 @@
    "affected_text": "Not stated",
    "threat_actor": "Space Bears (claimed)",
    "summary": "Space Bears listed the hotel on 6 April and claims to hold personal data on guests and staff and financial documents.",
-   "source_url": "https://www.cyberdaily.au/security/13440-exclusive-victorian-resort-hotel-allegedly-breached-by-space-bears-ransomware"
+   "source_url": "https://www.cyberdaily.au/security/13440-exclusive-victorian-resort-hotel-allegedly-breached-by-space-bears-ransomware",
+   "claimed_date": "2026-04-06"
   },
   {
    "id": "AU26-172",
@@ -3673,7 +3675,8 @@
    "affected_text": "Not stated",
    "threat_actor": "SafePay",
    "summary": "SafePay listed the society on 16 April and threatened to publish data.",
-   "source_url": "https://www.cyberdaily.au/security/13499-exclusive-sa-genealogical-research-firm-confirms-cyber-incident-following-safepay-ransom-claims"
+   "source_url": "https://www.cyberdaily.au/security/13499-exclusive-sa-genealogical-research-firm-confirms-cyber-incident-following-safepay-ransom-claims",
+   "claimed_date": "2026-04-16"
   },
   {
    "id": "AU26-177",
@@ -3780,7 +3783,8 @@
    "affected_text": "Not stated",
    "threat_actor": "ShinyHunters",
    "summary": "Instructure confirmed on 6 May that the Canvas breach hit the University of Canberra.",
-   "source_url": "https://www.canberra.edu.au/about-uc/media/media-releases/2026/may/australia-wide-canvas-learning-management-platform-breach"
+   "source_url": "https://www.canberra.edu.au/about-uc/media/media-releases/2026/may/australia-wide-canvas-learning-management-platform-breach",
+   "confirmed_date": "2026-05-06"
   },
   {
    "id": "AU26-182",
@@ -4095,7 +4099,8 @@
    "affected_text": "Not stated",
    "threat_actor": "Qilin (claimed)",
    "summary": "Qilin listed the company on 24 May in a leak post with few details.",
-   "source_url": "https://www.cyberdaily.au/security/13644-exclusive-marketing-merchandise-firm-branded-products-listed-by-qilin-ransomware"
+   "source_url": "https://www.cyberdaily.au/security/13644-exclusive-marketing-merchandise-firm-branded-products-listed-by-qilin-ransomware",
+   "claimed_date": "2026-05-24"
   },
   {
    "id": "AU26-197",
@@ -4258,7 +4263,8 @@
    "affected_text": "about 2,900 records (hacker's claim)",
    "threat_actor": "",
    "summary": "The hacker 2019 listed Kalkine Media on 6 June, claiming personal data on more than 2,900 customers.",
-   "source_url": "https://www.cyberdaily.au/security/13712-exclusive-2019-claims-cyber-incident-on-aussie-asx-and-financial-market-research-firm"
+   "source_url": "https://www.cyberdaily.au/security/13712-exclusive-2019-claims-cyber-incident-on-aussie-asx-and-financial-market-research-firm",
+   "claimed_date": "2026-06-06"
   },
   {
    "id": "AU26-205",
@@ -4278,7 +4284,8 @@
    "affected_text": "Not stated",
    "threat_actor": "Qilin (claimed)",
    "summary": "Qilin listed the company on 8 June with few details.",
-   "source_url": "https://www.cyberdaily.au/security/13766-exclusive-qilin-ransomware-claims-hack-of-aussie-k-12-tutoring-provider"
+   "source_url": "https://www.cyberdaily.au/security/13766-exclusive-qilin-ransomware-claims-hack-of-aussie-k-12-tutoring-provider",
+   "claimed_date": "2026-06-08"
   },
   {
    "id": "AU26-206",
@@ -4392,8 +4399,8 @@
    "state": "National",
    "place": "Australia (national)",
    "location_basis": "national",
-   "lat": -25.2744,
-   "lon": 133.7751,
+   "lat": null,
+   "lon": null,
    "affected_count": null,
    "affected_text": "Not stated",
    "threat_actor": "",
@@ -4412,8 +4419,8 @@
    "state": "National",
    "place": "Australia (national)",
    "location_basis": "national",
-   "lat": -25.2744,
-   "lon": 133.7751,
+   "lat": null,
+   "lon": null,
    "affected_count": null,
    "affected_text": "Not stated",
    "threat_actor": "SafePay (claimed)",
@@ -4606,7 +4613,8 @@
    "affected_text": "Not stated",
    "threat_actor": "Deadlock (claimed)",
    "summary": "Deadlock claimed the company in a leak post dated 26 July.",
-   "source_url": "https://www.cyberdaily.au/security/13961-exclusive-australian-mining-firm-west-african-resources-suffers-alleged-data-breach"
+   "source_url": "https://www.cyberdaily.au/security/13961-exclusive-australian-mining-firm-west-african-resources-suffers-alleged-data-breach",
+   "claimed_date": "2026-07-26"
   },
   {
    "id": "AU26-222",
@@ -4789,7 +4797,8 @@
    "affected_text": "Not stated",
    "threat_actor": "INC Ransom (claimed)",
    "summary": "INC Ransom claimed the breach on 12 August and published what appears to be patient data, including X-rays and specialist reports.",
-   "source_url": "https://www.cyberdaily.au/security/14057-exclusive-patient-data-potentially-compromised-in-alleged-dental-clinic-data-breach"
+   "source_url": "https://www.cyberdaily.au/security/14057-exclusive-patient-data-potentially-compromised-in-alleged-dental-clinic-data-breach",
+   "claimed_date": "2026-08-12"
   },
   {
    "id": "AU26-231",
@@ -4809,7 +4818,8 @@
    "affected_text": "Not stated",
    "threat_actor": "Cl0p (claimed)",
    "summary": "Cl0p listed the firm on 12 August among dozens of victims, claiming half a gigabyte including project information and a database.",
-   "source_url": "https://www.cyberdaily.au/security/14048-exclusive-australian-truck-trailer-company-midland-among-dozens-of-victims-listed-by-cl0p-cyber-extortion-group"
+   "source_url": "https://www.cyberdaily.au/security/14048-exclusive-australian-truck-trailer-company-midland-among-dozens-of-victims-listed-by-cl0p-cyber-extortion-group",
+   "claimed_date": "2026-08-12"
   },
   {
    "id": "AU26-232",
@@ -4929,7 +4939,8 @@
    "affected_text": "Not stated",
    "threat_actor": "Kairos (claimed)",
    "summary": "Kairos listed the firm on 16 September and claims 540 GB.",
-   "source_url": "https://www.cyberdaily.au/security/14200-exclusive-shellharbour-based-leisure-coast-kitchens-listed-by-kairos-ransomware-group"
+   "source_url": "https://www.cyberdaily.au/security/14200-exclusive-shellharbour-based-leisure-coast-kitchens-listed-by-kairos-ransomware-group",
+   "claimed_date": "2026-09-16"
   },
   {
    "id": "AU26-238",
@@ -5059,6 +5070,96 @@
    "threat_actor": "",
    "summary": "Australian Finance Group confirmed that data on 13 brokers was accessed through two websites, which have been taken offline.",
    "source_url": "https://www.theadviser.com.au/aggregator/49398-afg-takes-two-websites-offline-after-broker-data-breach"
+  },
+  {
+   "id": "AU26-244",
+   "date_reported": "2026-12-15",
+   "month": "2026-12",
+   "organisation": "TAFE NSW",
+   "sector": "Education",
+   "sub_sector": "Colleges & TAFE",
+   "attack_type": "Unauthorised access",
+   "status": "Confirmed",
+   "state": "NSW",
+   "place": "Sydney",
+   "location_basis": "hq",
+   "lat": -33.8688,
+   "lon": 151.2093,
+   "affected_count": 1600,
+   "affected_text": "about 1,600 students and staff",
+   "threat_actor": "",
+   "summary": "Email addresses and TAFE user IDs from the student management system accessed by an external party; no evidence data was taken. Passwords of affected users reset.",
+   "source_url": "https://www.abc.net.au/news/2026-12-15/nsw-tafe-cyber-security-saga-unauthorised-information-accessed/107503112"
+  },
+  {
+   "id": "AU26-245",
+   "date_reported": "2026-12-15",
+   "month": "2026-12",
+   "organisation": "Workforce Health Assessors",
+   "aliases": [
+    "WHA"
+   ],
+   "sector": "Healthcare",
+   "sub_sector": "General",
+   "attack_type": "Third-party / supply chain",
+   "status": "Confirmed",
+   "state": "National",
+   "place": "Australia (national)",
+   "location_basis": "national",
+   "lat": null,
+   "lon": null,
+   "affected_count": null,
+   "affected_text": "Not stated",
+   "threat_actor": "",
+   "summary": "A flaw in a third-party data analytics platform (reported as Metabase) was used to copy data. Health records, quiz responses, driver licences and Medicare numbers may be involved. Patients were emailed the week before.",
+   "source_url": "https://www.abc.net.au/news/2026-12-15/asx-markets-business-live-news/107164290"
+  },
+  {
+   "id": "AU26-246",
+   "date_reported": "2026-12-14",
+   "month": "2026-12",
+   "organisation": "Australian Charities and Not-for-profits Commission",
+   "aliases": [
+    "ACNC"
+   ],
+   "sector": "Government",
+   "sub_sector": "Federal",
+   "attack_type": "Third-party / supply chain",
+   "status": "Confirmed",
+   "state": "National",
+   "place": "Australia (national)",
+   "location_basis": "national",
+   "lat": null,
+   "lon": null,
+   "affected_count": 352,
+   "affected_text": "352 Charity Portal records",
+   "threat_actor": "",
+   "summary": "Names and email addresses in 352 Charity Portal records accessed through a third-party provider (logins 2 to 5 Dec).",
+   "source_url": "https://www.acnc.gov.au/media/news/unauthorised-access-names-and-email-addresses-352-acnc-charity-portal-records"
+  },
+  {
+   "id": "AU26-247",
+   "date_reported": "2026-12-14",
+   "month": "2026-12",
+   "organisation": "Origin Energy (1Bill)",
+   "aliases": [
+    "Origin",
+    "1Bill"
+   ],
+   "sector": "Energy & utilities",
+   "sub_sector": "Electricity",
+   "attack_type": "Unauthorised access",
+   "status": "Confirmed",
+   "state": "NSW",
+   "place": "Sydney",
+   "location_basis": "hq",
+   "lat": -33.8688,
+   "lon": 151.2093,
+   "affected_count": null,
+   "affected_text": "Not yet known",
+   "threat_actor": "",
+   "summary": "Unauthorised access to customer systems at bill management subsidiary 1Bill, found by Origin security testing; systems taken offline. Data involved not yet known.",
+   "source_url": "https://announcements.asx.com.au/asxpdf/20261214/pdf/077szg01ttlq1v.pdf"
   }
  ]
 }

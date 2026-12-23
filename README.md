@@ -54,7 +54,8 @@ npm test           # run the tests (Node 22.18+)
      "affected_text": "Not stated",
      "threat_actor": "",
      "summary": "One or two sentences on what happened.",
-     "source_url": "https://..."
+     "source_url": "https://...",
+     "claimed_date": "2026-12-10"
    }
    ```
 
@@ -67,6 +68,7 @@ npm test           # run the tests (Node 22.18+)
    - `source_url` must be an `http(s)` link. Every incident needs one.
    - Use the existing `sector` and `attack_type` names where you can; a new name adds a new filter option.
    - `threat_actor` is optional: the group behind it, only when a source names one. Add ` (claimed)` when only the group says it did it, e.g. `"Qilin (claimed)"`. Use the spelling already in the data so the Hacker groups page (`#/groups`) counts it with the others; names are grouped ignoring case and the ` (claimed)` note.
+   - `claimed_date`, `confirmed_date` and `notified_date` are optional (`YYYY-MM-DD`): when attackers claimed it, when the organisation confirmed it, and when it told customers. Add one **only** when a source states that date; otherwise leave the key out (in the CSV, leave the column empty). The incident panel shows them as a timeline with the reported date.
    - `sub_sector` is required: a finer group inside the sector, from the table below. Base it on the organisation and summary. If none fits, or you are unsure, use `General`. Use `Other` as the sector only when no sector fits. The Sub-sector filter lists only the sub-sectors used in the chosen sector.
 
    | Sector | Sub-sectors |
@@ -93,11 +95,11 @@ npm test           # run the tests (Node 22.18+)
    | Travel & hospitality | Attractions, Clubs & pubs, Hotels & resorts, Travel agents |
 
 2. Add the same row to `data/incidents_2026.csv` so the two stay in step.
-3. Run `npm run build` to check, then commit.
+3. Run `npm test` and `npm run build` to check, then commit.
 
 ### From the news collector
 
-Every Monday the `Collect news candidates` workflow runs `scripts/collect_news.py`. It reads RSS from ABC News, iTnews and Cyber Daily, keeps stories that look like Australian cyber incidents and are not already in the data, and opens a pull request that changes only `data/candidates.json`. Each story has an `already_on_site` list: the site incidents whose organisation name or alias it mentions. A story with an empty list is a likely new incident; one with matches is usually a follow-up, which may still be worth using to update that incident. Matching is by whole name only, so a story that shortens a name (e.g. "Qld" for "Queensland") is not matched; adding that short name to the incident's `aliases` fixes it. Each story also has `suggested_sector` and `suggested_sub_sector`, a rough guess from its words (`General` when nothing matched); check them against the table above before you use them. `threat_actor_hints` lists groups already in the data that the story names; set `threat_actor` only if the story says that group did it. Review the stories and copy real incidents into the data by hand as above, always with a `sub_sector`. The script never edits `incidents_2026.json`.
+Every 3 hours the `Collect news candidates` workflow runs `scripts/collect_news.py`. It reads RSS from ABC News, iTnews and Cyber Daily, keeps stories that look like Australian cyber incidents and are not already in the data, and opens a pull request that changes only `data/candidates.json`. Each story has an `already_on_site` list: the site incidents whose organisation name or alias it mentions. A story with an empty list is a likely new incident; one with matches is usually a follow-up, which may still be worth using to update that incident. Matching is by whole name only, so a story that shortens a name (e.g. "Qld" for "Queensland") is not matched; adding that short name to the incident's `aliases` fixes it. Each story also has `suggested_sector` and `suggested_sub_sector`, a rough guess from its words (`General` when nothing matched); check them against the table above before you use them. `threat_actor_hints` lists groups already in the data that the story names; set `threat_actor` only if the story says that group did it. `status_hints` lists the timeline dates (`claimed_date`, `confirmed_date`, `notified_date`) the story's words point to; open the story and add a date only if it states one. Review the stories and copy real incidents into the data by hand as above, always with a `sub_sector`. The script never edits `incidents_2026.json`.
 
 Run it locally with `python scripts/collect_news.py` (Python 3.10+, no packages needed). `python scripts/collect_news.py --self-test` runs offline checks.
 

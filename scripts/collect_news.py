@@ -73,6 +73,13 @@ SECTOR_HINTS = [
     (r"supermarket", "Retail", "Supermarkets & liquor"),
 ]
 SECTOR_HINTS = [(re.compile(p, re.I), s, sub) for p, s, sub in SECTOR_HINTS]
+# Words that point to a step on the incident timeline. The reviewer still takes the date from the source.
+STATUS_HINTS = [
+    (re.compile(r"leak site|listed|claim(s|ed)? (to have|responsibility)|threat actor claims", re.I), "claimed_date"),
+    (re.compile(r"\bconfirm(s|ed)\b", re.I), "confirmed_date"),
+    (re.compile(r"notif(y|ies|ied|ying)|(told|contact(ed|ing)|emailed|warn(ed|ing)) (customers|patients|members|students|staff|users)", re.I), "notified_date"),
+]
+DATE_FIELDS = ("claimed_date", "confirmed_date", "notified_date")
 TAG_RE = re.compile(r"<[^>]+>")
 USER_AGENT = "BreachMapAU-news-collector/1.0"
 
@@ -113,6 +120,7 @@ def parse_feed(xml_bytes: bytes, feed: dict) -> list[dict]:
             "keywords": hits,
             "mentions_australia": au,
             **dict(zip(("suggested_sector", "suggested_sub_sector"), suggest_sector(text))),
+            "status_hints": status_hints(text),
         })
     return found
 
@@ -123,6 +131,11 @@ def suggest_sector(text: str) -> tuple[str, str]:
         if pat.search(text):
             return sector, sub
     return "", "General"
+
+
+def status_hints(text: str) -> list[str]:
+    """Timeline fields (claimed_date, confirmed_date, notified_date) the story may give a date for."""
+    return [field for pat, field in STATUS_HINTS if pat.search(text)]
 
 
 def fetch(url: str) -> bytes:
@@ -197,12 +210,16 @@ def main() -> int:
         c["threat_actor_hints"] = actor_hints(c, actors)
         if "suggested_sub_sector" not in c:  # candidates saved before sub-sectors existed
             c["suggested_sector"], c["suggested_sub_sector"] = suggest_sector(f"{c['title']} {c['summary']}")
+        if "status_hints" not in c:  # candidates saved before the status timeline existed
+            c["status_hints"] = status_hints(f"{c['title']} {c['summary']}")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({
         "note": "Possible incidents for review. Not shown on the site. Copy checked ones into public/data/incidents_2026.json by hand, "
                 "with a sector and sub_sector (suggested_sector and suggested_sub_sector are only guesses). "
                 "already_on_site lists site incidents the story names: usually a follow-up to update, not a new incident. "
-                "threat_actor_hints lists known groups the story names: set threat_actor only if the story says that group did it.",
+                "threat_actor_hints lists known groups the story names: set threat_actor only if the story says that group did it. "
+                "status_hints names the timeline dates (claimed_date, confirmed_date, notified_date) the story may support: "
+                "fill one only with a date the source states.",
         "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "feed_errors": errors,
         "candidates": candidates,
@@ -230,6 +247,13 @@ def self_test() -> None:
     assert suggest_sector("Mosman Council investigates breach") == ("Government", "Local councils")
     assert suggest_sector("Footy club hacked") == ("", "General")
     assert all(r.get("sub_sector") for r in load_incidents()), "every incident needs a sub_sector"
+    assert status_hints("Qilin listed the company on its leak site") == ["claimed_date"]
+    assert status_hints("Insurer confirms breach and has notified customers") == ["confirmed_date", "notified_date"]
+    assert status_hints("Council investigates outage") == []
+    for r in load_incidents():  # optional timeline dates must be real YYYY-MM-DD dates in 2026
+        for f in DATE_FIELDS:
+            if r.get(f):
+                assert datetime.strptime(r[f], "%Y-%m-%d").year == 2026, (r["id"], f, r[f])
     assert "<" not in abc[0]["summary"] and "&amp;" not in abc[0]["summary"], abc[0]["summary"]
     it = parse_feed(sample, {"name": "iTnews", "needs_au": False})
     assert [c["url"] for c in it] == ["https://example.com/a", "https://example.com/b"], it

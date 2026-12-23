@@ -1,4 +1,4 @@
-import { actorName, bySize, fmtDate, fmtN, hasPlace, safeUrl, type Incident } from '../lib/data'
+import { actorName, bySize, fmtDate, fmtN, hasPlace, safeUrl, statusSteps, type Incident } from '../lib/data'
 
 function IncidentView({ r }: { r: Incident }) {
   const link = safeUrl(r.source_url)
@@ -21,6 +21,10 @@ function IncidentView({ r }: { r: Incident }) {
         <dt>Affected</dt><dd>{r.affected_text || 'Not stated'}</dd>
         {r.threat_actor && <><dt>Group</dt><dd><a href={`#/groups/${encodeURIComponent(actorName(r.threat_actor))}`}>{r.threat_actor}</a></dd></>}
       </dl>
+      <h3>Timeline</h3>
+      <ol className="steps">
+        {statusSteps(r).map(s => <li key={s.label}><span className="when">{fmtDate(s.date)}</span> {s.label}</li>)}
+      </ol>
       {link
         ? <a className="src" href={link.href} target="_blank" rel="noopener noreferrer">Read the source on {link.hostname.replace(/^www\./, '')}</a>
         : <p className="when">Source: {r.source_url}</p>}

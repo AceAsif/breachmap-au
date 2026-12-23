@@ -1,4 +1,4 @@
-import { countBy, MONTHS, type Filters, type Incident } from '../lib/data'
+import { countBy, MONTHS, monthTable, type Filters, type Incident } from '../lib/data'
 
 interface Props {
   list: Incident[]
@@ -23,8 +23,7 @@ function Bars({ list, field, fkey, active, onToggle }: { list: Incident[]; field
 }
 
 export default function Charts({ list, monthBase, filters, onToggle }: Props) {
-  const months = Array(12).fill(0) as number[]
-  for (const r of monthBase) months[+r.month.slice(5) - 1]++
+  const months = monthTable(monthBase).map(m => m.total)
   const mx = Math.max(...months, 1)
   return (
     <section className="wrap" id="trends">
