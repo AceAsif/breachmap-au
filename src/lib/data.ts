@@ -98,6 +98,22 @@ export const countBy = (list: Incident[], k: keyof Incident) => {
   return [...c.entries()].sort((a, b) => b[1] - a[1])
 }
 
+/** Incidents for the organisations a person picked, newest first. */
+export function incidentsFor(all: Incident[], picked: string[]) {
+  const set = new Set(picked)
+  return all.filter(r => set.has(r.organisation)).sort((a, b) => b.date_reported.localeCompare(a.date_reported))
+}
+
+/** Reads a saved list of names; anything that is not an array of strings counts as empty. */
+export function parsePicked(raw: string | null): string[] {
+  try {
+    const v = JSON.parse(raw ?? '[]')
+    return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []
+  } catch {
+    return []
+  }
+}
+
 /** Incidents per month of 2026, split by status. */
 export function monthTable(list: Incident[]) {
   const rows = MONTHS.map((name, i) => ({ month: `2026-${String(i + 1).padStart(2, '0')}`, name, total: 0, Confirmed: 0, Claimed: 0, Attempted: 0 }))
