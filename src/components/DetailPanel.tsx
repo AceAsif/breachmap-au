@@ -1,7 +1,9 @@
+import { adviceFor } from '../lib/advice'
 import { actorName, bySize, fmtDate, fmtN, hasPlace, safeUrl, statusSteps, type Incident } from '../lib/data'
 
 function IncidentView({ r }: { r: Incident }) {
   const link = safeUrl(r.source_url)
+  const advice = adviceFor(r)
   const where = !hasPlace(r)
     ? (r.state === 'National' ? 'Nationwide' : 'No place found')
     : `${r.place}, ${r.state}${r.location_basis === 'hq' ? ' (head office)' : ''}`
@@ -29,6 +31,13 @@ function IncidentView({ r }: { r: Incident }) {
       {link
         ? <a className="src" href={link.href} target="_blank" rel="noopener noreferrer">Read the source on {link.hostname.replace(/^www\./, '')}</a>
         : <p className="when">Source: {r.source_url}</p>}
+      {advice.length > 0 && (
+        <div className="todo">
+          <h3>What to do now</h3>
+          <p className="when">The report mentions:</p>
+          <ul>{advice.map(a => <li key={a.key}><a href={`#/help/${a.key}`}>{a.label}</a></li>)}</ul>
+        </div>
+      )}
     </>
   )
 }

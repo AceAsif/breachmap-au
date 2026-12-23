@@ -33,6 +33,14 @@ input[type=search]{width:min(240px,100%)}
 button{font:inherit;cursor:pointer}
 .btn{min-height:44px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 :focus-visible{outline:3px solid var(--pin);outline-offset:2px}
+.help{padding-block:24px}
+.help .card{margin:0 0 14px}
+.help .card.on{border-color:var(--pin)}
+.help h2{margin:0 0 8px;font-size:22px}
+.help .links{padding-left:18px}
+.help .links a,.todo a{display:inline-flex;align-items:center;min-height:44px}
+.todo{border-top:1px solid var(--line);margin-top:12px}
+.todo ul{margin:0;padding-left:18px}
 .groups{padding-block:24px}
 .groups details{margin:0 0 10px;padding:0 18px}
 .groups summary{cursor:pointer;min-height:44px;display:flex;gap:12px;align-items:center;font-size:18px}
