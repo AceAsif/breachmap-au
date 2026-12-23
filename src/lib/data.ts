@@ -47,6 +47,12 @@ export const NO_FILTERS: Filters = { state: '', sector: '', subSector: '', type:
 export const STATES = ['NSW', 'VIC', 'QLD', 'WA', 'SA', 'TAS', 'ACT', 'NT', 'National', 'Unknown']
 export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
+/** The month after `m` ('' counts as before January); null after December. */
+export function nextMonth(m: string): string | null {
+  const i = m ? +m.slice(5) : 0
+  return i >= 12 ? null : `2026-${String(i + 1).padStart(2, '0')}`
+}
+
 const url = (file: string) => `${import.meta.env.BASE_URL}data/${file}`
 
 export async function loadJSON<T>(file: string): Promise<T> {
@@ -90,6 +96,32 @@ export const countBy = (list: Incident[], k: keyof Incident) => {
   const c = new Map<string, number>()
   for (const r of list) c.set(String(r[k]), (c.get(String(r[k])) ?? 0) + 1)
   return [...c.entries()].sort((a, b) => b[1] - a[1])
+}
+
+/** Incidents for the organisations a person picked, newest first. */
+export function incidentsFor(all: Incident[], picked: string[]) {
+  const set = new Set(picked)
+  return all.filter(r => set.has(r.organisation)).sort((a, b) => b.date_reported.localeCompare(a.date_reported))
+}
+
+/** Reads a saved list of names; anything that is not an array of strings counts as empty. */
+export function parsePicked(raw: string | null): string[] {
+  try {
+    const v = JSON.parse(raw ?? '[]')
+    return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []
+  } catch {
+    return []
+  }
+}
+
+/** Incidents per month of 2026, split by status. */
+export function monthTable(list: Incident[]) {
+  const rows = MONTHS.map((name, i) => ({ month: `2026-${String(i + 1).padStart(2, '0')}`, name, total: 0, Confirmed: 0, Claimed: 0, Attempted: 0 }))
+  for (const r of list) {
+    const row = rows[+r.month.slice(5) - 1]
+    if (row) { row.total++; row[r.status]++ }
+  }
+  return rows
 }
 
 export function fmtDate(d: string) {
