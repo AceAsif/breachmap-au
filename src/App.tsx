@@ -5,8 +5,12 @@ import DetailPanel from './components/DetailPanel'
 import Filters from './components/Filters'
 import IncidentTable from './components/IncidentTable'
 import MapView, { groupPins, makeProjection, NAT, placeKey } from './components/Map'
+import StatsPage from './components/StatsPage'
+import AffectedCheck from './components/AffectedCheck'
+import GroupsPage from './components/GroupsPage'
 import HelpPage from './components/HelpPage'
 import StyleSwitch from './components/StyleSwitch'
+import TimelinePlayer from './components/TimelinePlayer'
 import { affectedLabel, bySize, countBy, type Dataset, type Filters as F, filterIncidents, fmtDate, type Incident, loadIncidents, loadJSON, MONTHS, NO_FILTERS, updateFilters } from './lib/data'
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
@@ -31,7 +35,7 @@ function Stats({ all }: { all: Incident[] }) {
   )
 }
 
-/** The page hash, e.g. "#/help". Plain anchors like "#trends" stay on the map page. */
+/** The page hash, e.g. "#/stats". Plain anchors like "#trends" stay on the map page. */
 function useHash() {
   const [hash, setHash] = useState(location.hash)
   useEffect(() => {
@@ -81,12 +85,16 @@ export default function App() {
     <>
       <header className="top"><div className="wrap">
         <a className="logo" href="#map-view"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="14" cy="14" r="6" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="14" cy="14" r="2.5" style={{ fill: 'var(--pin)' }} /></svg>BreachMap AU</a>
-        <nav aria-label="Main"><a href="#map-view">Map</a><a href="#trends">Trends</a><a href="#list">All incidents</a><a href="#/help">What to do now</a><a href="#about">About the data</a></nav>
+        <nav aria-label="Main"><a href="#map-view">Map</a><a href="#trends">Trends</a><a href="#list">All incidents</a><a href="#/stats">Stats</a><a href="#/check">Am I affected?</a><a href="#/groups">Hacker groups</a><a href="#/help">What to do now</a><a href="#about">About the data</a></nav>
         <StyleSwitch />
       </div></header>
-      {hash.startsWith('#/help') ? <main><HelpPage focus={hash.slice(7)} /></main> : <main>
+      {hash.startsWith('#/help') ? <main><HelpPage focus={hash.slice(7)} /></main>
+        : hash.startsWith('#/groups') ? <main><GroupsPage all={all} focus={hash.slice(9)} /></main>
+        : hash === '#/check' ? <main><AffectedCheck all={all} /></main>
+        : hash === '#/stats' ? <main><StatsPage all={all} /></main> : <main>
         <Stats all={all} />
         <Filters all={all} filters={filters} shown={list.length} onChange={change} onReset={() => change(NO_FILTERS)} />
+        <TimelinePlayer month={filters.month} onMonth={month => change({ month })} />
         <div className="wrap main">
           <MapView geo={geo} proj={proj} groups={groups} list={list} selected={cluster} onPick={k => { setPlace(k); setSelId(null) }} />
           <DetailPanel list={list} place={placeView} selected={selected} onSelect={id => { setSelId(id); if (!place) pickIncident(all.find(r => r.id === id)!) }} />
@@ -98,7 +106,7 @@ export default function App() {
         }} />
       </main>}
       <footer id="about"><div className="wrap">
-        <div><h4>About the data</h4><p>Compiled on {fmtDate(data.compiled)} from public trackers (Ironsights, Assured, Man of Many, CyberSecurity Hunter) and news reports from ABC, SBS, iTnews and Cyber Daily. Each incident links to its source.</p></div>
+        <div><h4>About the data</h4><p>Compiled on {fmtDate(data.compiled)} from public trackers (Ironsights, Assured, Man of Many, CyberSecurity Hunter) and news reports from ABC, SBS, iTnews and Cyber Daily. Each incident links to its source. <a href={`${import.meta.env.BASE_URL}feed.xml`}>Weekly digest (RSS)</a></p></div>
         <div><h4>How to read it</h4><p>Dates are when the incident was reported. Pins sit at the place named in the news, or the organisation's head office when no place was given. "Claimed" means only the attackers say it happened.</p></div>
         <div><h4>Map</h4><p>State boundaries from <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain). Covers {data.coverage}.</p></div>
       </div></footer>
