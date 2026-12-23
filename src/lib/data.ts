@@ -98,6 +98,16 @@ export const countBy = (list: Incident[], k: keyof Incident) => {
   return [...c.entries()].sort((a, b) => b[1] - a[1])
 }
 
+/** Incidents per month of 2026, split by status. */
+export function monthTable(list: Incident[]) {
+  const rows = MONTHS.map((name, i) => ({ month: `2026-${String(i + 1).padStart(2, '0')}`, name, total: 0, Confirmed: 0, Claimed: 0, Attempted: 0 }))
+  for (const r of list) {
+    const row = rows[+r.month.slice(5) - 1]
+    if (row) { row.total++; row[r.status]++ }
+  }
+  return rows
+}
+
 export function fmtDate(d: string) {
   const [y, m, dd] = d.split('-')
   return `${+dd} ${MONTHS[+m - 1]} ${y}`

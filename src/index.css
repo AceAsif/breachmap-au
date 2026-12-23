@@ -33,6 +33,9 @@ input[type=search]{width:min(240px,100%)}
 button{font:inherit;cursor:pointer}
 .btn{min-height:44px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 :focus-visible{outline:3px solid var(--pin);outline-offset:2px}
+.stats{padding-block:24px}
+.stats tbody tr{cursor:auto}
+.stats caption{text-align:left;padding:10px 12px}
 .player{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-block:12px 0}
 .player input[type=range]{flex:1 1 240px;accent-color:var(--pin);min-height:44px}
 .player output{font-family:var(--lfont);min-width:9em}
