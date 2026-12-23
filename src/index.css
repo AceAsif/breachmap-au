@@ -36,6 +36,9 @@ button{font:inherit;cursor:pointer}
 .stats{padding-block:24px}
 .stats tbody tr{cursor:auto}
 .stats caption{text-align:left;padding:10px 12px}
+.player{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-block:12px 0}
+.player input[type=range]{flex:1 1 240px;accent-color:var(--pin);min-height:44px}
+.player output{font-family:var(--lfont);min-width:9em}
 .count{margin-left:auto;font-size:14px;color:var(--soft)}
 .main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;padding-block:20px}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}

@@ -47,6 +47,12 @@ export const NO_FILTERS: Filters = { state: '', sector: '', subSector: '', type:
 export const STATES = ['NSW', 'VIC', 'QLD', 'WA', 'SA', 'TAS', 'ACT', 'NT', 'National', 'Unknown']
 export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
+/** The month after `m` ('' counts as before January); null after December. */
+export function nextMonth(m: string): string | null {
+  const i = m ? +m.slice(5) : 0
+  return i >= 12 ? null : `2026-${String(i + 1).padStart(2, '0')}`
+}
+
 const url = (file: string) => `${import.meta.env.BASE_URL}data/${file}`
 
 export async function loadJSON<T>(file: string): Promise<T> {
