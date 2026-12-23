@@ -83,7 +83,7 @@ export default function App() {
     <>
       <header className="top"><div className="wrap">
         <a className="logo" href="#map-view"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="14" cy="14" r="6" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="14" cy="14" r="2.5" style={{ fill: 'var(--pin)' }} /></svg>BreachMap AU</a>
-        <nav aria-label="Main"><a href="#map-view">Map</a><a href="#trends">Trends</a><a href="#list">All incidents</a><a href="#/stats">Stats</a><a href="#C:/Program Files/Git/check">Am I affected?</a><a href="#about">About the data</a></nav>
+        <nav aria-label="Main"><a href="#map-view">Map</a><a href="#trends">Trends</a><a href="#list">All incidents</a><a href="#/stats">Stats</a><a href="#/check">Am I affected?</a><a href="#about">About the data</a></nav>
         <StyleSwitch />
       </div></header>
       {hash === '#/check' ? <main><AffectedCheck all={all} /></main>
