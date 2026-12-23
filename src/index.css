@@ -33,6 +33,8 @@ input[type=search]{width:min(240px,100%)}
 button{font:inherit;cursor:pointer}
 .btn{min-height:44px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 :focus-visible{outline:3px solid var(--pin);outline-offset:2px}
+.downloads{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--soft);font-size:15px;margin:0 0 12px}
+.downloads .btn{display:inline-flex;align-items:center;text-decoration:none;font-weight:600}
 .share{margin-top:10px;font-size:14px;color:var(--soft)}
 .share div{display:flex;gap:6px;margin-top:2px}
 .share input{flex:1;min-width:0;font:inherit;font-size:14px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}

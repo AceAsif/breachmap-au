@@ -60,13 +60,19 @@ export function nextMonth(m: string): string | null {
   return i >= 12 ? null : `2026-${String(i + 1).padStart(2, '0')}`
 }
 
-const url = (file: string) => `${import.meta.env.BASE_URL}data/${file}`
+export const dataUrl = (file: string) => `${import.meta.env.BASE_URL}data/${file}`
 
 export async function loadJSON<T>(file: string): Promise<T> {
-  const res = await fetch(url(file))
+  const res = await fetch(dataUrl(file))
   if (!res.ok) throw new Error(`Could not load ${file} (${res.status})`)
   return res.json() as Promise<T>
 }
+
+/** Files for the open-data download buttons (the CSV is copied into the build by vite.config.ts). */
+export const DOWNLOADS = [
+  { label: 'Download CSV', file: 'incidents_2026.csv' },
+  { label: 'Download JSON', file: 'incidents_2026.json' },
+]
 
 export const loadIncidents = () => loadJSON<Dataset>('incidents_2026.json')
 
