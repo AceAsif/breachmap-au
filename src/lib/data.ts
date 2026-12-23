@@ -22,6 +22,12 @@ export interface Incident {
   threat_actor: string
   summary: string
   source_url: string
+  /** Optional: how the attackers got in, e.g. "Stolen logins" or "Vendor breach". Set only when a source says so. */
+  entry_method?: string
+  /** Optional YYYY-MM-DD dates, set only when a source gives them. */
+  claimed_date?: string
+  confirmed_date?: string
+  notified_date?: string
 }
 
 export interface Dataset {
@@ -37,15 +43,22 @@ export interface Filters {
   sector: string
   subSector: string
   type: string
+  entry: string
   month: string
   status: string
   q: string
 }
 
-export const NO_FILTERS: Filters = { state: '', sector: '', subSector: '', type: '', month: '', status: '', q: '' }
+export const NO_FILTERS: Filters = { state: '', sector: '', subSector: '', type: '', entry: '', month: '', status: '', q: '' }
 
 export const STATES = ['NSW', 'VIC', 'QLD', 'WA', 'SA', 'TAS', 'ACT', 'NT', 'National', 'Unknown']
 export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+/** The month after `m` ('' counts as before January); null after December. */
+export function nextMonth(m: string): string | null {
+  const i = m ? +m.slice(5) : 0
+  return i >= 12 ? null : `2026-${String(i + 1).padStart(2, '0')}`
+}
 
 export const dataUrl = (file: string) => `${import.meta.env.BASE_URL}data/${file}`
 
@@ -71,6 +84,7 @@ export function matches(r: Incident, f: Filters): boolean {
     && (!f.sector || r.sector === f.sector)
     && (!f.subSector || r.sub_sector === f.subSector)
     && (!f.type || r.attack_type === f.type)
+    && (!f.entry || r.entry_method === f.entry)
     && (!f.month || r.month === f.month)
     && (!f.status || r.status === f.status)
     && (!q || [r.organisation, ...(r.aliases ?? []), r.threat_actor].some(t => t.toLowerCase().includes(q)))
@@ -89,6 +103,9 @@ export function updateFilters(f: Filters, patch: Partial<Filters>): Filters {
   return next
 }
 
+/** The "how they got in" values used in the data, sorted; incidents without one are skipped. */
+export const entryMethods = (all: Incident[]) => uniq(all.filter(r => r.entry_method), 'entry_method')
+
 export const uniq = (all: Incident[], k: keyof Incident) =>
   [...new Set(all.map(r => String(r[k])))].sort()
 
@@ -96,6 +113,60 @@ export const countBy = (list: Incident[], k: keyof Incident) => {
   const c = new Map<string, number>()
   for (const r of list) c.set(String(r[k]), (c.get(String(r[k])) ?? 0) + 1)
   return [...c.entries()].sort((a, b) => b[1] - a[1])
+}
+
+/** A group's name without the "(claimed)" note, e.g. "Qilin (claimed)" -> "Qilin". */
+export const actorName = (t: string) => t.replace(/\s*\(claimed\)\s*$/i, '').trim()
+
+/** Incidents grouped by threat actor (names compared ignoring case), biggest group first. */
+export function byActor(list: Incident[]) {
+  const groups = new Map<string, { name: string; items: Incident[] }>()
+  for (const r of list) {
+    const name = actorName(r.threat_actor)
+    if (!name) continue
+    const g = groups.get(name.toLowerCase()) ?? groups.set(name.toLowerCase(), { name, items: [] }).get(name.toLowerCase())!
+    g.items.push(r)
+  }
+  for (const g of groups.values()) g.items.sort((a, b) => b.date_reported.localeCompare(a.date_reported))
+  return [...groups.values()].sort((a, b) => b.items.length - a.items.length || a.name.localeCompare(b.name))
+}
+
+/** The known steps of an incident (reported, claimed, confirmed, people told), in date order. */
+export function statusSteps(r: Incident): { label: string; date: string }[] {
+  // Same-day ties keep this order: a claim or confirmation is usually what gets reported.
+  const steps = [
+    { label: 'Claimed by attackers', date: r.claimed_date ?? '' },
+    { label: 'Confirmed by the organisation', date: r.confirmed_date ?? '' },
+    { label: 'First reported', date: r.date_reported },
+    { label: 'Customers told', date: r.notified_date ?? '' },
+  ]
+  return steps.filter(s => s.date).sort((a, b) => a.date.localeCompare(b.date))
+}
+
+/** Incidents for the organisations a person picked, newest first. */
+export function incidentsFor(all: Incident[], picked: string[]) {
+  const set = new Set(picked)
+  return all.filter(r => set.has(r.organisation)).sort((a, b) => b.date_reported.localeCompare(a.date_reported))
+}
+
+/** Reads a saved list of names; anything that is not an array of strings counts as empty. */
+export function parsePicked(raw: string | null): string[] {
+  try {
+    const v = JSON.parse(raw ?? '[]')
+    return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []
+  } catch {
+    return []
+  }
+}
+
+/** Incidents per month of 2026, split by status. */
+export function monthTable(list: Incident[]) {
+  const rows = MONTHS.map((name, i) => ({ month: `2026-${String(i + 1).padStart(2, '0')}`, name, total: 0, Confirmed: 0, Claimed: 0, Attempted: 0 }))
+  for (const r of list) {
+    const row = rows[+r.month.slice(5) - 1]
+    if (row) { row.total++; row[r.status]++ }
+  }
+  return rows
 }
 
 export function fmtDate(d: string) {
