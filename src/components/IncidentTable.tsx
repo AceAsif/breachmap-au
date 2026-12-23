@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { affectedLabel, affectedValue, fmtDate, type Incident } from '../lib/data'
+import { affectedLabel, affectedValue, dataUrl, DOWNLOADS, fmtDate, type Incident } from '../lib/data'
 
 type SortKey = 'date_reported' | 'organisation' | 'state' | 'sector' | 'sub_sector' | 'attack_type' | 'affected_count'
 const COLS: [SortKey, string][] = [['date_reported', 'Date'], ['organisation', 'Organisation'], ['state', 'State'], ['sector', 'Sector'], ['sub_sector', 'Sub-sector'], ['attack_type', 'Attack type'], ['affected_count', 'People affected']]
@@ -29,6 +29,10 @@ export default function IncidentTable({ list, total, selectedId, onSelect }: Pro
   return (
     <section className="wrap" id="list">
       <h3>{list.length === total ? 'All incidents' : `${list.length} incidents match your filters`}</h3>
+      <p className="downloads">
+        Open data, all {total} incidents:
+        {DOWNLOADS.map(d => <a key={d.file} className="btn" href={dataUrl(d.file)} download={d.file}>{d.label}</a>)}
+      </p>
       <div className="tablewrap">
         <table className="stack">
           <thead><tr>
