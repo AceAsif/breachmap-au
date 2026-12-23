@@ -92,11 +92,11 @@ npm test           # run the tests (Node 22.18+)
    | Travel & hospitality | Attractions, Clubs & pubs, Hotels & resorts, Travel agents |
 
 2. Add the same row to `data/incidents_2026.csv` so the two stay in step.
-3. Run `npm run build` to check, then commit.
+3. Run `npm test` and `npm run build` to check, then commit.
 
 ### From the news collector
 
-Every Monday the `Collect news candidates` workflow runs `scripts/collect_news.py`. It reads RSS from ABC News, iTnews and Cyber Daily, keeps stories that look like Australian cyber incidents and are not already in the data, and opens a pull request that changes only `data/candidates.json`. Each story has an `already_on_site` list: the site incidents whose organisation name or alias it mentions. A story with an empty list is a likely new incident; one with matches is usually a follow-up, which may still be worth using to update that incident. Matching is by whole name only, so a story that shortens a name (e.g. "Qld" for "Queensland") is not matched; adding that short name to the incident's `aliases` fixes it. Each story also has `suggested_sector` and `suggested_sub_sector`, a rough guess from its words (`General` when nothing matched); check them against the table above before you use them. Review the stories and copy real incidents into the data by hand as above, always with a `sub_sector`. The script never edits `incidents_2026.json`.
+Every 3 hours the `Collect news candidates` workflow runs `scripts/collect_news.py`. It reads RSS from ABC News, iTnews and Cyber Daily, keeps stories that look like Australian cyber incidents and are not already in the data, and opens a pull request that changes only `data/candidates.json`. Each story has an `already_on_site` list: the site incidents whose organisation name or alias it mentions. A story with an empty list is a likely new incident; one with matches is usually a follow-up, which may still be worth using to update that incident. Matching is by whole name only, so a story that shortens a name (e.g. "Qld" for "Queensland") is not matched; adding that short name to the incident's `aliases` fixes it. Each story also has `suggested_sector` and `suggested_sub_sector`, a rough guess from its words (`General` when nothing matched); check them against the table above before you use them. Review the stories and copy real incidents into the data by hand as above, always with a `sub_sector`. The script never edits `incidents_2026.json`.
 
 Run it locally with `python scripts/collect_news.py` (Python 3.10+, no packages needed). `python scripts/collect_news.py --self-test` runs offline checks.
 
