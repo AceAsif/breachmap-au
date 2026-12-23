@@ -73,6 +73,16 @@ SECTOR_HINTS = [
     (r"supermarket", "Retail", "Supermarkets & liquor"),
 ]
 SECTOR_HINTS = [(re.compile(p, re.I), s, sub) for p, s, sub in SECTOR_HINTS]
+# First match wins: a rough "how they got in" guess (entry_method) for the reviewer to check.
+ENTRY_HINTS = [
+    (r"third[- ]party|supplier|vendor|supply chain|service provider", "Vendor breach"),
+    (r"credential|stolen (login|password)|log-?in details|account takeover", "Stolen logins"),
+    (r"misconfigur|exposed (database|server|bucket)|publicly accessible|unsecured", "Misconfiguration"),
+    (r"vulnerab|unpatched|zero-day|exploit|\bflaw\b", "Software flaw"),
+    (r"phish|social engineer|impersonat", "Phishing"),
+    (r"insider|former (staff|employee)|rogue (staff|employee)", "Insider"),
+]
+ENTRY_HINTS = [(re.compile(p, re.I), m) for p, m in ENTRY_HINTS]
 # Words that point to a step on the incident timeline. The reviewer still takes the date from the source.
 STATUS_HINTS = [
     (re.compile(r"leak site|listed|claim(s|ed)? (to have|responsibility)|threat actor claims", re.I), "claimed_date"),
@@ -120,6 +130,7 @@ def parse_feed(xml_bytes: bytes, feed: dict) -> list[dict]:
             "keywords": hits,
             "mentions_australia": au,
             **dict(zip(("suggested_sector", "suggested_sub_sector"), suggest_sector(text))),
+            "suggested_entry_method": suggest_entry(text),
             "status_hints": status_hints(text),
         })
     return found
@@ -131,6 +142,11 @@ def suggest_sector(text: str) -> tuple[str, str]:
         if pat.search(text):
             return sector, sub
     return "", "General"
+
+
+def suggest_entry(text: str) -> str:
+    """Guess entry_method from a story's words; "" when nothing fits."""
+    return next((m for pat, m in ENTRY_HINTS if pat.search(text)), "")
 
 
 def status_hints(text: str) -> list[str]:
@@ -210,6 +226,8 @@ def main() -> int:
         c["threat_actor_hints"] = actor_hints(c, actors)
         if "suggested_sub_sector" not in c:  # candidates saved before sub-sectors existed
             c["suggested_sector"], c["suggested_sub_sector"] = suggest_sector(f"{c['title']} {c['summary']}")
+        if "suggested_entry_method" not in c:  # candidates saved before entry_method existed
+            c["suggested_entry_method"] = suggest_entry(f"{c['title']} {c['summary']}")
         if "status_hints" not in c:  # candidates saved before the status timeline existed
             c["status_hints"] = status_hints(f"{c['title']} {c['summary']}")
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -217,6 +235,7 @@ def main() -> int:
         "note": "Possible incidents for review. Not shown on the site. Copy checked ones into public/data/incidents_2026.json by hand, "
                 "with a sector and sub_sector (suggested_sector and suggested_sub_sector are only guesses). "
                 "already_on_site lists site incidents the story names: usually a follow-up to update, not a new incident. "
+                "suggested_entry_method is a guess: set entry_method only if the story says how the attackers got in. "
                 "threat_actor_hints lists known groups the story names: set threat_actor only if the story says that group did it. "
                 "status_hints names the timeline dates (claimed_date, confirmed_date, notified_date) the story may support: "
                 "fill one only with a date the source states.",
@@ -247,6 +266,13 @@ def self_test() -> None:
     assert suggest_sector("Mosman Council investigates breach") == ("Government", "Local councils")
     assert suggest_sector("Footy club hacked") == ("", "General")
     assert all(r.get("sub_sector") for r in load_incidents()), "every incident needs a sub_sector"
+    assert suggest_entry("Hackers used stolen credentials to log in") == "Stolen logins"
+    assert suggest_entry("Breach at a third-party supplier exposed data") == "Vendor breach"
+    assert suggest_entry("Misconfigured server left records open") == "Misconfiguration"
+    assert suggest_entry("Attackers exploited an unpatched server") == "Software flaw"
+    assert suggest_entry("Council hit by ransomware") == ""
+    methods = {"Vendor breach", "Stolen logins", "Misconfiguration", "Software flaw", "Phishing", "Insider"}
+    assert all(r.get("entry_method", "") in methods | {""} for r in load_incidents()), "unknown entry_method"
     assert status_hints("Qilin listed the company on its leak site") == ["claimed_date"]
     assert status_hints("Insurer confirms breach and has notified customers") == ["confirmed_date", "notified_date"]
     assert status_hints("Council investigates outage") == []
