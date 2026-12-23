@@ -10,6 +10,7 @@ import AffectedCheck from './components/AffectedCheck'
 import GroupsPage from './components/GroupsPage'
 import HelpPage from './components/HelpPage'
 import StyleSwitch from './components/StyleSwitch'
+import { incidentFromHash } from './lib/share'
 import TimelinePlayer from './components/TimelinePlayer'
 import { affectedLabel, bySize, countBy, type Dataset, type Filters as F, filterIncidents, fmtDate, type Incident, loadIncidents, loadJSON, MONTHS, NO_FILTERS, updateFilters } from './lib/data'
 
@@ -60,6 +61,19 @@ export default function App() {
       .then(([d, g]) => { setData(d); setGeo(g) })
       .catch(e => setError(String(e.message ?? e)))
   }, [])
+
+  // Shared links (#incident=AU26-001) open that incident on the map.
+  useEffect(() => {
+    const open = () => {
+      const r = data?.incidents.find(x => x.id === incidentFromHash(location.hash))
+      if (!r) return
+      setSelId(r.id); setPlace(placeKey(r))
+      requestAnimationFrame(() => document.getElementById('map-view')?.scrollIntoView())
+    }
+    open()
+    addEventListener('hashchange', open)
+    return () => removeEventListener('hashchange', open)
+  }, [data])
 
   const all = useMemo(() => data?.incidents ?? [], [data])
   const list = useMemo(() => filterIncidents(all, filters), [all, filters])

@@ -1,5 +1,22 @@
+import { useState } from 'react'
+import { shareUrl } from '../lib/share'
 import { adviceFor } from '../lib/advice'
 import { actorName, bySize, fmtDate, fmtN, hasPlace, safeUrl, statusSteps, type Incident } from '../lib/data'
+
+function ShareLink({ id }: { id: string }) {
+  const [copied, setCopied] = useState(false)
+  const url = shareUrl(id)
+  const copy = () => navigator.clipboard?.writeText(url).then(() => setCopied(true), () => setCopied(false))
+  return (
+    <div className="share">
+      <label htmlFor={`share-${id}`}>Link to this incident</label>
+      <div>
+        <input id={`share-${id}`} readOnly value={url} onFocus={e => e.target.select()} />
+        <button type="button" className="btn" onClick={copy}>{copied ? 'Copied' : 'Copy link'}</button>
+      </div>
+    </div>
+  )
+}
 
 function IncidentView({ r }: { r: Incident }) {
   const link = safeUrl(r.source_url)
@@ -31,6 +48,7 @@ function IncidentView({ r }: { r: Incident }) {
       {link
         ? <a className="src" href={link.href} target="_blank" rel="noopener noreferrer">Read the source on {link.hostname.replace(/^www\./, '')}</a>
         : <p className="when">Source: {r.source_url}</p>}
+      <ShareLink key={r.id} id={r.id} />
       {advice.length > 0 && (
         <div className="todo">
           <h3>What to do now</h3>
