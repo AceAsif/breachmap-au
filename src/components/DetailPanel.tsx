@@ -1,4 +1,4 @@
-import { bySize, fmtDate, fmtN, hasPlace, safeUrl, statusSteps, type Incident } from '../lib/data'
+import { actorName, bySize, fmtDate, fmtN, hasPlace, safeUrl, statusSteps, type Incident } from '../lib/data'
 
 function IncidentView({ r }: { r: Incident }) {
   const link = safeUrl(r.source_url)
@@ -19,7 +19,7 @@ function IncidentView({ r }: { r: Incident }) {
         <dt>Where</dt><dd>{where}</dd>
         <dt>Sector</dt><dd>{r.sector}{r.sub_sector ? ` · ${r.sub_sector}` : ''}</dd>
         <dt>Affected</dt><dd>{r.affected_text || 'Not stated'}</dd>
-        {r.threat_actor && <><dt>Group</dt><dd>{r.threat_actor}</dd></>}
+        {r.threat_actor && <><dt>Group</dt><dd><a href={`#/groups/${encodeURIComponent(actorName(r.threat_actor))}`}>{r.threat_actor}</a></dd></>}
       </dl>
       <h3>Timeline</h3>
       <ol className="steps">

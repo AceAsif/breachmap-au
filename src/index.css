@@ -33,6 +33,11 @@ input[type=search]{width:min(240px,100%)}
 button{font:inherit;cursor:pointer}
 .btn{min-height:44px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 :focus-visible{outline:3px solid var(--pin);outline-offset:2px}
+.groups{padding-block:24px}
+.groups details{margin:0 0 10px;padding:0 18px}
+.groups summary{cursor:pointer;min-height:44px;display:flex;gap:12px;align-items:center;font-size:18px}
+.groups .grow{padding:8px 2px;border-bottom:1px solid var(--line)}
+.groups .grow small{color:var(--soft);display:block}
 .steps{list-style:none;margin:0 0 8px;padding:0 0 0 14px;border-left:2px solid var(--line)}
 .steps li{position:relative;margin:4px 0;font-size:15px}
 .steps li::before{content:'';position:absolute;left:-20px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--pin)}
