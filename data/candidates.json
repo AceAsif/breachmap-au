@@ -1,0 +1,421 @@
+{
+  "note": "Possible incidents for review. Not shown on the site. Copy checked ones into public/data/incidents_2026.json by hand, with a sector and sub_sector (suggested_sector and suggested_sub_sector are only guesses). already_on_site lists site incidents the story names: usually a follow-up to update, not a new incident. suggested_entry_method is a guess: set entry_method only if the story says how the attackers got in. threat_actor_hints lists known groups the story names: set threat_actor only if the story says that group did it. status_hints names the timeline dates (claimed_date, confirmed_date, notified_date) the story may support: fill one only with a date the source states.",
+  "updated": "2026-12-26T21:48:29+00:00",
+  "feed_errors": [],
+  "candidates": [
+    {
+      "id": "cdbda552a538",
+      "title": "Electrolux e-commerce sites latest to be hacked by card-skimmers",
+      "url": "https://www.abc.net.au/news/2026-12-25/card-skimming-attack-confirmed-on-electrolux-australia-websites/107537006",
+      "published": "2026-12-25",
+      "feed": "ABC News",
+      "summary": "Customers on Australian websites for global homewares manufacturer Electrolux have had their data exposed to card-skimming hackers, with one site exposed since late November, the ABC can reveal.",
+      "keywords": [
+        "hacked",
+        "hackers"
+      ],
+      "mentions_australia": true,
+      "suggested_sector": "",
+      "suggested_sub_sector": "General",
+      "suggested_entry_method": "",
+      "status_hints": [],
+      "already_on_site": [
+        "AU26-087 ABC (Australian Broadcasting Corporation)"
+      ],
+      "threat_actor_hints": []
+    },
+    {
+      "id": "ee515536d75f",
+      "title": "Australians told to carry cash, avoid public wi-fi in new travel warnings",
+      "url": "https://www.abc.net.au/news/2026-12-24/christmas-cyber-attack-warning-for-australian-travellers/107534222",
+      "published": "2026-12-24",
+      "feed": "ABC News",
+      "summary": "As cyber attacks disrupt Australians' Christmas plans, the government issues a host of new travel warnings for the festive season.",
+      "keywords": [
+        "cyber attack"
+      ],
+      "mentions_australia": true,
+      "suggested_sector": "",
+      "suggested_sub_sector": "General",
+      "suggested_entry_method": "",
+      "status_hints": [],
+      "already_on_site": [],
+      "threat_actor_hints": []
+    },
+    {
+      "id": "270c1eadd09a",
+      "title": "Mass credit card skimming attack hits Australian fashion brand Supré",
+      "url": "https://www.abc.net.au/news/2026-12-24/supre-card-details-skimming-attack/107535746",
+      "published": "2026-12-24",
+      "feed": "ABC News",
+      "summary": "Hackers have been stealing the credit card details from online shoppers making purchases on the website of Australian fashion brand Supré for more than six weeks, the ABC can reveal.",
+      "keywords": [
+        "hackers"
+      ],
+      "mentions_australia": true,
+      "suggested_sector": "",
+      "suggested_sub_sector": "General",
+      "suggested_entry_method": "",
+      "status_hints": [],
+      "already_on_site": [
+        "AU26-087 ABC (Australian Broadcasting Corporation)"
+      ],
+      "threat_actor_hints": []
+    },
+    {
+      "id": "79cf2018a0f2",
+      "title": "Patient data stolen from dental clinic linked to the University of Melbourne",
+      "url": "https://www.abc.net.au/news/2026-12-24/melbourne-dental-clinic-data-breach-victoria-university-teaching/107534284",
+      "published": "2026-12-24",
+      "feed": "ABC News",
+      "summary": "The Melbourne Dental Clinic says the data breach is not a cyber attack, but caused by two former employees.",
+      "keywords": [
+        "cyber attack",
+        "data breach"
+      ],
+      "mentions_australia": true,
+      "suggested_sector": "Healthcare",
+      "suggested_sub_sector": "Clinics & GPs",
+      "suggested_entry_method": "Insider",
+      "status_hints": [],
+      "already_on_site": [
+        "AU26-185 University of Melbourne"
+      ],
+      "threat_actor_hints": []
+    },
+    {
+      "id": "b444bee9a658",
+      "title": "ASIC goes offline over Christmas to avoid risk of cyber attack",
+      "url": "https://www.abc.net.au/news/2026-12-23/asic-government-agencies-offline-cyber-attack-holiday/107531722",
+      "published": "2026-12-23",
+      "feed": "ABC News",
+      "summary": "Australia's corporate regulator and other government agencies and portals will shutter systems to reduce the risk of a cybersecurity incident over the holiday period when staffing levels are low.",
+      "keywords": [
+        "cyber attack",
+        "cybersecurity incident"
+      ],
+      "mentions_australia": true,
+      "suggested_sector": "",
+      "suggested_sub_sector": "General",
+      "already_on_site": [],
+      "threat_actor_hints": [],
+      "suggested_entry_method": "",
+      "status_hints": []
+    },
+    {
+      "id": "23282c0f93ec",
+      "title": "Dutch prosecutors say ShinyHunters hacking suspect ordered murder of Google researcher",
+      "url": "https://www.itnews.com.au/news/dutch-prosecutors-say-shinyhunters-hacking-suspect-ordered-murder-of-google-researcher-631238?utm_source=feed&utm_medium=rss&utm_campaign=iTnews+",
+      "published": "2026-12-21",
+      "feed": "iTnews",
+      "summary": "Arrested in the Netherlands.",
+      "keywords": [
+        "hacking"
+      ],
+      "mentions_australia": false,
+      "suggested_sector": "",
+      "suggested_sub_sector": "General",
+      "already_on_site": [],
+      "threat_actor_hints": [
+        "ShinyHunters"
+      ],
+      "suggested_entry_method": "",
+      "status_hints": []
+    },
+    {
+      "id": "6587a2231526",
+      "title": "Kmart and Aldi Australia disclose cyberattacks",
+      "url": "https://www.itnews.com.au/news/kmart-and-aldi-australia-disclose-cyberattacks-631219?utm_source=feed&utm_medium=rss&utm_campaign=iTnews+",
+      "published": "2026-12-20",
+      "feed": "iTnews",
+      "summary": "Latest large companies to be hit.",
+      "keywords": [
+        "cyberattack"
+      ],
+      "mentions_australia": true,
+      "suggested_sector": "",
+      "suggested_sub_sector": "General",
+      "already_on_site": [
+        "AU26-249 Kmart (via Yotpo)",
+        "AU26-250 Aldi Australia"
+      ],
+      "threat_actor_hints": [],
+      "suggested_entry_method": "",
+      "status_hints": []
+    },
+    {
+      "id": "7266e7cb1b0c",
+      "title": "Home Affairs \"non-core online services\" hit by cyber attack",
+      "url": "https://www.itnews.com.au/news/home-affairs-non-core-online-services-hit-by-cyber-attack-631218?utm_source=feed&utm_medium=rss&utm_campaign=iTnews+",
+      "published": "2026-12-20",
+      "feed": "iTnews",
+      "summary": "\"Alternative arrangements\" in place.",
+      "keywords": [
+        "cyber attack"
+      ],
+      "mentions_australia": false,
+      "suggested_sector": "",
+      "suggested_sub_sector": "General",
+      "already_on_site": [
+        "AU26-251 Department of Home Affairs"
+      ],
+      "threat_actor_hints": [],
+      "suggested_entry_method": "",
+      "status_hints": []
+    },
+    {
+      "id": "1acaf5043a0a",
+      "title": "AMP Bank home loan customers caught in data breach",
+      "url": "https://www.itnews.com.au/news/amp-bank-home-loan-customers-caught-in-data-breach-631200?utm_source=feed&utm_medium=rss&utm_campaign=iTnews+",
+      "published": "2026-12-18",
+      "feed": "iTnews",
+      "summary": "Third-party technology provider hit.",
+      "keywords": [
+        "data breach"
+      ],
+      "mentions_australia": false,
+      "suggested_sector": "Finance",
+      "suggested_sub_sector": "Banking",
+      "already_on_site": [
+        "AU26-248 AMP Bank"
+      ],
+      "threat_actor_hints": [],
+      "suggested_entry_method": "Vendor breach",
+      "status_hints": []
+    },
+    {
+      "id": "9363f1e809c0",
+      "title": "Canadian researchers find Israeli-made hacking tool capable of spying on WeChat users",
+      "url": "https://www.itnews.com.au/news/canadian-researchers-find-israeli-made-hacking-tool-capable-of-spying-onwechat-users-631192?utm_source=feed&utm_medium=rss&utm_campaign=iTnews+",
+      "published": "2026-12-17",
+      "feed": "iTnews",
+      "summary": "Inadvertently-exposed infrastructure provides clues.",
+      "keywords": [
+        "hacking"
+      ],
+      "mentions_australia": false,
+      "suggested_sector": "",
+      "suggested_sub_sector": "General",
+      "already_on_site": [],
+      "threat_actor_hints": [],
+      "suggested_entry_method": "",
+      "status_hints": []
+    },
+    {
+      "id": "b9a31e8cb551",
+      "title": "Former NAB chief pushes for cash plans to protect against bank cyber attacks",
+      "url": "https://www.cyberdaily.au/security/14617-former-nab-chief-pushes-for-cash-plans-to-protect-against-bank-cyber-attacks",
+      "published": "2026-12-17",
+      "feed": "Cyber Daily",
+      "summary": "The former chief of NAB and Australia Post has issued a warning to financial institutions about the increased importance of having back-up cash and plans in the case of a cyber attack.",
+      "keywords": [
+        "cyber attack"
+      ],
+      "mentions_australia": true,
+      "suggested_sector": "Finance",
+      "suggested_sub_sector": "Banking",
+      "already_on_site": [
+        "AU26-141 Australia Post",
+        "AU26-144 National Australia Bank"
+      ],
+      "threat_actor_hints": [],
+      "suggested_entry_method": "",
+      "status_hints": []
+    },
+    {
+      "id": "401d14a5311d",
+      "title": "Alliance Airlines staff and commercial data stolen in cyber attack",
+      "url": "https://www.cyberdaily.au/security/14616-alliance-airlines-staff-and-commercial-data-stolen-in-cyber-attack",
+      "published": "2026-12-17",
+      "feed": "Cyber Daily",
+      "summary": "Alliance Airlines has become the latest Australian carrier to be hit by a data breach.",
+      "keywords": [
+        "cyber attack",
+        "data breach"
+      ],
+      "mentions_australia": true,
+      "suggested_sector": "Transport & logistics",
+      "suggested_sub_sector": "Aviation",
+      "already_on_site": [],
+      "threat_actor_hints": [],
+      "suggested_entry_method": "",
+      "status_hints": []
+    },
+    {
+      "id": "1fef5df0330e",
+      "title": "Woolworths secures court order against alleged data thief",
+      "url": "https://www.cyberdaily.au/security/14611-woolworths-secures-court-order-against-alleged-data-thief",
+      "published": "2026-12-17",
+      "feed": "Cyber Daily",
+      "summary": "Woolworths has obtained court orders against unknown hackers over an alleged data theft, with the Supreme Court of NSW permitting service through encrypted messaging.",
+      "keywords": [
+        "data theft",
+        "hackers"
+      ],
+      "mentions_australia": true,
+      "suggested_sector": "Government",
+      "suggested_sub_sector": "Courts & justice",
+      "already_on_site": [
+        "AU26-133 Woolworths"
+      ],
+      "threat_actor_hints": [],
+      "suggested_entry_method": "",
+      "status_hints": []
+    },
+    {
+      "id": "fd3701eea283",
+      "title": "Exclusive: 2027 Dataleaks claims Legal Aid NSW hack, family law case data allegedly compromised",
+      "url": "https://www.cyberdaily.au/security/14609-exclusive-2027-dataleaks-claims-legal-aid-nsw-hack-family-law-case-data-allegedly-compromised",
+      "published": "2026-12-17",
+      "feed": "Cyber Daily",
+      "summary": "The cyber extortionist behind the Monash IVF and 4Cyte Pathology hacks claims to be in possession of a 6,763-file Legal Aid NSW archive; publication imminent.",
+      "keywords": [
+        "extortion"
+      ],
+      "mentions_australia": true,
+      "suggested_sector": "",
+      "suggested_sub_sector": "General",
+      "already_on_site": [
+        "AU26-127 Monash IVF",
+        "AU26-136 4Cyte Pathology"
+      ],
+      "threat_actor_hints": [
+        "2027 Dataleaks"
+      ],
+      "suggested_entry_method": "",
+      "status_hints": []
+    },
+    {
+      "id": "97060cc34849",
+      "title": "Corrective Services NSW visitor system impacted by data breach, major incident declared",
+      "url": "https://www.cyberdaily.au/security/14608-corrective-services-nsw-visitor-system-impacted-by-data-breach-major-incident-declared",
+      "published": "2026-12-17",
+      "feed": "Cyber Daily",
+      "summary": "The NSW Minister for Corrections says the “breach involved unauthorised access to information relating to current and former offenders”.",
+      "keywords": [
+        "data breach",
+        "unauthorised access"
+      ],
+      "mentions_australia": true,
+      "suggested_sector": "",
+      "suggested_sub_sector": "General",
+      "already_on_site": [],
+      "threat_actor_hints": [],
+      "suggested_entry_method": "",
+      "status_hints": []
+    },
+    {
+      "id": "84f75ad11b57",
+      "title": "Op-Ed: The biggest ransomware threat to Australian industry often isn’t on the factory floor",
+      "url": "https://www.cyberdaily.au/security/14607-op-ed-the-biggest-ransomware-threat-to-australian-industry-often-isn-t-on-the-factory-floor",
+      "published": "2026-12-16",
+      "feed": "Cyber Daily",
+      "summary": "Dragos warns that manufacturers and critical infrastructure operators must broaden their security focus to protect the interconnected IT, OT and external services underpinning production.",
+      "keywords": [
+        "ransomware"
+      ],
+      "mentions_australia": true,
+      "suggested_sector": "",
+      "suggested_sub_sector": "General",
+      "already_on_site": [],
+      "threat_actor_hints": [],
+      "suggested_entry_method": "",
+      "status_hints": []
+    },
+    {
+      "id": "f759c3e7f568",
+      "title": "Akira ransomware group disrupted by police",
+      "url": "https://www.itnews.com.au/news/akira-ransomware-group-disrupted-by-police-631108?utm_source=feed&utm_medium=rss&utm_campaign=iTnews+",
+      "published": "2026-12-14",
+      "feed": "iTnews",
+      "summary": "In multinational operation.",
+      "keywords": [
+        "ransomware"
+      ],
+      "mentions_australia": false,
+      "suggested_sector": "",
+      "suggested_sub_sector": "General",
+      "already_on_site": [],
+      "threat_actor_hints": [],
+      "suggested_entry_method": "",
+      "status_hints": []
+    },
+    {
+      "id": "9cda58119e66",
+      "title": "The year in review: Top 5 security stories of 2026",
+      "url": "https://www.cyberdaily.au/security/14581-the-year-in-review-top-5-security-stories-of-2026",
+      "published": "2026-12-14",
+      "feed": "Cyber Daily",
+      "summary": "Discord scammers, data breaches impacting student data, and the YouX – it’s been a rough year.",
+      "keywords": [
+        "data breach"
+      ],
+      "mentions_australia": false,
+      "suggested_sector": "",
+      "suggested_sub_sector": "General",
+      "already_on_site": [
+        "AU26-007 youX"
+      ],
+      "threat_actor_hints": [],
+      "suggested_entry_method": "",
+      "status_hints": []
+    },
+    {
+      "id": "35cf3fd012bc",
+      "title": "Australia is not losing cyber battle despite AI-driven threat escalation, RMIT expert says",
+      "url": "https://www.cyberdaily.au/security/14583-australia-is-not-losing-cyber-battle-despite-ai-driven-threat-escalation-rmit-expert-says",
+      "published": "2026-12-14",
+      "feed": "Cyber Daily",
+      "summary": "AI is enabling smaller groups of attackers to launch increasingly sophisticated cyber attacks, but years of investment in fundamental security controls are helping limit the damage, says RMIT Distinguished Professor Matthew Warren.",
+      "keywords": [
+        "cyber attack"
+      ],
+      "mentions_australia": true,
+      "suggested_sector": "Finance",
+      "suggested_sub_sector": "Investing & trading",
+      "already_on_site": [
+        "AU26-182 RMIT University"
+      ],
+      "threat_actor_hints": [],
+      "suggested_entry_method": "",
+      "status_hints": []
+    },
+    {
+      "id": "7d1bbee4922e",
+      "title": "Australians urged to tighten online security after record month of cyber attacks",
+      "url": "https://www.cyberdaily.au/security/14584-australians-urged-to-tighten-online-security-after-record-month-of-cyberattacks",
+      "published": "2026-12-14",
+      "feed": "Cyber Daily",
+      "summary": "The Australian Information Security Association is urging consumers to strengthen account security and limit the personal information they share online in the wake of a raft of damaging data breaches.",
+      "keywords": [
+        "cyber attack",
+        "data breach"
+      ],
+      "mentions_australia": true,
+      "suggested_sector": "",
+      "suggested_sub_sector": "General",
+      "suggested_entry_method": "",
+      "status_hints": [],
+      "already_on_site": [],
+      "threat_actor_hints": []
+    },
+    {
+      "id": "7f1d6c12a8ea",
+      "title": "Industry predictions 2027 edition: Cyber security trends to watch for, part 2",
+      "url": "https://www.cyberdaily.au/security/14528-industry-predictions-2027-edition-cyber-security-trends-to-watch-for-part-2",
+      "published": "2026-12-03",
+      "feed": "Cyber Daily",
+      "summary": "“As cyber attacks continue to grow in sophistication in 2027, Australian organisations will face growing pressure to prove they can not only prevent attacks, but also respond effectively and recover when incidents do occur.” – Nick Lowther, Semperis",
+      "keywords": [
+        "cyber attack"
+      ],
+      "mentions_australia": true,
+      "suggested_sector": "",
+      "suggested_sub_sector": "General",
+      "suggested_entry_method": "",
+      "status_hints": [],
+      "already_on_site": [],
+      "threat_actor_hints": []
+    }
+  ]
+}
