@@ -30,7 +30,16 @@ npm test           # run the tests (Node 22.18+)
 | `src/themes/` | `cyber.css`, `terrain.css`, `classic.css` |
 | `scripts/collect_news.py` | Weekly RSS collector |
 
+## Years
+
+Each year has its own files: `public/data/incidents_<year>.json` and `data/incidents_<year>.csv`.
+The site shows the newest year; `?year=2026` opens an older one, and links under the headline switch years.
+Share links open the incident's own year. To start a new year: add both files (copy the 2027 ones),
+add the year to `YEARS` in `src/lib/data.ts`, and add its JSON import and year in `vite.config.ts`.
+
 ## Add an incident
+
+Add new incidents to the file of the year they were reported in.
 
 1. Open `public/data/incidents_2026.json` and add an object to `incidents`:
 

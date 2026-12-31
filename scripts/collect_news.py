@@ -1,7 +1,7 @@
 """Collect possible Australian cyber incident stories from news RSS feeds.
 
 Writes data/candidates.json for a person to review. It only READS
-public/data/incidents_2026.json (to skip stories already in the map) and never
+public/data/incidents_<year>.json (to skip stories already in the map) and never
 writes to it: adding an incident is always a manual edit.
 
 Usage:
@@ -22,7 +22,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-INCIDENTS = ROOT / "public" / "data" / "incidents_2026.json"  # read-only
+INCIDENT_FILES = sorted((ROOT / "public" / "data").glob("incidents_*.json"))  # every year; read-only
 OUT = ROOT / "data" / "candidates.json"
 
 # needs_au: the feed carries world news, so a story must also mention Australia.
@@ -45,7 +45,7 @@ AU_RE = re.compile(
     re.I,
 )
 # First match wins: a rough sector and sub-sector guess for the reviewer to check.
-# Use the same names as public/data/incidents_2026.json (see the README's sub-sector table).
+# Use the same names as public/data/incidents_<year>.json (see the README's sub-sector table).
 SECTOR_HINTS = [
     (r"health (fund|insur)", "Healthcare", "Health insurance"),
     (r"hospital", "Healthcare", "Hospitals"),
@@ -161,8 +161,11 @@ def fetch(url: str) -> bytes:
 
 
 def load_incidents() -> list[dict]:
-    with INCIDENTS.open(encoding="utf-8") as f:  # read-only on purpose
-        return json.load(f)["incidents"]
+    out = []
+    for path in INCIDENT_FILES:
+        with path.open(encoding="utf-8") as f:  # read-only on purpose
+            out += json.load(f)["incidents"]
+    return out
 
 
 def org_patterns(incidents: list[dict]) -> list[tuple[str, re.Pattern]]:
@@ -207,7 +210,7 @@ def merge(old: list[dict], new: list[dict], skip: set[str]) -> list[dict]:
 
 
 def main() -> int:
-    assert OUT.resolve() != INCIDENTS.resolve()
+    assert all(OUT.resolve() != p.resolve() for p in INCIDENT_FILES)
     new, errors = [], []
     for feed in FEEDS:
         try:
@@ -232,7 +235,7 @@ def main() -> int:
             c["status_hints"] = status_hints(f"{c['title']} {c['summary']}")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({
-        "note": "Possible incidents for review. Not shown on the site. Copy checked ones into public/data/incidents_2026.json by hand, "
+        "note": "Possible incidents for review. Not shown on the site. Copy checked ones into public/data/incidents_<year>.json by hand, "
                 "with a sector and sub_sector (suggested_sector and suggested_sub_sector are only guesses). "
                 "already_on_site lists site incidents the story names: usually a follow-up to update, not a new incident. "
                 "suggested_entry_method is a guess: set entry_method only if the story says how the attackers got in. "

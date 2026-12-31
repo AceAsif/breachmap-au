@@ -12,7 +12,7 @@ import HelpPage from './components/HelpPage'
 import StyleSwitch from './components/StyleSwitch'
 import { incidentFromHash } from './lib/share'
 import TimelinePlayer from './components/TimelinePlayer'
-import { affectedLabel, bySize, countBy, type Dataset, type Filters as F, filterIncidents, fmtDate, type Incident, loadIncidents, loadJSON, MONTHS, NO_FILTERS, updateFilters } from './lib/data'
+import { affectedLabel, bySize, countBy, type Dataset, type Filters as F, filterIncidents, fmtDate, type Incident, loadIncidents, loadJSON, MONTHS, NO_FILTERS, updateFilters, YEAR, YEARS } from './lib/data'
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
@@ -29,8 +29,14 @@ function Stats({ all }: { all: Incident[] }) {
   ]
   return (
     <section className="hero"><div className="wrap">
-      <h1>Australia logged {all.length} cyber incidents in 2026{worst && `, and ${MONTH_NAMES[+worst.slice(5) - 1]} was the worst month`}</h1>
-      <p className="lede">Every reported cyber attack, data breach and ransomware claim against an Australian organisation since 1 January 2026, on one map. Click a pin to read what happened and open the source.</p>
+      <h1>Australia logged {all.length} cyber incidents in {YEAR}{worst && `, and ${MONTH_NAMES[+worst.slice(5) - 1]} was the worst month`}</h1>
+      <p className="lede">Every reported cyber attack, data breach and ransomware claim against an Australian organisation since 1 January {YEAR}, on one map. Click a pin to read what happened and open the source.</p>
+      <p className="years">
+        Year: {YEARS.map(y => y === YEAR
+          ? <b key={y} aria-current="page">{y}</b>
+          : <a key={y} href={`?year=${y}`}>{y}</a>)}
+        {!all.length && <span>No incidents logged for {YEAR} yet. See <a href={`?year=${YEAR - 1}`}>{YEAR - 1}</a>.</span>}
+      </p>
       <div className="figs">{figs.map(([b, s, hot]) => <div key={s} className={`fig${hot ? ' hot' : ''}`}><b>{b}</b><span>{s}</span></div>)}</div>
     </div></section>
   )

@@ -1,7 +1,7 @@
 import { geoGraticule, geoMercator, geoPath, type GeoProjection } from 'd3-geo'
 import type { FeatureCollection } from 'geojson'
 import { useMemo, type KeyboardEvent } from 'react'
-import { hasPlace, type Incident } from '../lib/data'
+import { hasPlace, type Incident, YEAR } from '../lib/data'
 
 export const W = 1000, H = 900
 export const NAT = '__nat'
@@ -94,7 +94,7 @@ export default function MapView({ geo, proj, groups, list, selected, onPick }: P
         {geo.features.map((f, i) => <path key={i} className="border" d={path(f) ?? ''} />)}
         <g className="hud">
           <text x="24" y="34">BREACHMAP // AU-OCE SECTOR</text>
-          <text x="976" y="34" textAnchor="end">LIVE FEED // 2026</text>
+          <text x="976" y="34" textAnchor="end">LIVE FEED // {YEAR}</text>
           <text x="976" y="56" textAnchor="end">SCAN ACTIVE</text>
         </g>
         <g className="compass" transform="translate(940,90)"><path d="M0,-26L8,4L0,-3L-8,4Z" /><text y="24" textAnchor="middle">N</text></g>

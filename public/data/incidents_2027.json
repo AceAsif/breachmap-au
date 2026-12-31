@@ -1,0 +1,12 @@
+{
+  "title": "Australian cyber incidents reported in 2027",
+  "coverage": "2027-01-01 to 2027-01-01",
+  "compiled": "2027-01-01",
+  "notes": [
+    "date_reported is the date the incident was disclosed or first reported, not always when it happened.",
+    "location_basis: reported = place named in news; hq = organisation head office (inferred); national = nationwide or global platform; unknown = no place found.",
+    "status: Confirmed = organisation confirmed an incident; Claimed = attacker or leak-site claim not confirmed; Attempted = attack failed.",
+    "affected_count is the best single figure found and is blank when none was published. Australia Post combines customers and staff."
+  ],
+  "incidents": []
+}

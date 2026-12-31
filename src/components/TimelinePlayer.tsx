@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { MONTHS, nextMonth } from '../lib/data'
+import { MONTHS, nextMonth, YEAR, monthKey } from '../lib/data'
 
 const STEP_MS = 1200
 
@@ -8,7 +8,7 @@ interface Props {
   onMonth: (month: string) => void
 }
 
-/** A slider over the months of 2026 that can play the map one month at a time. */
+/** A slider over the months of the shown year that can play the map one month at a time. */
 export default function TimelinePlayer({ month, onMonth }: Props) {
   const [playing, setPlaying] = useState(false)
   const i = month ? +month.slice(5) : 0
@@ -25,19 +25,19 @@ export default function TimelinePlayer({ month, onMonth }: Props) {
 
   const play = () => {
     if (playing) return setPlaying(false)
-    if (i === 0 || i === 12) onMonth('2026-01') // start from January
+    if (i === 0 || i === 12) onMonth(monthKey(0)) // start from January
     setPlaying(true)
   }
 
   return (
     <div className="wrap player">
-      <button type="button" className="btn" aria-pressed={playing} onClick={play}>{playing ? 'Pause' : 'Play 2026'}</button>
+      <button type="button" className="btn" aria-pressed={playing} onClick={play}>{playing ? 'Pause' : `Play ${YEAR}`}</button>
       <input
         type="range" min={0} max={12} step={1} value={i}
-        aria-label="Month shown on the map" aria-valuetext={i ? `${MONTHS[i - 1]} 2026` : 'All of 2026'}
-        onChange={e => { setPlaying(false); const v = +e.target.value; onMonth(v ? `2026-${String(v).padStart(2, '0')}` : '') }}
+        aria-label="Month shown on the map" aria-valuetext={i ? `${MONTHS[i - 1]} ${YEAR}` : `All of ${YEAR}`}
+        onChange={e => { setPlaying(false); const v = +e.target.value; onMonth(v ? monthKey(v - 1) : '') }}
       />
-      <output aria-live="polite">{i ? `${MONTHS[i - 1]} 2026` : 'All of 2026'}</output>
+      <output aria-live="polite">{i ? `${MONTHS[i - 1]} ${YEAR}` : `All of ${YEAR}`}</output>
     </div>
   )
 }

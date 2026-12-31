@@ -1,4 +1,4 @@
-import { countBy, MONTHS, monthTable, type Filters, type Incident } from '../lib/data'
+import { countBy, MONTHS, monthTable, type Filters, type Incident, monthKey } from '../lib/data'
 
 interface Props {
   list: Incident[]
@@ -31,7 +31,7 @@ export default function Charts({ list, monthBase, filters, onToggle }: Props) {
         <div className="card"><h3>Incidents by month</h3>
           <div className="months">
             {months.map((v, i) => {
-              const m = `2026-${String(i + 1).padStart(2, '0')}`
+              const m = monthKey(i)
               const on = filters.month === m
               return (
                 <button key={m} type="button" className={`mbar${on ? ' on' : ''}`} aria-label={`${MONTHS[i]}: ${v} incidents`} aria-pressed={on} onClick={() => onToggle('month', m)}>
