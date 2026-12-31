@@ -139,6 +139,15 @@ footer p{margin:0 0 8px;opacity:.85}
 @media(prefers-reduced-motion:no-preference){.pin{transition:fill-opacity .15s}}
 .rowbtn{background:none;border:0;padding:0;color:inherit;text-align:left}
 
+<<<<<<< HEAD
 /* Year links under the lede */
 .hero .years { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; margin: 8px 0 0; }
 .hero .years a { text-decoration: underline; }
+=======
+/* Glossary */
+.gloss { display: block; margin: 0; }
+.gloss > div { display: block; width: auto; padding: 8px 0; border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent); }
+.gloss > div:first-child { border-top: 0; }
+.gloss dt { font-weight: 700; }
+.gloss dd { margin: 2px 0 0; }
+>>>>>>> 8c8b97f (Add a plain-English glossary page)
