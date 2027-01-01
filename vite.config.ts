@@ -4,14 +4,15 @@ import data2026 from './public/data/incidents_2026.json'
 import data2027 from './public/data/incidents_2027.json'
 import type { Dataset } from './src/lib/data.ts'
 import { buildFeed } from './src/lib/rss.ts'
-import { sharePage } from './src/lib/share.ts'
+import { sharePage, sitemap } from './src/lib/share.ts'
 
 // Every year's incidents (src/lib/data.ts YEARS), for the share pages and the feed.
 const YEARS = [2027, 2026]
 // Add a new year's JSON import here too.
 const incidents = [data2027, data2026].flatMap(d => (d as unknown as Dataset).incidents)
 
-// Writes dist/i/<id>.html for every incident at build time: link-preview tags plus a redirect to the map.
+// Writes dist/i/<id>.html for every incident at build time: link-preview tags plus a redirect to the map,
+// and dist/sitemap.xml listing them.
 const sharePages = (): Plugin => ({
   name: 'share-pages',
   apply: 'build',
@@ -19,6 +20,7 @@ const sharePages = (): Plugin => ({
     for (const r of incidents) {
       this.emitFile({ type: 'asset', fileName: `i/${r.id}.html`, source: sharePage(r) })
     }
+    this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap(incidents) })
   },
 })
 

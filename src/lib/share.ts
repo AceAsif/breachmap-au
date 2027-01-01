@@ -42,3 +42,13 @@ export function sharePage(r: Incident, site = SITE): string {
 </html>
 `
 }
+
+/** sitemap.xml: the map, then every incident's share page, so search engines find each incident. */
+export function sitemap(incidents: Incident[], site = SITE): string {
+  const url = (loc: string, lastmod?: string) => `<url><loc>${esc(loc)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${[url(site), ...incidents.map(r => url(shareUrl(r.id, site), r.date_reported))].join('\n')}
+</urlset>
+`
+}

@@ -127,6 +127,7 @@ Colours, fonts and effects for each style live in `src/themes/`. The pulse and s
 1. Create a GitHub repository named `breachmap-au` and push `main`. (The Vite `base` in `vite.config.ts` is `/breachmap-au/`; change it if the repository has another name.)
 2. In the repository, open **Settings > Pages** and set **Source** to **GitHub Actions**.
 3. Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it at `https://<your-user>.github.io/breachmap-au/`. You can also run it by hand from the Actions tab.
+4. The build also writes `sitemap.xml`: the map plus every incident's share page. A project site cannot have its own `robots.txt`, so search engines do not find the sitemap by themselves: add `https://<your-user>.github.io/breachmap-au/sitemap.xml` in Google Search Console (and Bing Webmaster Tools) once.
 
 ## Data notes
 
