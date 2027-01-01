@@ -12,8 +12,9 @@ import HelpPage from './components/HelpPage'
 import GlossaryPage from './components/GlossaryPage'
 import StyleSwitch from './components/StyleSwitch'
 import { incidentFromHash } from './lib/share'
+import { sectorFeedPath } from './lib/rss'
 import TimelinePlayer from './components/TimelinePlayer'
-import { affectedLabel, bySize, countBy, type Dataset, type Filters as F, filterIncidents, fmtDate, type Incident, loadAllIncidents,emptyYearFallback, loadIncidents, loadJSON, MONTHS, NO_FILTERS, updateFilters, YEAR, YEARS } from './lib/data'
+import { affectedLabel, bySize, countBy, type Dataset, type Filters as F, filterIncidents, fmtDate, type Incident, loadAllIncidents,emptyYearFallback, loadIncidents, loadJSON, MONTHS, NO_FILTERS, uniq, updateFilters, YEAR, YEARS } from './lib/data'
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
@@ -138,7 +139,8 @@ export default function App() {
         }} />
       </main>}
       <footer id="about"><div className="wrap">
-        <div><h4>About the data</h4><p>Compiled on {fmtDate(data.compiled)} from public trackers (Ironsights, Assured, Man of Many, CyberSecurity Hunter) and news reports from ABC, SBS, iTnews and Cyber Daily. Each incident links to its source. <a href={`${import.meta.env.BASE_URL}feed.xml`}>Weekly digest (RSS)</a></p></div>
+        <div><h4>About the data</h4><p>Compiled on {fmtDate(data.compiled)} from public trackers (Ironsights, Assured, Man of Many, CyberSecurity Hunter) and news reports from ABC, SBS, iTnews and Cyber Daily. Each incident links to its source. <a href={`${import.meta.env.BASE_URL}feed.xml`}>Weekly digest (RSS)</a></p>
+          {all.length > 0 && <p>By sector: {uniq(all, 'sector').map((s, i) => <span key={s}>{i > 0 && ', '}<a href={`${import.meta.env.BASE_URL}${sectorFeedPath(s)}`}>{s}</a></span>)}</p>}</div>
         <div><h4>How to read it</h4><p>Dates are when the incident was reported. Pins sit at the place named in the news, or the organisation's head office when no place was given. "Claimed" means only the attackers say it happened.</p></div>
         <div><h4>Map</h4><p>State boundaries from <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain). Covers {data.coverage}.</p></div>
       </div></footer>

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import type { Dataset, Incident } from '../src/lib/data.ts'
-import { buildFeed, weekOf } from '../src/lib/rss.ts'
+import { buildFeed, sectorFeedPath, sectorSlug, weekOf } from '../src/lib/rss.ts'
 
 const all = (JSON.parse(readFileSync(new URL('../public/data/incidents_2026.json', import.meta.url), 'utf8')) as Dataset).incidents
 
@@ -28,4 +28,14 @@ test('text from the data is escaped', () => {
   const xml = buildFeed([r])
   assert.ok(!xml.includes('<script>') && !xml.includes('A & B'))
   assert.match(xml, /A &amp;amp; B &amp;lt;script&amp;gt;/) // escaped once for HTML, once for XML
+})
+
+test('a sector feed holds only that sector and links to itself', () => {
+  assert.equal(sectorSlug('Travel & hospitality'), 'travel-hospitality')
+  assert.equal(sectorFeedPath('Healthcare'), 'feeds/healthcare.xml')
+  const r = (organisation: string, sector: string) => ({ organisation, sector, status: 'Confirmed', attack_type: 'Ransomware', date_reported: '2026-12-15', summary: 's' }) as Incident
+  const xml = buildFeed([r('ClinicCo', 'Healthcare'), r('ShopCo', 'Retail')], undefined, 'Healthcare')
+  assert.match(xml, /<title>BreachMap AU: weekly digest: Healthcare<\/title>/)
+  assert.match(xml, /href="https:\/\/aceasif\.github\.io\/breachmap-au\/feeds\/healthcare\.xml" rel="self"/)
+  assert.ok(xml.includes('ClinicCo') && !xml.includes('ShopCo'))
 })

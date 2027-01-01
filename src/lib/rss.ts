@@ -12,8 +12,17 @@ export function weekOf(date: string): string {
   return d.toISOString().slice(0, 10)
 }
 
-/** An RSS 2.0 feed with one item per week: the incidents reported that week. Newest 12 weeks. */
-export function buildFeed(incidents: Incident[], site = SITE): string {
+/** The file name part for a sector's feed, e.g. "Travel & hospitality" -> "travel-hospitality". */
+export const sectorSlug = (sector: string) => sector.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+/** Where a sector's feed lives in the built site. */
+export const sectorFeedPath = (sector: string) => `feeds/${sectorSlug(sector)}.xml`
+
+/** An RSS 2.0 feed with one item per week: the incidents reported that week. Newest 12 weeks.
+ *  With `sector`, only that sector's incidents, and the feed is named after it. */
+export function buildFeed(incidents: Incident[], site = SITE, sector = ''): string {
+  if (sector) incidents = incidents.filter(r => r.sector === sector)
+  const self = sector ? sectorFeedPath(sector) : 'feed.xml'
   const weeks = new Map<string, Incident[]>()
   for (const r of [...incidents].sort((a, b) => b.date_reported.localeCompare(a.date_reported))) {
     const w = weekOf(r.date_reported)
@@ -32,10 +41,10 @@ export function buildFeed(incidents: Incident[], site = SITE): string {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-<title>BreachMap AU: weekly digest</title>
+<title>BreachMap AU: weekly digest${sector ? esc(`: ${sector}`) : ''}</title>
 <link>${esc(site)}</link>
-<atom:link href="${esc(site)}feed.xml" rel="self" type="application/rss+xml"/>
-<description>Cyber incidents reported against Australian organisations since 2026, grouped by the week they were reported.</description>
+<atom:link href="${esc(site + self)}" rel="self" type="application/rss+xml"/>
+<description>Cyber incidents reported against Australian organisations${sector ? esc(` in ${sector}`) : ''} since 2026, grouped by the week they were reported.</description>
 <language>en-au</language>
 ${items.join('\n')}
 </channel>
