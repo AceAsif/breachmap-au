@@ -62,10 +62,10 @@ export default function App() {
   const [place, setPlace] = useState<string | null>(null) // place key ("Perth|WA" or NAT)
   const [selId, setSelId] = useState<string | null>(null)
   const hash = useHash()
-  const [everyYear, setEveryYear] = useState<Incident[] | null>(null) // for "Am I affected?": all years, loaded when opened
+  const [everyYear, setEveryYear] = useState<Incident[] | null>(null) // for "Am I affected?" and Stats: all years, loaded when opened
 
   useEffect(() => {
-    if (hash !== '#/check' || everyYear) return
+    if ((hash !== '#/check' && hash !== '#/stats') || everyYear) return
     loadAllIncidents().then(setEveryYear).catch(e => setError(String(e.message ?? e)))
   }, [hash, everyYear])
 
@@ -122,7 +122,7 @@ export default function App() {
       {hash.startsWith('#/help') ? <main><HelpPage focus={hash.slice(7)} /></main>
         : hash.startsWith('#/groups') ? <main><GroupsPage all={all} focus={hash.slice(9)} /></main>
         : hash === '#/check' ? <main>{everyYear ? <AffectedCheck all={everyYear} /> : <p className="wrap">Loading every year…</p>}</main>
-        : hash === '#/stats' ? <main><StatsPage all={all} /></main>
+        : hash === '#/stats' ? <main><StatsPage all={all} every={everyYear} /></main>
         : hash === '#/glossary' ? <main><GlossaryPage /></main> : <main>
         <Stats all={all} />
         <Filters all={all} filters={filters} shown={list.length} onChange={change} onReset={() => change(NO_FILTERS)} />

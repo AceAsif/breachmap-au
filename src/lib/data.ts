@@ -167,6 +167,14 @@ export function statusSteps(r: Incident): { label: string; date: string }[] {
   return steps.filter(s => s.date).sort((a, b) => a.date.localeCompare(b.date))
 }
 
+/** Per sector: whole days from the newest Confirmed incident's report date to `today` (YYYY-MM-DD), fewest first. */
+export function daysSinceConfirmed(list: Incident[], today: string): [string, number][] {
+  const last = new Map<string, string>()
+  for (const r of list) if (r.status === 'Confirmed' && r.date_reported > (last.get(r.sector) ?? '')) last.set(r.sector, r.date_reported)
+  return [...last].map(([s, d]): [string, number] => [s, Math.round((Date.parse(today) - Date.parse(d)) / 864e5)])
+    .sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0]))
+}
+
 /** Incidents for the organisations a person picked, newest first. */
 export function incidentsFor(all: Incident[], picked: string[]) {
   const set = new Set(picked)
