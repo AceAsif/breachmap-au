@@ -9,6 +9,7 @@ Branch: `feature/rss-digest`
 - One item per week (weeks start on Monday), newest 12 weeks.
 - Each item is titled "Week of 7 Dec 2026: 35 new incidents" and lists every incident reported that week: organisation, status, attack type, date and summary.
 - The page head has `<link rel="alternate" type="application/rss+xml">`, so feed readers find it from the site address, and the footer has a **Weekly digest (RSS)** link.
+- One more feed per sector at `feeds/<sector>.xml` (e.g. `feeds/healthcare.xml`, `feeds/travel-hospitality.xml`), same layout, only that sector. The footer lists them under **By sector**.
 - Built from `public/data/incidents_2026.json`, so it updates on every deploy with no extra job.
 
 ## Files changed

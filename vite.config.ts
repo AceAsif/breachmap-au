@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import data2026 from './public/data/incidents_2026.json'
 import data2027 from './public/data/incidents_2027.json'
 import type { Dataset } from './src/lib/data.ts'
-import { buildFeed } from './src/lib/rss.ts'
+import { buildFeed, sectorFeedPath } from './src/lib/rss.ts'
 import { sharePage } from './src/lib/share.ts'
 
 // Every year's incidents (src/lib/data.ts YEARS), for the share pages and the feed.
@@ -22,12 +22,15 @@ const sharePages = (): Plugin => ({
   },
 })
 
-// Writes dist/feed.xml (weekly digest) at build time from the incident data.
+// Writes dist/feed.xml (weekly digest) and dist/feeds/<sector>.xml (one per sector) at build time.
 const rssFeed = (): Plugin => ({
   name: 'rss-feed',
   apply: 'build',
   generateBundle() {
     this.emitFile({ type: 'asset', fileName: 'feed.xml', source: buildFeed(incidents) })
+    for (const s of new Set(incidents.map(r => r.sector))) {
+      this.emitFile({ type: 'asset', fileName: sectorFeedPath(s), source: buildFeed(incidents, undefined, s) })
+    }
   },
 })
 
