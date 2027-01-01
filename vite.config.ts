@@ -2,14 +2,16 @@ import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import data2026 from './public/data/incidents_2026.json'
 import data2027 from './public/data/incidents_2027.json'
-import type { Dataset } from './src/lib/data.ts'
+import { type Dataset, YEARS } from './src/lib/data.ts'
 import { buildFeed } from './src/lib/rss.ts'
 import { sharePage } from './src/lib/share.ts'
 
-// Every year's incidents (src/lib/data.ts YEARS), for the share pages and the feed.
-const YEARS = [2027, 2026]
-// Add a new year's JSON import here too.
-const incidents = [data2027, data2026].flatMap(d => (d as unknown as Dataset).incidents)
+// Each year's JSON, by year. A new year in YEARS (src/lib/data.ts, the one list) needs its import here:
+// the build stops with a clear message until it has one, so no year is left out of share pages or the feed.
+const DATA: Record<number, unknown> = { 2027: data2027, 2026: data2026 }
+const missing = YEARS.filter(y => !(y in DATA))
+if (missing.length) throw new Error(`vite.config.ts: add the JSON import for ${missing.join(', ')} to DATA`)
+const incidents = YEARS.flatMap(y => (DATA[y] as Dataset).incidents)
 
 // Writes dist/i/<id>.html for every incident at build time: link-preview tags plus a redirect to the map.
 const sharePages = (): Plugin => ({
