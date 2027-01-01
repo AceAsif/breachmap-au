@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aceasif.github.io/breachmap-au/data/incidents.schema.json",
+  "title": "BreachMap AU year file (incidents_<year>.json)",
+  "type": "object",
+  "required": ["title", "coverage", "compiled", "notes", "incidents"],
+  "properties": {
+    "title": { "type": "string" },
+    "coverage": { "type": "string" },
+    "compiled": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "notes": { "type": "array", "items": { "type": "string" } },
+    "incidents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "date_reported", "month", "organisation", "sector", "sub_sector", "attack_type", "status", "state", "place", "location_basis", "lat", "lon", "affected_count", "affected_text", "threat_actor", "summary", "source_url"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9-]+$" },
+          "date_reported": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "month": { "type": "string", "pattern": "^\\d{4}-\\d{2}$" },
+          "organisation": { "type": "string", "minLength": 1 },
+          "aliases": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "sector": { "type": "string", "minLength": 1 },
+          "sub_sector": { "type": "string", "minLength": 1 },
+          "attack_type": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["Confirmed", "Claimed", "Attempted"] },
+          "state": { "enum": ["NSW", "VIC", "QLD", "WA", "SA", "TAS", "ACT", "NT", "National", "Unknown"] },
+          "place": { "type": "string" },
+          "location_basis": { "enum": ["reported", "hq", "national", "unknown"] },
+          "lat": { "type": ["number", "null"] },
+          "lon": { "type": ["number", "null"] },
+          "affected_count": { "type": ["integer", "null"] },
+          "affected_text": { "type": "string" },
+          "threat_actor": { "type": "string" },
+          "summary": { "type": "string", "minLength": 1 },
+          "source_url": { "type": "string", "pattern": "^https?://" },
+          "entry_method": { "enum": ["Stolen logins", "Vendor breach", "Misconfiguration", "Software flaw", "Phishing", "Insider"] },
+          "claimed_date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "confirmed_date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "notified_date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+        }
+      }
+    }
+  }
+}
