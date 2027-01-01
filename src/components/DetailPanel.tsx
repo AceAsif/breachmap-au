@@ -18,6 +18,13 @@ function ShareLink({ id }: { id: string }) {
   )
 }
 
+/** Prints only the open incident: the print-one class turns on the @media print rules in index.css. */
+function printIncident() {
+  document.body.classList.add('print-one')
+  addEventListener('afterprint', () => document.body.classList.remove('print-one'), { once: true })
+  print()
+}
+
 function IncidentView({ r }: { r: Incident }) {
   const link = safeUrl(r.source_url)
   const advice = adviceFor(r)
@@ -25,7 +32,7 @@ function IncidentView({ r }: { r: Incident }) {
     ? (r.state === 'National' ? 'Nationwide' : 'No place found')
     : `${r.place}, ${r.state}${r.location_basis === 'hq' ? ' (head office)' : ''}`
   return (
-    <>
+    <div className="incident">
       <span className="when">Reported {fmtDate(r.date_reported)}</span>
       <h2>{r.organisation}</h2>
       <div className="tags">
@@ -49,6 +56,7 @@ function IncidentView({ r }: { r: Incident }) {
         ? <a className="src" href={link.href} target="_blank" rel="noopener noreferrer">Read the source on {link.hostname.replace(/^www\./, '')}</a>
         : <p className="when">Source: {r.source_url}</p>}
       <ShareLink key={r.id} id={r.id} />
+      <button type="button" className="btn noprint" onClick={printIncident}>Print this incident</button>
       {advice.length > 0 && (
         <div className="todo">
           <h3>What to do now</h3>
@@ -56,7 +64,7 @@ function IncidentView({ r }: { r: Incident }) {
           <ul>{advice.map(a => <li key={a.key}><a href={`#/help/${a.key}`}>{a.label}</a></li>)}</ul>
         </div>
       )}
-    </>
+    </div>
   )
 }
 
