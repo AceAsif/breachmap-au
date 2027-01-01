@@ -8,6 +8,7 @@ import MapView, { groupPins, makeProjection, NAT, placeKey } from './components/
 import StatsPage from './components/StatsPage'
 import AffectedCheck from './components/AffectedCheck'
 import GroupsPage from './components/GroupsPage'
+import OrgPage from './components/OrgPage'
 import HelpPage from './components/HelpPage'
 import GlossaryPage from './components/GlossaryPage'
 import StyleSwitch from './components/StyleSwitch'
@@ -62,10 +63,10 @@ export default function App() {
   const [place, setPlace] = useState<string | null>(null) // place key ("Perth|WA" or NAT)
   const [selId, setSelId] = useState<string | null>(null)
   const hash = useHash()
-  const [everyYear, setEveryYear] = useState<Incident[] | null>(null) // for "Am I affected?": all years, loaded when opened
+  const [everyYear, setEveryYear] = useState<Incident[] | null>(null) // for "Am I affected?" and organisation pages: all years, loaded when opened
 
   useEffect(() => {
-    if (hash !== '#/check' || everyYear) return
+    if ((hash !== '#/check' && !hash.startsWith('#/org/')) || everyYear) return
     loadAllIncidents().then(setEveryYear).catch(e => setError(String(e.message ?? e)))
   }, [hash, everyYear])
 
@@ -121,6 +122,7 @@ export default function App() {
       </div></header>
       {hash.startsWith('#/help') ? <main><HelpPage focus={hash.slice(7)} /></main>
         : hash.startsWith('#/groups') ? <main><GroupsPage all={all} focus={hash.slice(9)} /></main>
+        : hash.startsWith('#/org/') ? <main>{everyYear ? <OrgPage all={everyYear} name={hash.slice(6)} /> : <p className="wrap">Loading every year…</p>}</main>
         : hash === '#/check' ? <main>{everyYear ? <AffectedCheck all={everyYear} /> : <p className="wrap">Loading every year…</p>}</main>
         : hash === '#/stats' ? <main><StatsPage all={all} /></main>
         : hash === '#/glossary' ? <main><GlossaryPage /></main> : <main>

@@ -28,6 +28,7 @@ function IncidentView({ r }: { r: Incident }) {
     <>
       <span className="when">Reported {fmtDate(r.date_reported)}</span>
       <h2>{r.organisation}</h2>
+      <a className="when" href={`#/org/${encodeURIComponent(r.organisation)}`}>Every incident for this organisation</a>
       <div className="tags">
         <span className={`tag st-${r.status}`}>{r.status}</span>
         <span className="tag">{r.attack_type}</span>
