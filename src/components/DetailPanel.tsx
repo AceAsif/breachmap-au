@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { shareUrl } from '../lib/share'
 import { adviceFor } from '../lib/advice'
-import { actorName, bySize, fmtDate, fmtN, hasPlace, safeUrl, statusSteps, type Incident } from '../lib/data'
+import { actorName, bySize, fmtDate, fmtN, hasPlace, safeUrl, sameGroup, statusSteps, type Incident } from '../lib/data'
 
 function ShareLink({ id }: { id: string }) {
   const [copied, setCopied] = useState(false)
@@ -18,7 +18,8 @@ function ShareLink({ id }: { id: string }) {
   )
 }
 
-function IncidentView({ r }: { r: Incident }) {
+function IncidentView({ r, all, onSelect }: { r: Incident; all: Incident[]; onSelect: (id: string) => void }) {
+  const also = sameGroup(all, r)
   const link = safeUrl(r.source_url)
   const advice = adviceFor(r)
   const where = !hasPlace(r)
@@ -49,6 +50,14 @@ function IncidentView({ r }: { r: Incident }) {
         ? <a className="src" href={link.href} target="_blank" rel="noopener noreferrer">Read the source on {link.hostname.replace(/^www\./, '')}</a>
         : <p className="when">Source: {r.source_url}</p>}
       <ShareLink key={r.id} id={r.id} />
+      {also.length > 0 && (
+        <div className="also">
+          <h3>Also hit by {actorName(r.threat_actor)}</h3>
+          <ul className="placelist">
+            {also.map(i => <li key={i.id}><button type="button" onClick={() => onSelect(i.id)}>{i.organisation}<small>{fmtDate(i.date_reported)} · {i.sector}</small></button></li>)}
+          </ul>
+        </div>
+      )}
       {advice.length > 0 && (
         <div className="todo">
           <h3>What to do now</h3>
@@ -62,12 +71,13 @@ function IncidentView({ r }: { r: Incident }) {
 
 interface Props {
   list: Incident[]
+  all: Incident[]
   place: { name: string; items: Incident[] } | null
   selected: Incident | null
   onSelect: (id: string) => void
 }
 
-export default function DetailPanel({ list, place, selected, onSelect }: Props) {
+export default function DetailPanel({ list, all, place, selected, onSelect }: Props) {
   const item = (i: Incident, sub: string, current = false) => (
     <li key={i.id}>
       <button type="button" aria-current={current || undefined} onClick={() => onSelect(i.id)}>
@@ -80,13 +90,13 @@ export default function DetailPanel({ list, place, selected, onSelect }: Props) 
     const r = items.find(i => i.id === selected?.id) ?? items[0]
     return (
       <aside className="detail" aria-live="polite">
-        {r && <IncidentView r={r} />}
+        {r && <IncidentView r={r} all={all} onSelect={onSelect} />}
         <h3>{place.name}: {items.length} incident{items.length === 1 ? '' : 's'}</h3>
         <ul className="placelist">{items.map(i => item(i, `${fmtDate(i.date_reported)} · ${i.attack_type}`, i.id === r?.id))}</ul>
       </aside>
     )
   }
-  if (selected) return <aside className="detail" aria-live="polite"><IncidentView r={selected} /></aside>
+  if (selected) return <aside className="detail" aria-live="polite"><IncidentView r={selected} all={all} onSelect={onSelect} /></aside>
   const top = bySize(list).slice(0, 5)
   return (
     <aside className="detail" aria-live="polite">
