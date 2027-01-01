@@ -1,0 +1,6 @@
+/* Colour-blind: Classic, with blue for confirmed and orange for claimed (Okabe-Ito colours, told apart with
+   any common colour blindness), and hollow pins for claimed so the status never rests on colour alone. */
+:root[data-look=colourblind]{--pin:light-dark(#0072b2,#56b4e9);--pin2:#e69f00}
+:root[data-look=colourblind] .looks button[aria-pressed=true]{color:light-dark(#fff,#000)}
+:root[data-look=colourblind] #map .pin.claim{fill-opacity:.2;stroke:var(--pin2);stroke-width:3}
+:root[data-look=colourblind] .legend i.c{background:none;box-shadow:inset 0 0 0 3px var(--pin2)}
