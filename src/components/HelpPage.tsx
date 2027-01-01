@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { ADVICE } from '../lib/advice'
+import { ISSUES_URL } from '../lib/corrections'
 
 /** "What to do now" (#/help): steps by kind of leaked data, with official help links. `focus` opens one section. */
 export default function HelpPage({ focus }: { focus: string }) {
@@ -23,6 +24,17 @@ export default function HelpPage({ focus }: { focus: string }) {
           </ul>
         </article>
       ))}
+      <article id="help-corrections" className={`card${focus === 'corrections' ? ' on' : ''}`}>
+        <h2>Found a mistake?</h2>
+        <p>Every incident comes from public news or the organisation's own notice. If something is wrong or out of date:</p>
+        <ol>
+          <li>Open the incident and tap <b>Report a correction</b>. It opens a GitHub issue with the incident's id and name filled in (you need a free GitHub account).</li>
+          <li>Say what is wrong and what it should say.</li>
+          <li>Add a public link that shows the fix: a news story or the organisation's notice. Changes are made only from public sources.</li>
+        </ol>
+        <p>Please don't post your own personal details in the issue: it is public.</p>
+        <ul className="links"><li><a href={ISSUES_URL} target="_blank" rel="noopener noreferrer">Open a new issue</a></li></ul>
+      </article>
     </section>
   )
 }

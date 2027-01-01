@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { correctionUrl } from '../lib/corrections'
 import { shareUrl } from '../lib/share'
 import { adviceFor } from '../lib/advice'
 import { actorName, bySize, fmtDate, fmtN, hasPlace, safeUrl, statusSteps, type Incident } from '../lib/data'
@@ -49,6 +50,7 @@ function IncidentView({ r }: { r: Incident }) {
         ? <a className="src" href={link.href} target="_blank" rel="noopener noreferrer">Read the source on {link.hostname.replace(/^www\./, '')}</a>
         : <p className="when">Source: {r.source_url}</p>}
       <ShareLink key={r.id} id={r.id} />
+      <p className="when"><a href={correctionUrl(r)} target="_blank" rel="noopener noreferrer">Something wrong? Report a correction</a> (<a href="#/help/corrections">how</a>)</p>
       {advice.length > 0 && (
         <div className="todo">
           <h3>What to do now</h3>
