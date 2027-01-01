@@ -128,6 +128,8 @@ Colours, fonts and effects for each style live in `src/themes/`. The pulse and s
 2. In the repository, open **Settings > Pages** and set **Source** to **GitHub Actions**.
 3. Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it at `https://<your-user>.github.io/breachmap-au/`. You can also run it by hand from the Actions tab.
 
+The site works offline after the first visit: `public/sw.js` (a service worker) saves every file the site loads and uses the saved copy only when the network fails, so online visitors always get the newest data. To drop everyone's saved copies, change `CACHE` in `public/sw.js`.
+
 ## Data notes
 
 - `date_reported` is when the incident was disclosed or first reported, not always when it happened.
