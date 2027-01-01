@@ -38,7 +38,7 @@ Plan items that turned out to be built already, or covered by another feature:
 
 - 19 (Year in review 2026): covered by #24 (?year=2026, then Stats)
 
-## Built, PR open (7)
+## Built, PR open (8)
 
 Built and tested, waiting for review. Nothing here is merged.
 
@@ -51,8 +51,9 @@ Built and tested, waiting for review. Nothing here is merged.
 | #31 | Add a Report a correction link and guide | 39 | 2027-01-01 |
 | #32 | Show other incidents by the same group on the incident panel | 45 | 2027-01-01 |
 | #33 | Add a Data leaked filter | 29 | 2027-01-01 |
+| #49 | Add an embeddable map view | 16 | 2027-01-02 |
 
-## Remaining planned (42)
+## Remaining planned (41)
 
 | Item | Feature | What it does | Size | Risk or note |
 |---|---|---|---|---|
@@ -69,7 +70,6 @@ Built and tested, waiting for review. Nothing here is merged.
 | 13 | Claim-to-confirm time | Stat: the average days from a hacker claim to the company confirming it | S | Uses the status timeline |
 | 14 | Per-sector RSS | One RSS feed per sector | S | - |
 | 15 | Monthly PDF report | A print-styled monthly summary page | M | - |
-| 16 | Embed widget | An iframe of the map for other sites | S | - |
 | 17 | Accessibility pass | Keyboard map navigation, screen-reader table, contrast | M | - |
 | 18 | Data changelog | A page listing data changes per release | S | - |
 | 20 | Schema version in JSON | Adds `schema_version` and documents it for people who reuse the data | S | - |
