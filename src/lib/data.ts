@@ -1,3 +1,4 @@
+import { adviceFor } from './advice.ts'
 export type Status = 'Confirmed' | 'Claimed' | 'Attempted'
 
 export interface Incident {
@@ -46,10 +47,12 @@ export interface Filters {
   entry: string
   month: string
   status: string
+  /** A kind of leaked data (an ADVICE key, e.g. 'id'), read from the summary like "What to do now". */
+  leaked: string
   q: string
 }
 
-export const NO_FILTERS: Filters = { state: '', sector: '', subSector: '', type: '', entry: '', month: '', status: '', q: '' }
+export const NO_FILTERS: Filters = { state: '', sector: '', subSector: '', type: '', entry: '', month: '', status: '', leaked: '', q: '' }
 
 export const STATES = ['NSW', 'VIC', 'QLD', 'WA', 'SA', 'TAS', 'ACT', 'NT', 'National', 'Unknown']
 export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -111,6 +114,7 @@ export function matches(r: Incident, f: Filters): boolean {
     && (!f.entry || r.entry_method === f.entry)
     && (!f.month || r.month === f.month)
     && (!f.status || r.status === f.status)
+    && (!f.leaked || adviceFor(r).some(a => a.key === f.leaked))
     && (!q || [r.organisation, ...(r.aliases ?? []), r.threat_actor].some(t => t.toLowerCase().includes(q)))
 }
 
