@@ -142,6 +142,14 @@ export const countBy = (list: Incident[], k: keyof Incident) => {
 /** A group's name without the "(claimed)" note, e.g. "Qilin (claimed)" -> "Qilin". */
 export const actorName = (t: string) => t.replace(/\s*\(claimed\)\s*$/i, '').trim()
 
+/** Other incidents by the same group as `r` (names compared like byActor), newest first, at most `max`. */
+export function sameGroup(all: Incident[], r: Incident, max = 5): Incident[] {
+  const name = actorName(r.threat_actor || '').toLowerCase()
+  if (!name) return []
+  return all.filter(x => x.id !== r.id && actorName(x.threat_actor || '').toLowerCase() === name)
+    .sort((a, b) => b.date_reported.localeCompare(a.date_reported)).slice(0, max)
+}
+
 /** Incidents grouped by threat actor (names compared ignoring case), biggest group first. */
 export function byActor(list: Incident[]) {
   const groups = new Map<string, { name: string; items: Incident[] }>()
