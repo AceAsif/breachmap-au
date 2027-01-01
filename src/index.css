@@ -71,6 +71,7 @@ button{font:inherit;cursor:pointer}
 .count{margin-left:auto;font-size:14px;color:var(--soft)}
 .main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;padding-block:20px}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.embed{padding:8px 12px}.embed .main{padding-block:8px}
 .mapbox{background:var(--sea);border-radius:16px;position:relative;overflow:hidden}
 #map{display:block;width:100%;height:auto}
 /* The land is stroked at double width, then a fill-only copy covers the inner half, so only the coast keeps a solid line. */
