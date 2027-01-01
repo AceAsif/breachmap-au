@@ -41,7 +41,7 @@ add the year to `YEARS` in `src/lib/data.ts`, and add its JSON import and year i
 
 Add new incidents to the file of the year they were reported in.
 
-1. Open `public/data/incidents_2026.json` and add an object to `incidents`:
+1. Open the year's file, e.g. `public/data/incidents_2027.json`, and add an object to `incidents` (the example below is a 2026 one; 2027 ids start at `AU27-001`):
 
    ```json
    {
@@ -105,8 +105,18 @@ Add new incidents to the file of the year they were reported in.
    | Transport & logistics | Aviation, Postal & freight, Road transport |
    | Travel & hospitality | Attractions, Clubs & pubs, Hotels & resorts, Travel agents |
 
-2. Add the same row to `data/incidents_2026.csv` so the two stay in step.
+2. Add the same row to the year's CSV (e.g. `data/incidents_2027.csv`) so the two stay in step.
 3. Run `npm test` and `npm run build` to check, then commit.
+
+Checklist before you commit a new incident:
+
+- [ ] The right year's files: the year of `date_reported`, not the year it happened.
+- [ ] `id` is the next free number for that year (`AU27-001`, `AU27-002`, ...).
+- [ ] Not already on the site: search the organisation's name and aliases on the map. If it is a follow-up, update the old incident instead (add a date, a count or a better summary).
+- [ ] `source_url` opens and says what the summary says. Prefer the organisation's own notice, then ABC, iTnews or Cyber Daily.
+- [ ] Only facts a source states: no guessed `threat_actor`, `entry_method`, dates or counts.
+- [ ] JSON and CSV rows match.
+- [ ] `npm test` passes (it also checks ids, dates, the glossary, and duplicates within 30 days) and `npm run build` works.
 
 ### From the news collector
 
