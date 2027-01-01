@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { type Dataset, type Incident, monthTable } from '../src/lib/data.ts'
+import { claimToConfirm, type Dataset, type Incident, monthTable } from '../src/lib/data.ts'
 
 const all = (JSON.parse(readFileSync(new URL('../public/data/incidents_2026.json', import.meta.url), 'utf8')) as Dataset).incidents
 
@@ -20,4 +20,10 @@ test('the month table counts by month and status', () => {
   assert.deepEqual([rows[2].total, rows[2].Claimed, rows[2].Confirmed], [2, 1, 1])
   assert.equal(rows[11].Claimed, 1)
   assert.equal(rows[0].total, 0)
+})
+
+test('claim-to-confirm averages only incidents with both dates in order', () => {
+  const r = (claimed_date?: string, confirmed_date?: string) => ({ claimed_date, confirmed_date }) as Incident
+  assert.deepEqual(claimToConfirm([r('2026-03-01', '2026-03-03'), r('2026-03-01', '2026-03-11'), r('2026-03-01'), r(undefined, '2026-03-05'), r('2026-03-10', '2026-03-01')]), { days: 6, n: 2 })
+  assert.equal(claimToConfirm([r('2026-03-01')]), null)
 })

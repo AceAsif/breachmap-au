@@ -1,4 +1,4 @@
-import { countBy, type Incident, monthTable, YEAR } from '../lib/data'
+import { claimToConfirm, countBy, type Incident, monthTable, YEAR } from '../lib/data'
 
 function BarList({ rows }: { rows: [string, number][] }) {
   const max = rows[0]?.[1] ?? 1
@@ -16,6 +16,7 @@ export default function StatsPage({ all }: { all: Incident[] }) {
   const months = monthTable(all)
   const pct = (n: number) => `${Math.round((n / all.length) * 100)}%`
   const status = countBy(all, 'status')
+  const gap = claimToConfirm(all)
   return (
     <section className="wrap stats">
       <h1>{YEAR} in numbers</h1>
@@ -27,6 +28,11 @@ export default function StatsPage({ all }: { all: Incident[] }) {
         </div>
         <div className="card"><h3>By sector</h3><BarList rows={countBy(all, 'sector')} /></div>
         <div className="card"><h3>By state</h3><BarList rows={countBy(all, 'state')} /></div>
+        <div className="card"><h3>From claim to confirmation</h3>
+          {gap
+            ? <p><b>{gap.days} day{gap.days === 1 ? '' : 's'}</b> on average from a hacker's claim to the organisation confirming it, over the {gap.n} incident{gap.n === 1 ? '' : 's'} with both dates.</p>
+            : <p className="when">No incident this year has both a claim date and a confirmation date yet, so there is no average.</p>}
+        </div>
       </div>
       <div className="tablewrap">
         <table>

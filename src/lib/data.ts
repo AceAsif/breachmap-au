@@ -167,6 +167,14 @@ export function statusSteps(r: Incident): { label: string; date: string }[] {
   return steps.filter(s => s.date).sort((a, b) => a.date.localeCompare(b.date))
 }
 
+/** Average whole days from a hacker's claim to the organisation confirming it, over incidents with both dates
+ *  (confirmation on or after the claim); null when there are none. */
+export function claimToConfirm(list: Incident[]): { days: number; n: number } | null {
+  const gaps = list.flatMap(r => r.claimed_date && r.confirmed_date
+    ? [(Date.parse(r.confirmed_date) - Date.parse(r.claimed_date)) / 864e5] : []).filter(d => d >= 0)
+  return gaps.length ? { days: Math.round(gaps.reduce((a, b) => a + b) / gaps.length), n: gaps.length } : null
+}
+
 /** Incidents for the organisations a person picked, newest first. */
 export function incidentsFor(all: Incident[], picked: string[]) {
   const set = new Set(picked)
