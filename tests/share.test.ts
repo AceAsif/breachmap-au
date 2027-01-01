@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import type { Dataset, Incident } from '../src/lib/data.ts'
-import { incidentFromHash, sharePage, shareUrl } from '../src/lib/share.ts'
+import { incidentFromHash, sharePage, shareUrl, sitemap } from '../src/lib/share.ts'
 
 const all = (JSON.parse(readFileSync(new URL('../public/data/incidents_2026.json', import.meta.url), 'utf8')) as Dataset).incidents
 
@@ -31,4 +31,13 @@ test('text from the data is escaped', () => {
 
 test('incident ids are safe to use as file names', () => {
   for (const r of all) assert.match(r.id, /^[A-Za-z0-9-]+$/, r.id)
+})
+
+test('the sitemap lists the map and one share page per incident', () => {
+  const xml = sitemap([...all, { id: 'X&1', date_reported: '2026-01-02' } as Incident])
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
+  assert.equal(locs.length, all.length + 2)
+  assert.equal(locs[0], 'https://aceasif.github.io/breachmap-au/')
+  assert.ok(locs.includes(shareUrl(all[0].id)))
+  assert.match(xml, /i\/X&amp;1\.html<\/loc>/)
 })
