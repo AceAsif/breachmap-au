@@ -38,7 +38,7 @@ Plan items that turned out to be built already, or covered by another feature:
 
 - 19 (Year in review 2026): covered by #24 (?year=2026, then Stats)
 
-## Built, PR open (7)
+## Built, PR open (8)
 
 Built and tested, waiting for review. Nothing here is merged.
 
@@ -51,8 +51,9 @@ Built and tested, waiting for review. Nothing here is merged.
 | #31 | Add a Report a correction link and guide | 39 | 2027-01-01 |
 | #32 | Show other incidents by the same group on the incident panel | 45 | 2027-01-01 |
 | #33 | Add a Data leaked filter | 29 | 2027-01-01 |
+| #50 | Check the data against a JSON schema in CI | 38 | 2027-01-02 |
 
-## Remaining planned (42)
+## Remaining planned (41)
 
 | Item | Feature | What it does | Size | Risk or note |
 |---|---|---|---|---|
@@ -87,7 +88,6 @@ Built and tested, waiting for review. Nothing here is merged.
 | 35 | Print one incident | A clean print view | S | - |
 | 36 | Colour-blind map | A colour-blind-friendly style | S | - |
 | 37 | Lighthouse CI | Performance and accessibility scores in CI | S | - |
-| 38 | JSON schema | The data file checked against a schema in CI | S | - |
 | 40 | More news feeds | More RSS sources for the collector | S | - |
 | 41 | Collector dedupe | Similar URLs become one candidate | S | - |
 | 42 | Review page | A local page to accept or reject candidates | M | Local only |
