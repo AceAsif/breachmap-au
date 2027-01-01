@@ -116,6 +116,16 @@ Run it locally with `python scripts/collect_news.py` (Python 3.10+, no packages 
 
 For the workflow to open pull requests, turn on **Settings > Actions > General > Allow GitHub Actions to create and approve pull requests**.
 
+## Embed the map
+
+Other sites can show the map in an `<iframe>`. `?embed` shows only the map, its side panel and a link back to the full site:
+
+```html
+<iframe src="https://aceasif.github.io/breachmap-au/?embed" title="BreachMap AU: cyber incidents in Australia" width="100%" height="720" style="border:0"></iframe>
+```
+
+Add `&year=2026` for a set year; without it the embed shows the newest year with incidents.
+
 ## Change the default map style
 
 Edit `DEFAULT_LOOK` in `src/components/StyleSwitch.tsx` (`'cyber'`, `'terrain'` or `'classic'`), and the matching `data-look` attribute on `<html>` in `index.html` so the first paint matches. A visitor's own choice is saved in `localStorage` (`bm-look`) and wins over the default.

@@ -15,6 +15,8 @@ import { incidentFromHash } from './lib/share'
 import TimelinePlayer from './components/TimelinePlayer'
 import { affectedLabel, bySize, countBy, type Dataset, type Filters as F, filterIncidents, fmtDate, type Incident, loadAllIncidents,emptyYearFallback, loadIncidents, loadJSON, MONTHS, NO_FILTERS, updateFilters, YEAR, YEARS } from './lib/data'
 
+const EMBED = new URLSearchParams(location.search).has('embed')
+
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
 function Stats({ all }: { all: Incident[] }) {
@@ -73,7 +75,10 @@ export default function App() {
     Promise.all([loadIncidents(), loadJSON<FeatureCollection>('au-states.geojson')])
       .then(([d, g]) => {
         const y = emptyYearFallback(location.search, d.incidents.length)
-        if (y) return location.replace(`?year=${y}${location.hash}`)   // a new year with no incidents yet: show the last full one
+        if (y) {   // a new year with no incidents yet: show the last full one (keeping ?embed)
+          const q = new URLSearchParams(location.search); q.set('year', String(y))
+          return location.replace(`?${q}${location.hash}`)
+        }
         setData(d); setGeo(g)
       })
       .catch(e => setError(String(e.message ?? e)))
@@ -111,6 +116,17 @@ export default function App() {
 
   if (error) return <p className="loading" role="alert">Could not load the data: {error}</p>
   if (!data || !geo || !proj) return <p className="loading">Loading incidents…</p>
+
+  // ?embed: the map and its panel only, for an <iframe> on another site (README: Embed the map).
+  if (EMBED) return (
+    <main className="embed">
+      <p className="when"><a href={`${import.meta.env.BASE_URL}?year=${YEAR}`} target="_blank" rel="noopener">BreachMap AU</a>: {all.length} cyber incidents reported in Australia in {YEAR}</p>
+      <div className="main">
+        <MapView geo={geo} proj={proj} groups={groups} list={list} selected={cluster} onPick={k => { setPlace(k); setSelId(null) }} />
+        <DetailPanel list={list} place={placeView} selected={selected} onSelect={id => { setSelId(id); if (!place) pickIncident(all.find(r => r.id === id)!) }} />
+      </div>
+    </main>
+  )
 
   return (
     <>
