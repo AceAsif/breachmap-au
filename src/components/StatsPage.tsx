@@ -1,4 +1,4 @@
-import { countBy, type Incident, monthTable, YEAR } from '../lib/data'
+import { countBy, daysSinceConfirmed, type Incident, monthTable, YEAR } from '../lib/data'
 
 function BarList({ rows }: { rows: [string, number][] }) {
   const max = rows[0]?.[1] ?? 1
@@ -12,7 +12,8 @@ function BarList({ rows }: { rows: [string, number][] }) {
 }
 
 /** Totals for the whole year, on their own page (#/stats). */
-export default function StatsPage({ all }: { all: Incident[] }) {
+export default function StatsPage({ all, every }: { all: Incident[]; every: Incident[] | null }) {
+  const today = new Date().toISOString().slice(0, 10)
   const months = monthTable(all)
   const pct = (n: number) => `${Math.round((n / all.length) * 100)}%`
   const status = countBy(all, 'status')
@@ -27,6 +28,12 @@ export default function StatsPage({ all }: { all: Incident[] }) {
         </div>
         <div className="card"><h3>By sector</h3><BarList rows={countBy(all, 'sector')} /></div>
         <div className="card"><h3>By state</h3><BarList rows={countBy(all, 'state')} /></div>
+        <div className="card"><h3>Days since the last confirmed breach</h3>
+          {every
+            ? <table><tbody>{daysSinceConfirmed(every, today).map(([s, d]) => <tr key={s}><th scope="row">{s}</th><td className="num">{d} day{d === 1 ? '' : 's'}</td></tr>)}</tbody></table>
+            : <p className="when">Loading every year…</p>}
+          <p className="when">From today, by report date, over every year of data. Only incidents the organisation confirmed count.</p>
+        </div>
       </div>
       <div className="tablewrap">
         <table>
