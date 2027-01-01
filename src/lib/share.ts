@@ -45,10 +45,11 @@ export function sharePage(r: Incident, site = SITE): string {
 
 /** sitemap.xml: the map, then every incident's share page, so search engines find each incident. */
 export function sitemap(incidents: Incident[], site = SITE): string {
-  const url = (loc: string, lastmod?: string) => `<url><loc>${esc(loc)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`
+  // No <lastmod>: the report date is not when the page last changed, and a wrong one is worse than none.
+  const url = (loc: string) => `<url><loc>${esc(loc)}</loc></url>`
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[url(site), ...incidents.map(r => url(shareUrl(r.id, site), r.date_reported))].join('\n')}
+${[url(site), ...incidents.map(r => url(shareUrl(r.id, site)))].join('\n')}
 </urlset>
 `
 }

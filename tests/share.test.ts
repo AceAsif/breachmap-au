@@ -39,5 +39,5 @@ test('the sitemap lists the map and one share page per incident', () => {
   assert.equal(locs.length, all.length + 2)
   assert.equal(locs[0], 'https://aceasif.github.io/breachmap-au/')
   assert.ok(locs.includes(shareUrl(all[0].id)))
-  assert.match(xml, /i\/X&amp;1\.html<\/loc><lastmod>2026-01-02<\/lastmod>/)
+  assert.match(xml, /i\/X&amp;1\.html<\/loc>/)
 })
