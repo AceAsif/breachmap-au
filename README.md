@@ -133,3 +133,4 @@ Colours, fonts and effects for each style live in `src/themes/`. The pulse and s
 - `date_reported` is when the incident was disclosed or first reported, not always when it happened.
 - "Claimed" means only the attackers say it happened; "Attempted" means the attack failed.
 - `affected_count` is the best single figure found, blank when none was published.
+- Each incident panel also links to the Wayback Machine copy of its source (`web.archive.org/web/<source_url>`), made from the link, not stored in the data. If no copy exists yet, the Wayback Machine offers to save one.

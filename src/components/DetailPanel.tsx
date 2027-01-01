@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { shareUrl } from '../lib/share'
 import { adviceFor } from '../lib/advice'
-import { actorName, bySize, fmtDate, fmtN, hasPlace, safeUrl, statusSteps, type Incident } from '../lib/data'
+import { actorName, archiveUrl, bySize, fmtDate, fmtN, hasPlace, safeUrl, statusSteps, type Incident } from '../lib/data'
 
 function ShareLink({ id }: { id: string }) {
   const [copied, setCopied] = useState(false)
@@ -46,7 +46,10 @@ function IncidentView({ r }: { r: Incident }) {
         {statusSteps(r).map(s => <li key={s.label}><span className="when">{fmtDate(s.date)}</span> {s.label}</li>)}
       </ol>
       {link
-        ? <a className="src" href={link.href} target="_blank" rel="noopener noreferrer">Read the source on {link.hostname.replace(/^www\./, '')}</a>
+        ? <>
+          <a className="src" href={link.href} target="_blank" rel="noopener noreferrer">Read the source on {link.hostname.replace(/^www\./, '')}</a>
+          <a className="src archived" href={archiveUrl(link)} target="_blank" rel="noopener noreferrer">Saved copy (Wayback Machine), if the source moves</a>
+        </>
         : <p className="when">Source: {r.source_url}</p>}
       <ShareLink key={r.id} id={r.id} />
       {advice.length > 0 && (
