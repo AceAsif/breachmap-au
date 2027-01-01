@@ -238,6 +238,8 @@ export const affectedLabel = (r: Incident) => (r.affected_count != null ? fmtN(r
 export const bySize = (list: Incident[]) =>
   list.filter(r => affectedValue(r) != null).sort((a, b) => affectedValue(b)! - affectedValue(a)!)
 
+/** The Wayback Machine's newest saved copy of a source (it offers to save one when it has none). */
+export const archiveUrl = (u: URL) => `https://web.archive.org/web/${u.href}`
 /** Only http(s) links are rendered as links; anything else (e.g. javascript:) is dropped. */
 export function safeUrl(u: string): URL | null {
   try {
