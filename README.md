@@ -1,6 +1,6 @@
 # BreachMap AU
 
-A static website that maps cyber incidents reported against Australian organisations in 2026. Filter by state, sector, sub-sector, attack type, month, status or name; click a pin, bar or row to read the incident and open its source. Three map styles: **Cyber** (default), **Terrain** and **Classic**.
+A static website that maps cyber incidents reported against Australian organisations in 2026. Filter by state, sector, sub-sector, attack type, month, status or name; click a pin, bar or row to read the incident and open its source. Four map styles: **Cyber** (default), **Terrain**, **Classic** and **Colour-blind** (blue and orange, with hollow pins for claimed incidents).
 
 Built with React, Vite, TypeScript and d3-geo. No server: the site reads JSON files at load time.
 
@@ -27,7 +27,7 @@ npm test           # run the tests (Node 22.18+)
 | `docs/design/mockup.html` | The design reference; open it in a browser |
 | `src/lib/data.ts` | Loading, filtering and formatting |
 | `src/components/` | `Map`, `StyleSwitch`, `Filters`, `DetailPanel`, `Charts`, `IncidentTable` |
-| `src/themes/` | `cyber.css`, `terrain.css`, `classic.css` |
+| `src/themes/` | `cyber.css`, `terrain.css`, `classic.css`, `colourblind.css` |
 | `scripts/collect_news.py` | Weekly RSS collector |
 
 ## Years
@@ -118,7 +118,7 @@ For the workflow to open pull requests, turn on **Settings > Actions > General >
 
 ## Change the default map style
 
-Edit `DEFAULT_LOOK` in `src/components/StyleSwitch.tsx` (`'cyber'`, `'terrain'` or `'classic'`), and the matching `data-look` attribute on `<html>` in `index.html` so the first paint matches. A visitor's own choice is saved in `localStorage` (`bm-look`) and wins over the default.
+Edit `DEFAULT_LOOK` in `src/components/StyleSwitch.tsx` (`'cyber'`, `'terrain'`, `'classic'` or `'colourblind'`), and the matching `data-look` attribute on `<html>` in `index.html` so the first paint matches. A visitor's own choice is saved in `localStorage` (`bm-look`) and wins over the default.
 
 Colours, fonts and effects for each style live in `src/themes/`. The pulse and scan sweep only run when the visitor has not asked for reduced motion.
 
