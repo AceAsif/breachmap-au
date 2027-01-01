@@ -183,6 +183,9 @@ export function parsePicked(raw: string | null): string[] {
   }
 }
 
+/** A saved list plus names loaded from a file: no repeats, sorted. */
+export const mergePicked = (picked: string[], loaded: string[]) => [...new Set([...picked, ...loaded])].sort()
+
 /** Incidents per month of the shown year, split by status. */
 export function monthTable(list: Incident[], year = YEAR) {
   const rows = MONTHS.map((name, i) => ({ month: monthKey(i, year), name, total: 0, Confirmed: 0, Claimed: 0, Attempted: 0 }))

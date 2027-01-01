@@ -9,6 +9,7 @@ A new page at `#/check` (menu link **Am I affected?**).
 - The right side lists every incident for the ticked organisations, newest first: date, Confirmed/Claimed, summary, people affected and the source link.
 - The list is saved in the browser's `localStorage` (key `bm-my-orgs`) only. Nothing is sent anywhere. **Clear my list** empties it.
 - If storage is blocked (private mode), the page still works for that visit.
+- **Save my list to a file** downloads `breachmap-my-list.json` (the names only). **Load a saved list** reads such a file in the browser and adds its names to the list, so a list can move to another browser or device. Anything that is not a list of names is ignored.
 
 ## Files changed
 - `src/components/AffectedCheck.tsx` (new).

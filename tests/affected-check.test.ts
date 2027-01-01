@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { type Dataset, incidentsFor, parsePicked } from '../src/lib/data.ts'
+import { type Dataset, incidentsFor, mergePicked, parsePicked } from '../src/lib/data.ts'
 
 const all = (JSON.parse(readFileSync(new URL('../public/data/incidents_2026.json', import.meta.url), 'utf8')) as Dataset).incidents
 
@@ -20,4 +20,9 @@ test('a broken or tampered saved list reads as empty', () => {
   assert.deepEqual(parsePicked('not json'), [])
   assert.deepEqual(parsePicked('{"a":1}'), [])
   assert.deepEqual(parsePicked('["Woolworths",3,null]'), ['Woolworths'])
+})
+
+test('loading a saved list adds its names without repeats', () => {
+  assert.deepEqual(mergePicked(['Optus', 'Medibank'], parsePicked('["Qantas","Optus",3]')), ['Medibank', 'Optus', 'Qantas'])
+  assert.deepEqual(mergePicked(['Optus'], parsePicked('not json')), ['Optus'])
 })
