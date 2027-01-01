@@ -124,6 +124,7 @@ export default function App() {
         : hash.startsWith('#/groups') ? <main><GroupsPage all={all} focus={hash.slice(9)} /></main>
         : hash === '#/check' ? <main>{everyYear ? <AffectedCheck all={everyYear} /> : <p className="wrap">Loading every year…</p>}</main>
         : hash.startsWith('#/state/') ? <main><SlicePage all={all} field="state" value={hash.slice(8)} /></main>
+        : hash.startsWith('#/sector/') ? <main><SlicePage all={all} field="sector" value={hash.slice(9)} /></main>
         : hash === '#/stats' ? <main><StatsPage all={all} /></main>
         : hash === '#/glossary' ? <main><GlossaryPage /></main> : <main>
         <Stats all={all} />

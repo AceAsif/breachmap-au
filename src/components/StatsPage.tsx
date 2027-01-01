@@ -26,7 +26,7 @@ export default function StatsPage({ all }: { all: Incident[] }) {
           <BarList rows={status} />
           <p className="when">{status.map(([k, v]) => `${k} ${pct(v)}`).join(' · ')}. "Claimed" means only the attackers say it happened.</p>
         </div>
-        <div className="card"><h3>By sector</h3><BarList rows={countBy(all, 'sector')} /></div>
+        <div className="card"><h3>By sector</h3><BarList rows={countBy(all, 'sector')} link={k => sliceHash('sector', k)} /></div>
         <div className="card"><h3>By state</h3><BarList rows={countBy(all, 'state')} link={k => sliceHash('state', k)} /></div>
       </div>
       <div className="tablewrap">

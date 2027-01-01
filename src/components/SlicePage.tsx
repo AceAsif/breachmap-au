@@ -3,7 +3,7 @@ import { BarList } from './StatsPage'
 
 const decode = (s: string) => { try { return decodeURIComponent(s) } catch { return s } }
 
-/** One state's (or sector's) incidents in the shown year (#/state/NSW): counts, then the list, newest first. */
+/** One state's or sector's incidents in the shown year (#/state/NSW): counts, then the list, newest first. */
 export default function SlicePage({ all, field, value }: { all: Incident[]; field: 'state' | 'sector'; value: string }) {
   const name = decode(value)
   const list = all.filter(r => r[field] === name).sort((a, b) => b.date_reported.localeCompare(a.date_reported))
