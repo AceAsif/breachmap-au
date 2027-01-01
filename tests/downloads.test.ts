@@ -18,7 +18,8 @@ test('the build copies every year CSV next to its JSON, and lists the same years
   const cfg = read('vite.config.ts')
   assert.match(cfg, /readFile\(`\$\{root\}\/data\/incidents_\$\{y\}\.csv`/)
   assert.match(cfg, /fileName: `data\/incidents_\$\{y\}\.csv`/)
-  assert.ok(cfg.includes(`const YEARS = [${YEARS.join(', ')}]`))
+  assert.match(cfg, /import \{ type Dataset, YEARS \} from '\.\/src\/lib\/data\.ts'/)   // one list of years
+  for (const y of YEARS) assert.ok(cfg.includes(`${y}: data${y}`), `vite.config.ts has no JSON import for ${y}`)
 })
 
 test('pickYear: ?year= picks a year with data, anything else gives the newest', () => {
