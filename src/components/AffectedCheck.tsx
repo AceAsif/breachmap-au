@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { fmtDate, type Incident, incidentsFor, parsePicked, safeUrl, YEAR } from '../lib/data'
+import { fmtDate, type Incident, incidentsFor, parsePicked, safeUrl, YEARS } from '../lib/data'
 
 const KEY = 'bm-my-orgs' // stays in this browser only; nothing is sent anywhere
 
@@ -7,7 +7,7 @@ function load() {
   try { return parsePicked(localStorage.getItem(KEY)) } catch { return [] }
 }
 
-/** "Am I affected?" (#/check): tick the organisations you use and see their incidents. */
+/** "Am I affected?" (#/check): tick the organisations you use and see their incidents, from every year. */
 export default function AffectedCheck({ all }: { all: Incident[] }) {
   const [picked, setPicked] = useState<string[]>(load)
   const [q, setQ] = useState('')
@@ -38,9 +38,9 @@ export default function AffectedCheck({ all }: { all: Incident[] }) {
             {orgs.map(o => (
               <li key={o}><label><input type="checkbox" checked={picked.includes(o)} onChange={() => toggle(o)} /> {o}</label></li>
             ))}
-            {!orgs.length && <li className="when">No organisation in the {YEAR} data matches "{q}".</li>}
+            {!orgs.length && <li className="when">No organisation in our data matches "{q}".</li>}
           </ul>
-          <p className="when">Only organisations on this map are listed. If yours is missing, it is not in our {YEAR} data. That does not prove it was never breached.</p>
+          <p className="when">Only organisations on this map are listed. If yours is missing, it is not in our data (from {YEARS[YEARS.length - 1]} on). That does not prove it was never breached.</p>
         </div>
         <aside className="detail" aria-live="polite">
           <h2>{picked.length ? `${hits.length} incident${hits.length === 1 ? '' : 's'} at ${picked.length} of your organisation${picked.length === 1 ? '' : 's'}` : 'Nothing ticked yet'}</h2>

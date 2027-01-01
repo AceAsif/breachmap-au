@@ -74,7 +74,7 @@ export function nextMonth(m: string, year = YEAR): string | null {
   return i >= 12 ? null : monthKey(i, year)
 }
 
-export const dataUrl = (file: string) => `${import.meta.env.BASE_URL}data/${file}`
+export const dataUrl = (file: string) => `${import.meta.env?.BASE_URL ?? '/'}data/${file}`
 
 export async function loadJSON<T>(file: string): Promise<T> {
   const res = await fetch(dataUrl(file))
@@ -89,6 +89,9 @@ export const DOWNLOADS = [
 ]
 
 export const loadIncidents = (year = YEAR) => loadJSON<Dataset>(`incidents_${year}.json`)
+
+/** Every year's incidents, newest year first (for "Am I affected?", which must not depend on the year on screen). */
+export const loadAllIncidents = async () => (await Promise.all(YEARS.map(y => loadIncidents(y)))).flatMap(d => d.incidents)
 
 export const hasPlace = (r: Incident) => r.lat != null && r.lon != null
 

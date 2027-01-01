@@ -13,7 +13,7 @@ import GlossaryPage from './components/GlossaryPage'
 import StyleSwitch from './components/StyleSwitch'
 import { incidentFromHash } from './lib/share'
 import TimelinePlayer from './components/TimelinePlayer'
-import { affectedLabel, bySize, countBy, type Dataset, type Filters as F, filterIncidents, fmtDate, type Incident, loadIncidents, loadJSON, MONTHS, NO_FILTERS, updateFilters, YEAR, YEARS } from './lib/data'
+import { affectedLabel, bySize, countBy, type Dataset, type Filters as F, filterIncidents, fmtDate, type Incident, loadAllIncidents, loadIncidents, loadJSON, MONTHS, NO_FILTERS, updateFilters, YEAR, YEARS } from './lib/data'
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
@@ -62,6 +62,12 @@ export default function App() {
   const [place, setPlace] = useState<string | null>(null) // place key ("Perth|WA" or NAT)
   const [selId, setSelId] = useState<string | null>(null)
   const hash = useHash()
+  const [everyYear, setEveryYear] = useState<Incident[] | null>(null) // for "Am I affected?": all years, loaded when opened
+
+  useEffect(() => {
+    if (hash !== '#/check' || everyYear) return
+    loadAllIncidents().then(setEveryYear).catch(e => setError(String(e.message ?? e)))
+  }, [hash, everyYear])
 
   useEffect(() => {
     Promise.all([loadIncidents(), loadJSON<FeatureCollection>('au-states.geojson')])
@@ -111,7 +117,7 @@ export default function App() {
       </div></header>
       {hash.startsWith('#/help') ? <main><HelpPage focus={hash.slice(7)} /></main>
         : hash.startsWith('#/groups') ? <main><GroupsPage all={all} focus={hash.slice(9)} /></main>
-        : hash === '#/check' ? <main><AffectedCheck all={all} /></main>
+        : hash === '#/check' ? <main>{everyYear ? <AffectedCheck all={everyYear} /> : <p className="wrap">Loading every year…</p>}</main>
         : hash === '#/stats' ? <main><StatsPage all={all} /></main>
         : hash === '#/glossary' ? <main><GlossaryPage /></main> : <main>
         <Stats all={all} />
