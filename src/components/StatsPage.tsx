@@ -1,4 +1,4 @@
-import { countBy, type Incident, monthTable } from '../lib/data'
+import { countBy, type Incident, monthTable, YEAR } from '../lib/data'
 
 function BarList({ rows }: { rows: [string, number][] }) {
   const max = rows[0]?.[1] ?? 1
@@ -18,7 +18,7 @@ export default function StatsPage({ all }: { all: Incident[] }) {
   const status = countBy(all, 'status')
   return (
     <section className="wrap stats">
-      <h1>2026 in numbers</h1>
+      <h1>{YEAR} in numbers</h1>
       <p className="lede">All {all.length} incidents, counted by month, sector, state and status. <a href="#">Back to the map</a></p>
       <div className="charts">
         <div className="card"><h3>Confirmed or only claimed</h3>
@@ -34,7 +34,7 @@ export default function StatsPage({ all }: { all: Incident[] }) {
           <thead><tr><th scope="col">Month</th><th scope="col" className="num">Incidents</th><th scope="col" className="num">Confirmed</th><th scope="col" className="num">Claimed</th><th scope="col" className="num">Attempted</th></tr></thead>
           <tbody>
             {months.map(m => (
-              <tr key={m.month}><th scope="row">{m.name} 2026</th><td className="num">{m.total}</td><td className="num">{m.Confirmed}</td><td className="num">{m.Claimed}</td><td className="num">{m.Attempted}</td></tr>
+              <tr key={m.month}><th scope="row">{m.name} {YEAR}</th><td className="num">{m.total}</td><td className="num">{m.Confirmed}</td><td className="num">{m.Claimed}</td><td className="num">{m.Attempted}</td></tr>
             ))}
           </tbody>
         </table>

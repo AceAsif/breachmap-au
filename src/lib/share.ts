@@ -15,7 +15,7 @@ export function sharePage(r: Incident, site = SITE): string {
   const title = esc(`${r.organisation}: ${r.status.toLowerCase()} cyber incident, ${fmtDate(r.date_reported)}`)
   const desc = esc(r.summary)
   const url = esc(shareUrl(r.id, site))
-  const target = `../#incident=${encodeURIComponent(r.id)}`
+  const target = `../?year=${r.date_reported.slice(0, 4)}#incident=${encodeURIComponent(r.id)}`
   return `<!doctype html>
 <html lang="en">
 <head>

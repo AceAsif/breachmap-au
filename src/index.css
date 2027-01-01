@@ -138,3 +138,7 @@ footer p{margin:0 0 8px;opacity:.85}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.pin{transition:fill-opacity .15s}}
 .rowbtn{background:none;border:0;padding:0;color:inherit;text-align:left}
+
+/* Year links under the lede */
+.hero .years { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; margin: 8px 0 0; }
+.hero .years a { text-decoration: underline; }

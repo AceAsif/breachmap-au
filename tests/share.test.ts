@@ -19,7 +19,7 @@ test('each share page has preview tags and redirects to the map', () => {
   const html = sharePage(r)
   for (const tag of ['og:title', 'og:description', 'og:url', 'og:type', 'twitter:card']) assert.match(html, new RegExp(`"${tag}"`))
   assert.match(html, /<link rel="canonical" href="https:\/\/aceasif\.github\.io\/breachmap-au\/i\/AU26-144\.html">/)
-  assert.match(html, /url=\.\.\/#incident=AU26-144"/)
+  assert.match(html, /url=\.\.\/\?year=2026#incident=AU26-144"/)   // opens the incident's own year
   assert.ok(html.includes(r.organisation))
 })
 

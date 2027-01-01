@@ -35,7 +35,7 @@ export function buildFeed(incidents: Incident[], site = SITE): string {
 <title>BreachMap AU: weekly digest</title>
 <link>${esc(site)}</link>
 <atom:link href="${esc(site)}feed.xml" rel="self" type="application/rss+xml"/>
-<description>Cyber incidents reported against Australian organisations in 2026, grouped by the week they were reported.</description>
+<description>Cyber incidents reported against Australian organisations since 2026, grouped by the week they were reported.</description>
 <language>en-au</language>
 ${items.join('\n')}
 </channel>

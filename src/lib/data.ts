@@ -54,10 +54,24 @@ export const NO_FILTERS: Filters = { state: '', sector: '', subSector: '', type:
 export const STATES = ['NSW', 'VIC', 'QLD', 'WA', 'SA', 'TAS', 'ACT', 'NT', 'National', 'Unknown']
 export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
+/** The years with a data file (public/data/incidents_<year>.json and data/incidents_<year>.csv), newest first. */
+export const YEARS = [2027, 2026]
+
+/** The year a page shows: ?year=2026 when that year has data, else the newest year. */
+export function pickYear(search: string): number {
+  const y = Number(new URLSearchParams(search).get('year'))
+  return YEARS.includes(y) ? y : YEARS[0]
+}
+
+export const YEAR = pickYear(typeof location === 'undefined' ? '' : location.search)
+
+/** 'YYYY-MM' for month index i (0 = January) of the shown year. */
+export const monthKey = (i: number, year = YEAR) => `${year}-${String(i + 1).padStart(2, '0')}`
+
 /** The month after `m` ('' counts as before January); null after December. */
-export function nextMonth(m: string): string | null {
+export function nextMonth(m: string, year = YEAR): string | null {
   const i = m ? +m.slice(5) : 0
-  return i >= 12 ? null : `2026-${String(i + 1).padStart(2, '0')}`
+  return i >= 12 ? null : monthKey(i, year)
 }
 
 export const dataUrl = (file: string) => `${import.meta.env.BASE_URL}data/${file}`
@@ -70,11 +84,11 @@ export async function loadJSON<T>(file: string): Promise<T> {
 
 /** Files for the open-data download buttons (the CSV is copied into the build by vite.config.ts). */
 export const DOWNLOADS = [
-  { label: 'Download CSV', file: 'incidents_2026.csv' },
-  { label: 'Download JSON', file: 'incidents_2026.json' },
+  { label: `Download CSV (${YEAR})`, file: `incidents_${YEAR}.csv` },
+  { label: `Download JSON (${YEAR})`, file: `incidents_${YEAR}.json` },
 ]
 
-export const loadIncidents = () => loadJSON<Dataset>('incidents_2026.json')
+export const loadIncidents = (year = YEAR) => loadJSON<Dataset>(`incidents_${year}.json`)
 
 export const hasPlace = (r: Incident) => r.lat != null && r.lon != null
 
@@ -159,9 +173,9 @@ export function parsePicked(raw: string | null): string[] {
   }
 }
 
-/** Incidents per month of 2026, split by status. */
-export function monthTable(list: Incident[]) {
-  const rows = MONTHS.map((name, i) => ({ month: `2026-${String(i + 1).padStart(2, '0')}`, name, total: 0, Confirmed: 0, Claimed: 0, Attempted: 0 }))
+/** Incidents per month of the shown year, split by status. */
+export function monthTable(list: Incident[], year = YEAR) {
+  const rows = MONTHS.map((name, i) => ({ month: monthKey(i, year), name, total: 0, Confirmed: 0, Claimed: 0, Attempted: 0 }))
   for (const r of list) {
     const row = rows[+r.month.slice(5) - 1]
     if (row) { row.total++; row[r.status]++ }
