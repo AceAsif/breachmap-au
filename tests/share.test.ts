@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import type { Dataset, Incident } from '../src/lib/data.ts'
-import { incidentFromHash, sharePage, shareUrl } from '../src/lib/share.ts'
+import { incidentFromHash, jsonLd, sharePage, shareUrl } from '../src/lib/share.ts'
 
 const all = (JSON.parse(readFileSync(new URL('../public/data/incidents_2026.json', import.meta.url), 'utf8')) as Dataset).incidents
 
@@ -31,4 +31,17 @@ test('text from the data is escaped', () => {
 
 test('incident ids are safe to use as file names', () => {
   for (const r of all) assert.match(r.id, /^[A-Za-z0-9-]+$/, r.id)
+})
+
+test('share pages carry schema.org data that text cannot break out of', () => {
+  const r = { id: 'X-2', organisation: 'Bad </script><b>', status: 'Confirmed', date_reported: '2026-03-04', summary: 's', source_url: 'javascript:alert(1)' } as Incident
+  const html = sharePage(r)
+  const ld = /<script type="application\/ld\+json">(.*)<\/script>/.exec(html)![1]
+  assert.ok(!ld.includes('<'))
+  const d = JSON.parse(ld)
+  assert.equal(d['@type'], 'Article')
+  assert.equal(d.about.name, 'Bad </script><b>')
+  assert.equal(d.url, shareUrl('X-2'))
+  assert.equal(d.isBasedOn, undefined, 'only http(s) sources')
+  assert.equal(JSON.parse(jsonLd(all[0])).isBasedOn, all[0].source_url)
 })
