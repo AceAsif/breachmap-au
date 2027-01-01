@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { shareUrl } from '../lib/share'
 import { adviceFor } from '../lib/advice'
-import { actorName, bySize, fmtDate, fmtN, hasPlace, safeUrl, statusSteps, type Incident } from '../lib/data'
+import { actorName, bySize, sliceHash, fmtDate, fmtN, hasPlace, safeUrl, statusSteps, type Incident } from '../lib/data'
 
 function ShareLink({ id }: { id: string }) {
   const [copied, setCopied] = useState(false)
@@ -24,6 +24,7 @@ function IncidentView({ r }: { r: Incident }) {
   const where = !hasPlace(r)
     ? (r.state === 'National' ? 'Nationwide' : 'No place found')
     : `${r.place}, ${r.state}${r.location_basis === 'hq' ? ' (head office)' : ''}`
+  const stateLink = <a href={sliceHash('state', r.state)}>{r.state} incidents</a>
   return (
     <>
       <span className="when">Reported {fmtDate(r.date_reported)}</span>
@@ -35,8 +36,8 @@ function IncidentView({ r }: { r: Incident }) {
       </div>
       <p>{r.summary}</p>
       <dl>
-        <dt>Where</dt><dd>{where}</dd>
-        <dt>Sector</dt><dd>{r.sector}{r.sub_sector ? ` · ${r.sub_sector}` : ''}</dd>
+        <dt>Where</dt><dd>{where} · {stateLink}</dd>
+        <dt>Sector</dt><dd><a href={sliceHash('sector', r.sector)}>{r.sector}</a>{r.sub_sector ? ` · ${r.sub_sector}` : ''}</dd>
         {r.entry_method && <><dt>How they got in</dt><dd>{r.entry_method}</dd></>}
         <dt>Affected</dt><dd>{r.affected_text || 'Not stated'}</dd>
         {r.threat_actor && <><dt>Group</dt><dd><a href={`#/groups/${encodeURIComponent(actorName(r.threat_actor))}`}>{r.threat_actor}</a></dd></>}
