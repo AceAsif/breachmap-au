@@ -103,6 +103,12 @@ Built and tested, waiting for review. Nothing here is merged.
 
 - The duplicate data check is O(n²); fine for a few hundred incidents a year.
 - The Data leaked filter reads the summary text only (the `shortcut:` in `src/lib/advice.ts`).
+- Claim-to-confirm card (#39) shows "no average yet": no incident has both a claim and a confirmation date. Add dates from the sources.
+- The Wayback Machine link (#38) does not check that a saved copy exists.
+- #39 and #41 both add a Stats card and a helper in the same spot: the second one merged needs a small conflict fix.
+- Organisation pages (#42) match the exact name only, not aliases.
+- The Cyber, Terrain and Classic styles still show status by colour only (the Colour-blind style, #45, adds hollow pins).
+- The offline cache (#48) is never trimmed (one copy per address; small).
 
 ## Improvements needed (bugs, audit findings, tech debt)
 

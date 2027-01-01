@@ -128,6 +128,10 @@ Colours, fonts and effects for each style live in `src/themes/`. The pulse and s
 2. In the repository, open **Settings > Pages** and set **Source** to **GitHub Actions**.
 3. Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it at `https://<your-user>.github.io/breachmap-au/`. You can also run it by hand from the Actions tab.
 
+## Data schema
+
+`public/data/incidents.schema.json` is a JSON Schema for the year files (also served at `https://aceasif.github.io/breachmap-au/data/incidents.schema.json` for people who reuse the data). `npm test` checks every year file against it, and the **Test** workflow runs `npm test` and `npm run build` on every pull request. A new field must be added to the schema first, or the test fails with "unknown field".
+
 ## Data notes
 
 - `date_reported` is when the incident was disclosed or first reported, not always when it happened.
