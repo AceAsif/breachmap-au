@@ -1,3 +1,4 @@
+import { ADVICE } from '../lib/advice'
 import { entryMethods, MONTHS, STATES, type Filters as F, type Incident, subSectorsOf, uniq, YEAR, monthKey } from '../lib/data'
 
 interface Props {
@@ -27,6 +28,7 @@ export default function Filters({ all, filters, shown, onChange, onReset }: Prop
       {select('fEntry', 'How they got in', 'entry', 'Any or unknown', pairs(entryMethods(all)))}
       {select('fMonth', 'Month', 'month', `All of ${YEAR}`, MONTHS.map((m, i) => [monthKey(i), `${m} ${YEAR}`]))}
       {select('fStatus', 'Status', 'status', 'All', pairs(uniq(all, 'status')))}
+      {select('fLeaked', 'Data leaked', 'leaked', 'Any', ADVICE.map(a => [a.key, a.label]))}
       <label htmlFor="fQ">Search
         <input type="search" id="fQ" placeholder="Organisation or group" value={filters.q} onChange={e => onChange({ q: e.target.value })} />
       </label>
