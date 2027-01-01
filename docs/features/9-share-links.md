@@ -5,6 +5,7 @@ Branch: `feature/share-links`
 ## What it does
 - Every incident has its own link: `https://aceasif.github.io/breachmap-au/i/<id>.html` (for example `.../i/AU26-144.html`).
 - `npm run build` writes one small page per incident to `dist/i/`. Each has Open Graph and Twitter tags (title such as "National Australia Bank: confirmed cyber incident, 9 Dec 2026", the summary as description, canonical URL), so chat apps and social sites show a preview without running JavaScript.
+- Each page also has schema.org data (JSON-LD): an `Article` about the organisation, with the news source as `isBasedOn` (http and https links only). Search engines can read it; it has no dates beyond the headline, because the data has no "published on this site" date.
 - The page then forwards at once to the map at `#incident=<id>`, which opens that incident in the side panel and scrolls to the map. A plain link is shown if forwarding is blocked.
 - The incident panel has a **Link to this incident** box with a **Copy link** button.
 - The main page now has site-level Open Graph tags too.
