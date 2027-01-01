@@ -128,6 +128,14 @@ Colours, fonts and effects for each style live in `src/themes/`. The pulse and s
 2. In the repository, open **Settings > Pages** and set **Source** to **GitHub Actions**.
 3. Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it at `https://<your-user>.github.io/breachmap-au/`. You can also run it by hand from the Actions tab.
 
+## Reuse the data
+
+Each year file (`public/data/incidents_<year>.json`, also the **Download JSON** button) starts with
+`schema_version`, now `1`. The fields are the ones listed under **Add an incident**. The version goes up
+only when a field is renamed or removed, or changes meaning. New optional fields keep the same version,
+so code that reads the data should ignore fields it does not know. When you change the version, change
+`SCHEMA_VERSION` in `src/lib/data.ts` and the number in every year file (a test checks they match).
+
 ## Data notes
 
 - `date_reported` is when the incident was disclosed or first reported, not always when it happened.

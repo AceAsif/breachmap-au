@@ -30,7 +30,11 @@ export interface Incident {
   notified_date?: string
 }
 
+/** The data file layout version. Bump it when a field is renamed or removed, or changes meaning (README: Reuse the data). */
+export const SCHEMA_VERSION = 1
+
 export interface Dataset {
+  schema_version: number
   title: string
   coverage: string
   compiled: string
