@@ -139,6 +139,9 @@ export const countBy = (list: Incident[], k: keyof Incident) => {
   return [...c.entries()].sort((a, b) => b[1] - a[1])
 }
 
+/** The hash of a one-state or one-sector page, e.g. "#/state/NSW". */
+export const sliceHash = (field: 'state' | 'sector', value: string) => `#/${field}/${encodeURIComponent(value)}`
+
 /** A group's name without the "(claimed)" note, e.g. "Qilin (claimed)" -> "Qilin". */
 export const actorName = (t: string) => t.replace(/\s*\(claimed\)\s*$/i, '').trim()
 

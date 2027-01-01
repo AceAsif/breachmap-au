@@ -1,11 +1,12 @@
-import { countBy, type Incident, monthTable, YEAR } from '../lib/data'
+import { countBy, sliceHash, type Incident, monthTable, YEAR } from '../lib/data'
 
-function BarList({ rows }: { rows: [string, number][] }) {
+/** Horizontal bars; with `link`, each label links to that value's page. */
+export function BarList({ rows, link }: { rows: [string, number][]; link?: (k: string) => string }) {
   const max = rows[0]?.[1] ?? 1
   return (
     <>
       {rows.map(([k, v]) => (
-        <div key={k} className="hb"><span>{k}</span><span className="t" style={{ width: `${(v / max) * 100}%` }} /><span className="v">{v}</span></div>
+        <div key={k} className="hb"><span>{link ? <a href={link(k)}>{k}</a> : k}</span><span className="t" style={{ width: `${(v / max) * 100}%` }} /><span className="v">{v}</span></div>
       ))}
     </>
   )
@@ -26,7 +27,7 @@ export default function StatsPage({ all }: { all: Incident[] }) {
           <p className="when">{status.map(([k, v]) => `${k} ${pct(v)}`).join(' · ')}. "Claimed" means only the attackers say it happened.</p>
         </div>
         <div className="card"><h3>By sector</h3><BarList rows={countBy(all, 'sector')} /></div>
-        <div className="card"><h3>By state</h3><BarList rows={countBy(all, 'state')} /></div>
+        <div className="card"><h3>By state</h3><BarList rows={countBy(all, 'state')} link={k => sliceHash('state', k)} /></div>
       </div>
       <div className="tablewrap">
         <table>
