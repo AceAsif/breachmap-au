@@ -13,7 +13,7 @@ import GlossaryPage from './components/GlossaryPage'
 import StyleSwitch from './components/StyleSwitch'
 import { incidentFromHash } from './lib/share'
 import TimelinePlayer from './components/TimelinePlayer'
-import { affectedLabel, bySize, countBy, type Dataset, type Filters as F, filterIncidents, fmtDate, type Incident, loadAllIncidents, loadIncidents, loadJSON, MONTHS, NO_FILTERS, updateFilters, YEAR, YEARS } from './lib/data'
+import { affectedLabel, bySize, countBy, type Dataset, type Filters as F, filterIncidents, fmtDate, type Incident, loadAllIncidents,emptyYearFallback, loadIncidents, loadJSON, MONTHS, NO_FILTERS, updateFilters, YEAR, YEARS } from './lib/data'
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
@@ -71,7 +71,11 @@ export default function App() {
 
   useEffect(() => {
     Promise.all([loadIncidents(), loadJSON<FeatureCollection>('au-states.geojson')])
-      .then(([d, g]) => { setData(d); setGeo(g) })
+      .then(([d, g]) => {
+        const y = emptyYearFallback(location.search, d.incidents.length)
+        if (y) return location.replace(`?year=${y}${location.hash}`)   // a new year with no incidents yet: show the last full one
+        setData(d); setGeo(g)
+      })
       .catch(e => setError(String(e.message ?? e)))
   }, [])
 

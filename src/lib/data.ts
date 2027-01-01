@@ -65,6 +65,13 @@ export function pickYear(search: string): number {
 
 export const YEAR = pickYear(typeof location === 'undefined' ? '' : location.search)
 
+/** The page was opened without ?year= and the shown (newest) year has no incidents yet: the newest earlier
+ *  year to open instead, else null. A ?year= typed or shared on purpose is always kept, even when empty. */
+export function emptyYearFallback(search: string, count: number, year = YEAR): number | null {
+  if (count > 0 || new URLSearchParams(search).has('year')) return null
+  return YEARS.find(y => y < year) ?? null
+}
+
 /** 'YYYY-MM' for month index i (0 = January) of the shown year. */
 export const monthKey = (i: number, year = YEAR) => `${year}-${String(i + 1).padStart(2, '0')}`
 
