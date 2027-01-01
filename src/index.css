@@ -148,3 +148,11 @@ footer p{margin:0 0 8px;opacity:.85}
 .gloss > div:first-child { border-top: 0; }
 .gloss dt { font-weight: 700; }
 .gloss dd { margin: 2px 0 0; }
+@media print{
+  body.print-one :is(header.top,footer,main>:not(.main),.main>:not(.detail),.detail>:not(.incident),.share,.noprint){display:none!important}
+  body.print-one,body.print-one .main,body.print-one aside.detail{display:block;background:#fff!important;color:#000!important;border:0;box-shadow:none!important}
+  body.print-one .detail :is(.when,a){color:#000!important}
+  body.print-one .detail a.src{display:block}
+  body.print-one .detail a.src::after{content:" (" attr(href) ")"}
+  body.print-one .detail .tag{background:none!important;border:1px solid #000;color:#000!important}
+}
