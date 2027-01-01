@@ -57,6 +57,7 @@ button{font:inherit;cursor:pointer}
 .check{padding-block:24px}
 .check .card label{font-size:14px;color:var(--soft);display:flex;flex-direction:column;gap:2px}
 .check input[type=search]{width:100%;box-sizing:border-box}
+.check .backup{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .orglist{list-style:none;padding:0;margin:10px 0;max-height:460px;overflow:auto;border-top:1px solid var(--line)}
 .orglist label{flex-direction:row!important;align-items:center;gap:10px!important;min-height:44px;color:var(--ink)!important;font-size:15px!important;border-bottom:1px solid var(--line);cursor:pointer}
 .orglist input{width:20px;height:20px;accent-color:var(--pin)}

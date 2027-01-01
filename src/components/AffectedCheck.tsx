@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { fmtDate, type Incident, incidentsFor, parsePicked, safeUrl, YEARS } from '../lib/data'
+import { useRef, useState } from 'react'
+import { fmtDate, type Incident, incidentsFor, mergePicked, parsePicked, safeUrl, YEARS } from '../lib/data'
 
 const KEY = 'bm-my-orgs' // stays in this browser only; nothing is sent anywhere
 
@@ -11,6 +11,7 @@ function load() {
 export default function AffectedCheck({ all }: { all: Incident[] }) {
   const [picked, setPicked] = useState<string[]>(load)
   const [q, setQ] = useState('')
+  const fileRef = useRef<HTMLInputElement>(null)
 
   const save = (next: string[]) => {
     setPicked(next)
@@ -45,6 +46,16 @@ export default function AffectedCheck({ all }: { all: Incident[] }) {
         <aside className="detail" aria-live="polite">
           <h2>{picked.length ? `${hits.length} incident${hits.length === 1 ? '' : 's'} at ${picked.length} of your organisation${picked.length === 1 ? '' : 's'}` : 'Nothing ticked yet'}</h2>
           {picked.length > 0 && <button type="button" className="btn" onClick={() => save([])}>Clear my list</button>}
+          <div className="backup">
+            {picked.length > 0 && <a className="btn" download="breachmap-my-list.json" href={`data:application/json,${encodeURIComponent(JSON.stringify(picked))}`}>Save my list to a file</a>}
+            <button type="button" className="btn" onClick={() => fileRef.current?.click()}>Load a saved list</button>
+            <input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={async e => {
+              const f = e.target.files?.[0]
+              e.target.value = ''
+              if (f) save(mergePicked(picked, parsePicked(await f.text())))
+            }} />
+          </div>
+          <p className="when">Use the file to move your list to another browser or device. Loading adds its names to your list.</p>
           {hits.map(r => {
             const link = safeUrl(r.source_url)
             return (
