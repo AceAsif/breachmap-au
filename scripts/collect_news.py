@@ -15,6 +15,7 @@ import html
 import json
 import re
 import sys
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -201,12 +202,22 @@ def actor_hints(c: dict, patterns: list[tuple[str, re.Pattern]]) -> list[str]:
     return [name for name, pat in patterns if pat.search(text)]
 
 
+def url_key(url: str) -> str:
+    """The same story under another address counts once: no http/https, www., tracking tags (utm_*), #part or end slash."""
+    p = urllib.parse.urlsplit(url.strip())
+    query = urllib.parse.urlencode([(k, v) for k, v in urllib.parse.parse_qsl(p.query) if not k.lower().startswith("utm_")])
+    host = p.netloc.lower().removeprefix("www.")
+    return f"{host}{p.path.rstrip('/')}" + (f"?{query}" if query else "")
+
+
 def merge(old: list[dict], new: list[dict], skip: set[str]) -> list[dict]:
-    """Keep earlier candidates (a reviewer may be part-way through), add new ones, drop ones already mapped."""
-    by_url = {c["url"]: c for c in old}
-    for c in new:
-        by_url.setdefault(c["url"], c)
-    return sorted((c for c in by_url.values() if c["url"] not in skip), key=lambda c: c["published"], reverse=True)
+    """Keep earlier candidates (a reviewer may be part-way through), add new ones, drop ones already mapped.
+    Addresses are compared by url_key(), so one story reached by two links stays one candidate."""
+    by_url = {}
+    for c in old + new:
+        by_url.setdefault(url_key(c["url"]), c)
+    skip = {url_key(u) for u in skip}
+    return sorted((c for k, c in by_url.items() if k not in skip), key=lambda c: c["published"], reverse=True)
 
 
 def main() -> int:
@@ -308,6 +319,11 @@ def self_test() -> None:
     hint = lambda t: actor_hints({"title": t, "summary": ""}, acts)
     assert hint("Qilin claims attack on clinic") == ["Qilin"]
     assert hint("Kids at play after the 2019 floods") == [], "case-sensitive, no bare numbers"
+    assert url_key("https://www.ABC.net.au/news/x/?utm_source=rss&id=2#top") == url_key("http://abc.net.au/news/x?id=2")
+    assert url_key("https://a.com/x?id=1") != url_key("https://a.com/x?id=2"), "real query parts still count"
+    c = lambda u, d="2026-12-01": {"url": u, "published": d}
+    got = merge([c("https://a.com/story")], [c("https://www.a.com/story/?utm_medium=feed"), c("https://b.com/s")], {"http://b.com/s/"})
+    assert [x["url"] for x in got] == ["https://a.com/story"], got
     print("self-test passed")
 
 
