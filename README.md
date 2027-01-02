@@ -128,6 +128,10 @@ Colours, fonts and effects for each style live in `src/themes/`. The pulse and s
 2. In the repository, open **Settings > Pages** and set **Source** to **GitHub Actions**.
 3. Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it at `https://<your-user>.github.io/breachmap-au/`. You can also run it by hand from the Actions tab.
 
+## Lighthouse scores
+
+The **Lighthouse** workflow builds the site on every pull request and runs Google Lighthouse on the map and Stats pages (settings in `lighthouserc.json`). Scores below 80 (performance) or 90 (accessibility, best practices, SEO) show as warnings; they do not block the pull request. The full reports are in the run's artifacts.
+
 ## Data notes
 
 - `date_reported` is when the incident was disclosed or first reported, not always when it happened.
