@@ -38,7 +38,7 @@ Plan items that turned out to be built already, or covered by another feature:
 
 - 19 (Year in review 2026): covered by #24 (?year=2026, then Stats)
 
-## Built, PR open (7)
+## Built, PR open (8)
 
 Built and tested, waiting for review. Nothing here is merged.
 
@@ -51,8 +51,9 @@ Built and tested, waiting for review. Nothing here is merged.
 | #31 | Add a Report a correction link and guide | 39 | 2027-01-01 |
 | #32 | Show other incidents by the same group on the incident panel | 45 | 2027-01-01 |
 | #33 | Add a Data leaked filter | 29 | 2027-01-01 |
+| #64 | Add a monthly picture for social media | 43 | 2027-01-02 |
 
-## Remaining planned (42)
+## Remaining planned (41)
 
 | Item | Feature | What it does | Size | Risk or note |
 |---|---|---|---|---|
@@ -91,7 +92,6 @@ Built and tested, waiting for review. Nothing here is merged.
 | 40 | More news feeds | More RSS sources for the collector | S | - |
 | 41 | Collector dedupe | Similar URLs become one candidate | S | - |
 | 42 | Review page | A local page to accept or reject candidates | M | Local only |
-| 43 | Monthly image | A stats picture for social media, made at build | M | - |
 | 44 | Severity score | A score from count and data type | M | Subjective: explain it |
 | 46 | Multi-year timeline | The timeline player across years | M | - |
 | 47 | Offline app | Works offline after the first visit | S | - |
