@@ -75,6 +75,9 @@ export function emptyYearFallback(search: string, count: number, year = YEAR): n
 /** 'YYYY-MM' for month index i (0 = January) of the shown year. */
 export const monthKey = (i: number, year = YEAR) => `${year}-${String(i + 1).padStart(2, '0')}`
 
+/** The next newer year with a data file, or null (YEARS is newest first). */
+export const nextYear = (year: number) => YEARS.filter(y => y > year).at(-1) ?? null
+
 /** The month after `m` ('' counts as before January); null after December. */
 export function nextMonth(m: string, year = YEAR): string | null {
   const i = m ? +m.slice(5) : 0
