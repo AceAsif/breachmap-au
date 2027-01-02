@@ -38,7 +38,7 @@ Plan items that turned out to be built already, or covered by another feature:
 
 - 19 (Year in review 2026): covered by #24 (?year=2026, then Stats)
 
-## Built, PR open (7)
+## Built, PR open (8)
 
 Built and tested, waiting for review. Nothing here is merged.
 
@@ -51,8 +51,9 @@ Built and tested, waiting for review. Nothing here is merged.
 | #31 | Add a Report a correction link and guide | 39 | 2027-01-01 |
 | #32 | Show other incidents by the same group on the incident panel | 45 | 2027-01-01 |
 | #33 | Add a Data leaked filter | 29 | 2027-01-01 |
+| #59 | Add a year vs year page | 26 | 2027-01-02 |
 
-## Remaining planned (42)
+## Remaining planned (41)
 
 | Item | Feature | What it does | Size | Risk or note |
 |---|---|---|---|---|
@@ -76,7 +77,6 @@ Built and tested, waiting for review. Nothing here is merged.
 | 23 | Per-person map | States shaded by incidents per 100,000 people | S | Population figures |
 | 24 | State pages | One page per state | S | - |
 | 25 | Sector pages | One page per sector | S | - |
-| 26 | Year vs year | Two years side by side | M | - |
 | 27 | Time to report | Days from incident to public report (new field) | M | Schema change |
 | 28 | Notification deadline | OAIC 30-day assessment info per incident | S | Legal wording: keep it general |
 | 30 | Regulator action link | A link to OAIC or ACMA action (new field) | S | Schema change |
