@@ -30,6 +30,12 @@ FEEDS = [
     {"name": "ABC News", "url": "https://www.abc.net.au/news/feed/51120/rss.xml", "needs_au": True},
     {"name": "iTnews", "url": "https://www.itnews.com.au/RSS/rss.ashx", "needs_au": False},
     {"name": "Cyber Daily", "url": "https://www.cyberdaily.au/security?format=feed&type=rss", "needs_au": False},
+    {"name": "Guardian Australia", "url": "https://www.theguardian.com/australia-news/rss", "needs_au": False},
+    {"name": "Guardian data security", "url": "https://www.theguardian.com/technology/data-computer-security/rss", "needs_au": True},
+    {"name": "SBS News", "url": "https://www.sbs.com.au/news/topic/latest/feed", "needs_au": True},
+    {"name": "InnovationAus", "url": "https://www.innovationaus.com/feed/", "needs_au": False},
+    {"name": "SecurityBrief Australia", "url": "https://securitybrief.com.au/feed", "needs_au": True},
+    {"name": "ARN", "url": "https://www.arnnet.com.au/rss/", "needs_au": True},
 ]
 
 INCIDENT_RE = re.compile(
