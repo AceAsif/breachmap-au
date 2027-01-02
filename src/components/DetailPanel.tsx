@@ -56,6 +56,15 @@ function IncidentView({ r }: { r: Incident }) {
           <ul>{advice.map(a => <li key={a.key}><a href={`#/help/${a.key}`}>{a.label}</a></li>)}</ul>
         </div>
       )}
+      <details className="todo">
+        <summary>When must people be told?</summary>
+        <p className="when">
+          Under Australia's Notifiable Data Breaches scheme, an organisation that suspects a data breach generally has 30 days
+          to assess it. If the breach is likely to cause serious harm, it must tell the people affected and the OAIC as soon as
+          practicable. Not every organisation is covered (many small businesses are not). This is general information, not legal
+          advice, and it does not say whether this organisation met its duties. <a href="https://www.oaic.gov.au/privacy/notifiable-data-breaches" target="_blank" rel="noopener noreferrer">The OAIC explains the scheme</a>.
+        </p>
+      </details>
     </>
   )
 }

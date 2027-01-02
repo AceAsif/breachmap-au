@@ -46,6 +46,7 @@ button{font:inherit;cursor:pointer}
 .help .links a,.todo a{display:inline-flex;align-items:center;min-height:44px}
 .todo{border-top:1px solid var(--line);margin-top:12px}
 .todo ul{margin:0;padding-left:18px}
+.todo summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
 .groups{padding-block:24px}
 .groups details{margin:0 0 10px;padding:0 18px}
 .groups summary{cursor:pointer;min-height:44px;display:flex;gap:12px;align-items:center;font-size:18px}
