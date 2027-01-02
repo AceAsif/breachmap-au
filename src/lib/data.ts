@@ -81,6 +81,17 @@ export function nextMonth(m: string, year = YEAR): string | null {
   return i >= 12 ? null : monthKey(i, year)
 }
 
+/** The month before `m`; January and '' go to '' (the whole year). */
+export const prevMonth = (m: string, year = YEAR) => (m && +m.slice(5) > 1 ? monthKey(+m.slice(5) - 2, year) : '')
+
+/** Map-page keyboard shortcuts: the action for a key press, or null when it is not one (or the person is typing). */
+export function shortcut(e: { key: string; ctrlKey: boolean; metaKey: boolean; altKey: boolean; target: EventTarget | null }) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return null
+  const tag = (e.target as HTMLElement | null)?.tagName
+  if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return null
+  return ({ '/': 'search', p: 'play', ',': 'prev', '.': 'next', c: 'clear' } as const)[e.key as '/'] ?? null
+}
+
 export const dataUrl = (file: string) => `${import.meta.env?.BASE_URL ?? '/'}data/${file}`
 
 export async function loadJSON<T>(file: string): Promise<T> {

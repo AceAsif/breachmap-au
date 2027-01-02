@@ -13,7 +13,7 @@ import GlossaryPage from './components/GlossaryPage'
 import StyleSwitch from './components/StyleSwitch'
 import { incidentFromHash } from './lib/share'
 import TimelinePlayer from './components/TimelinePlayer'
-import { affectedLabel, bySize, countBy, type Dataset, type Filters as F, filterIncidents, fmtDate, type Incident, loadAllIncidents,emptyYearFallback, loadIncidents, loadJSON, MONTHS, NO_FILTERS, updateFilters, YEAR, YEARS } from './lib/data'
+import { affectedLabel, bySize, countBy, type Dataset, type Filters as F, filterIncidents, fmtDate, type Incident, loadAllIncidents,emptyYearFallback, loadIncidents, loadJSON, MONTHS, NO_FILTERS, nextMonth, prevMonth, shortcut, updateFilters, YEAR, YEARS } from './lib/data'
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
@@ -92,6 +92,22 @@ export default function App() {
     return () => removeEventListener('hashchange', open)
   }, [data])
 
+  // Keyboard shortcuts on the map page (listed in the footer).
+  useEffect(() => {
+    if (hash.startsWith('#/')) return
+    const onKey = (e: KeyboardEvent) => {
+      const a = shortcut(e)
+      if (!a) return
+      e.preventDefault()
+      if (a === 'search') document.getElementById('fQ')?.focus()
+      else if (a === 'play') document.querySelector<HTMLButtonElement>('.player button')?.click()
+      else if (a === 'clear') change(NO_FILTERS)
+      else change({ month: a === 'next' ? nextMonth(filters.month) ?? filters.month : prevMonth(filters.month) })
+    }
+    addEventListener('keydown', onKey)
+    return () => removeEventListener('keydown', onKey)
+  })
+
   const all = useMemo(() => data?.incidents ?? [], [data])
   const list = useMemo(() => filterIncidents(all, filters), [all, filters])
   const monthBase = useMemo(() => filterIncidents(all, { ...filters, month: '' }), [all, filters])
@@ -139,7 +155,7 @@ export default function App() {
       </main>}
       <footer id="about"><div className="wrap">
         <div><h4>About the data</h4><p>Compiled on {fmtDate(data.compiled)} from public trackers (Ironsights, Assured, Man of Many, CyberSecurity Hunter) and news reports from ABC, SBS, iTnews and Cyber Daily. Each incident links to its source. <a href={`${import.meta.env.BASE_URL}feed.xml`}>Weekly digest (RSS)</a></p></div>
-        <div><h4>How to read it</h4><p>Dates are when the incident was reported. Pins sit at the place named in the news, or the organisation's head office when no place was given. "Claimed" means only the attackers say it happened.</p></div>
+        <div><h4>How to read it</h4><p>Keyboard on the map page: <kbd>/</kbd> search, <kbd>p</kbd> play or pause the months, <kbd>,</kbd> and <kbd>.</kbd> previous and next month, <kbd>c</kbd> clear filters.</p><p>Dates are when the incident was reported. Pins sit at the place named in the news, or the organisation's head office when no place was given. "Claimed" means only the attackers say it happened.</p></div>
         <div><h4>Map</h4><p>State boundaries from <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain). Covers {data.coverage}.</p></div>
       </div></footer>
     </>
