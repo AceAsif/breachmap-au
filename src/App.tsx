@@ -8,6 +8,7 @@ import MapView, { groupPins, makeProjection, NAT, placeKey } from './components/
 import StatsPage from './components/StatsPage'
 import AffectedCheck from './components/AffectedCheck'
 import GroupsPage from './components/GroupsPage'
+import MonthReport from './components/MonthReport'
 import HelpPage from './components/HelpPage'
 import GlossaryPage from './components/GlossaryPage'
 import StyleSwitch from './components/StyleSwitch'
@@ -122,6 +123,7 @@ export default function App() {
       {hash.startsWith('#/help') ? <main><HelpPage focus={hash.slice(7)} /></main>
         : hash.startsWith('#/groups') ? <main><GroupsPage all={all} focus={hash.slice(9)} /></main>
         : hash === '#/check' ? <main>{everyYear ? <AffectedCheck all={everyYear} /> : <p className="wrap">Loading every year…</p>}</main>
+        : hash.startsWith('#/month/') ? <main><MonthReport all={all} month={hash.slice(8)} /></main>
         : hash === '#/stats' ? <main><StatsPage all={all} /></main>
         : hash === '#/glossary' ? <main><GlossaryPage /></main> : <main>
         <Stats all={all} />

@@ -148,3 +148,9 @@ footer p{margin:0 0 8px;opacity:.85}
 .gloss > div:first-child { border-top: 0; }
 .gloss dt { font-weight: 700; }
 .gloss dd { margin: 2px 0 0; }
+/* The monthly report prints without the site header, footer or buttons. */
+@media print{
+  body:has(.report) :is(header.top,footer,.noprint){display:none!important}
+  body:has(.report),body:has(.report) .report{background:#fff!important;color:#000!important}
+  body:has(.report) .report :is(.tablewrap,th,td){color:#000!important;background:#fff!important;box-shadow:none!important}
+}
