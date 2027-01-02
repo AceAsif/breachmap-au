@@ -52,6 +52,21 @@ export interface Filters {
 export const NO_FILTERS: Filters = { state: '', sector: '', subSector: '', type: '', entry: '', month: '', status: '', q: '' }
 
 export const STATES = ['NSW', 'VIC', 'QLD', 'WA', 'SA', 'TAS', 'ACT', 'NT', 'National', 'Unknown']
+// shortcut: Australia Post's main ranges only; a few border towns (e.g. 3644 Barooga, NSW) get the neighbouring
+// state. Upgrade to a full postcode list if people report a wrong state.
+const POSTCODES: [number, number, string][] = [
+  [200, 299, 'ACT'], [800, 999, 'NT'], [1000, 2599, 'NSW'], [2600, 2618, 'ACT'], [2619, 2899, 'NSW'], [2900, 2920, 'ACT'],
+  [2921, 2999, 'NSW'], [3000, 3999, 'VIC'], [4000, 4999, 'QLD'], [5000, 5999, 'SA'], [6000, 6999, 'WA'], [7000, 7999, 'TAS'],
+  [8000, 8999, 'VIC'], [9000, 9999, 'QLD'],
+]
+
+/** The state for a 4-digit Australian postcode, or null. */
+export function stateOfPostcode(pc: string): string | null {
+  if (!/^\d{4}$/.test(pc.trim())) return null
+  const n = +pc
+  return POSTCODES.find(([a, b]) => n >= a && n <= b)?.[2] ?? null
+}
+
 export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 /** The years with a data file (public/data/incidents_<year>.json and data/incidents_<year>.csv), newest first. */
