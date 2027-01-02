@@ -8,6 +8,7 @@ import MapView, { groupPins, makeProjection, NAT, placeKey } from './components/
 import StatsPage from './components/StatsPage'
 import AffectedCheck from './components/AffectedCheck'
 import GroupsPage from './components/GroupsPage'
+import ChangesPage from './components/ChangesPage'
 import HelpPage from './components/HelpPage'
 import GlossaryPage from './components/GlossaryPage'
 import StyleSwitch from './components/StyleSwitch'
@@ -123,6 +124,7 @@ export default function App() {
         : hash.startsWith('#/groups') ? <main><GroupsPage all={all} focus={hash.slice(9)} /></main>
         : hash === '#/check' ? <main>{everyYear ? <AffectedCheck all={everyYear} /> : <p className="wrap">Loading every year…</p>}</main>
         : hash === '#/stats' ? <main><StatsPage all={all} /></main>
+        : hash === '#/changes' ? <main><ChangesPage /></main>
         : hash === '#/glossary' ? <main><GlossaryPage /></main> : <main>
         <Stats all={all} />
         <Filters all={all} filters={filters} shown={list.length} onChange={change} onReset={() => change(NO_FILTERS)} />
@@ -138,7 +140,7 @@ export default function App() {
         }} />
       </main>}
       <footer id="about"><div className="wrap">
-        <div><h4>About the data</h4><p>Compiled on {fmtDate(data.compiled)} from public trackers (Ironsights, Assured, Man of Many, CyberSecurity Hunter) and news reports from ABC, SBS, iTnews and Cyber Daily. Each incident links to its source. <a href={`${import.meta.env.BASE_URL}feed.xml`}>Weekly digest (RSS)</a></p></div>
+        <div><h4>About the data</h4><p>Compiled on {fmtDate(data.compiled)} from public trackers (Ironsights, Assured, Man of Many, CyberSecurity Hunter) and news reports from ABC, SBS, iTnews and Cyber Daily. Each incident links to its source. <a href={`${import.meta.env.BASE_URL}feed.xml`}>Weekly digest (RSS)</a> · <a href="#/changes">Data changes</a></p></div>
         <div><h4>How to read it</h4><p>Dates are when the incident was reported. Pins sit at the place named in the news, or the organisation's head office when no place was given. "Claimed" means only the attackers say it happened.</p></div>
         <div><h4>Map</h4><p>State boundaries from <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain). Covers {data.coverage}.</p></div>
       </div></footer>

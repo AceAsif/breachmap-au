@@ -106,7 +106,8 @@ Add new incidents to the file of the year they were reported in.
    | Travel & hospitality | Attractions, Clubs & pubs, Hotels & resorts, Travel agents |
 
 2. Add the same row to `data/incidents_2026.csv` so the two stay in step.
-3. Run `npm test` and `npm run build` to check, then commit.
+3. Add a line at the top of `CHANGES` in `src/lib/changelog.ts` (date, PR number, what changed, how many added and changed, the new total). It shows on the **Data changes** page, and a test fails if the total does not match the data.
+4. Run `npm test` and `npm run build` to check, then commit.
 
 ### From the news collector
 
