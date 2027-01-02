@@ -35,9 +35,10 @@ export default function IncidentTable({ list, total, selectedId, onSelect }: Pro
       </p>
       <div className="tablewrap">
         <table className="stack">
+          <caption className="sr-only">Incidents, newest first unless sorted. Pick an organisation to open it on the map.</caption>
           <thead><tr>
             {COLS.map(([k, label]) => (
-              <th key={k} className={k === 'affected_count' ? 'num' : undefined} aria-sort={sort === k ? (dir > 0 ? 'ascending' : 'descending') : undefined}>
+              <th key={k} scope="col" className={k === 'affected_count' ? 'num' : undefined} aria-sort={sort === k ? (dir > 0 ? 'ascending' : 'descending') : undefined}>
                 <button type="button" onClick={() => sortBy(k)}>{label}{sort === k ? (dir > 0 ? ' ▲' : ' ▼') : ''}</button>
               </th>
             ))}

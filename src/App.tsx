@@ -114,6 +114,7 @@ export default function App() {
 
   return (
     <>
+      {!hash.startsWith('#/') && <a className="skip" href="#list">Skip to the incident list</a>}
       <header className="top"><div className="wrap">
         <a className="logo" href="#map-view"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="14" cy="14" r="6" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="14" cy="14" r="2.5" style={{ fill: 'var(--pin)' }} /></svg>BreachMap AU</a>
         <nav aria-label="Main"><a href="#map-view">Map</a><a href="#trends">Trends</a><a href="#list">All incidents</a><a href="#/stats">Stats</a><a href="#/check">Am I affected?</a><a href="#/groups">Hacker groups</a><a href="#/help">What to do now</a><a href="#/glossary">Glossary</a><a href="#about">About the data</a></nav>

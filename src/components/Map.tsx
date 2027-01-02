@@ -67,7 +67,7 @@ export default function MapView({ geo, proj, groups, list, selected, onPick }: P
 
   return (
     <div className="mapbox">
-      <svg id="map" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Map of Australia with a pin for each place that had incidents">
+      <svg id="map" viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Map of Australia with a pin for each place that had incidents. Tab to a pin and press Enter to list its incidents.">
         <defs>
           <radialGradient id="gOcean" cx=".5" cy=".46" r=".78"><stop offset="0" stopColor="#3283b4" /><stop offset=".6" stopColor="#1b5b87" /><stop offset="1" stopColor="#0c3453" /></radialGradient>
           <linearGradient id="gEast" x1="0" x2="1"><stop offset=".68" stopColor="#3d7838" stopOpacity="0" /><stop offset=".93" stopColor="#3d7838" stopOpacity=".85" /></linearGradient>
