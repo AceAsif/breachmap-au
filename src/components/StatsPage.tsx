@@ -34,7 +34,7 @@ export default function StatsPage({ all }: { all: Incident[] }) {
           <thead><tr><th scope="col">Month</th><th scope="col" className="num">Incidents</th><th scope="col" className="num">Confirmed</th><th scope="col" className="num">Claimed</th><th scope="col" className="num">Attempted</th></tr></thead>
           <tbody>
             {months.map(m => (
-              <tr key={m.month}><th scope="row">{m.name} {YEAR}</th><td className="num">{m.total}</td><td className="num">{m.Confirmed}</td><td className="num">{m.Claimed}</td><td className="num">{m.Attempted}</td></tr>
+              <tr key={m.month}><th scope="row"><a href={`#/month/${m.month}`}>{m.name} {YEAR}</a></th><td className="num">{m.total}</td><td className="num">{m.Confirmed}</td><td className="num">{m.Claimed}</td><td className="num">{m.Attempted}</td></tr>
             ))}
           </tbody>
         </table>
