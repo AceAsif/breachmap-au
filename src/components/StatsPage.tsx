@@ -1,3 +1,4 @@
+import { latestMonth, monthCard, monthPng } from '../lib/monthImage'
 import { countBy, type Incident, monthTable, YEAR } from '../lib/data'
 
 function BarList({ rows }: { rows: [string, number][] }) {
@@ -16,10 +17,16 @@ export default function StatsPage({ all }: { all: Incident[] }) {
   const months = monthTable(all)
   const pct = (n: number) => `${Math.round((n / all.length) * 100)}%`
   const status = countBy(all, 'status')
+  const last = latestMonth(all)
+  const savePicture = () => {
+    const a = document.createElement('a')
+    a.href = monthPng(monthCard(all, last)); a.download = `breachmap-${last}.png`; a.click()
+  }
   return (
     <section className="wrap stats">
       <h1>{YEAR} in numbers</h1>
       <p className="lede">All {all.length} incidents, counted by month, sector, state and status. <a href="#">Back to the map</a></p>
+      {last && <p><button type="button" className="btn" onClick={savePicture}>Download a picture of {monthCard(all, last).title}</button> <span className="when">A square PNG for social media, made in your browser.</span></p>}
       <div className="charts">
         <div className="card"><h3>Confirmed or only claimed</h3>
           <BarList rows={status} />
