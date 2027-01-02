@@ -19,7 +19,7 @@ export default function StatsPage({ all }: { all: Incident[] }) {
   return (
     <section className="wrap stats">
       <h1>{YEAR} in numbers</h1>
-      <p className="lede">All {all.length} incidents, counted by month, sector, state and status. <a href="#">Back to the map</a></p>
+      <p className="lede">All {all.length} incidents, counted by month, sector, state and status. <a href="#/compare">Compare years</a> · <a href="#">Back to the map</a></p>
       <div className="charts">
         <div className="card"><h3>Confirmed or only claimed</h3>
           <BarList rows={status} />
