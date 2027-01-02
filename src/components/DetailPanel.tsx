@@ -65,9 +65,13 @@ interface Props {
   place: { name: string; items: Incident[] } | null
   selected: Incident | null
   onSelect: (id: string) => void
+  onClose: () => void
 }
 
-export default function DetailPanel({ list, place, selected, onSelect }: Props) {
+/** Closes the phone bottom sheet (hidden on wider screens by CSS). */
+const CloseSheet = ({ onClose }: { onClose: () => void }) => <button type="button" className="btn closesheet" onClick={onClose}>Close</button>
+
+export default function DetailPanel({ list, place, selected, onSelect, onClose }: Props) {
   const item = (i: Incident, sub: string, current = false) => (
     <li key={i.id}>
       <button type="button" aria-current={current || undefined} onClick={() => onSelect(i.id)}>
@@ -79,14 +83,15 @@ export default function DetailPanel({ list, place, selected, onSelect }: Props) 
     const items = [...place.items].sort((a, b) => b.date_reported.localeCompare(a.date_reported))
     const r = items.find(i => i.id === selected?.id) ?? items[0]
     return (
-      <aside className="detail" aria-live="polite">
+      <aside className="detail sheet" aria-live="polite">
+        <CloseSheet onClose={onClose} />
         {r && <IncidentView r={r} />}
         <h3>{place.name}: {items.length} incident{items.length === 1 ? '' : 's'}</h3>
         <ul className="placelist">{items.map(i => item(i, `${fmtDate(i.date_reported)} · ${i.attack_type}`, i.id === r?.id))}</ul>
       </aside>
     )
   }
-  if (selected) return <aside className="detail" aria-live="polite"><IncidentView r={selected} /></aside>
+  if (selected) return <aside className="detail sheet" aria-live="polite"><CloseSheet onClose={onClose} /><IncidentView r={selected} /></aside>
   const top = bySize(list).slice(0, 5)
   return (
     <aside className="detail" aria-live="polite">

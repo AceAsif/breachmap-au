@@ -129,7 +129,7 @@ export default function App() {
         <TimelinePlayer month={filters.month} onMonth={month => change({ month })} />
         <div className="wrap main">
           <MapView geo={geo} proj={proj} groups={groups} list={list} selected={cluster} onPick={k => { setPlace(k); setSelId(null) }} />
-          <DetailPanel list={list} place={placeView} selected={selected} onSelect={id => { setSelId(id); if (!place) pickIncident(all.find(r => r.id === id)!) }} />
+          <DetailPanel list={list} place={placeView} selected={selected} onSelect={id => { setSelId(id); if (!place) pickIncident(all.find(r => r.id === id)!) }} onClose={() => { setSelId(null); setPlace(null) }} />
         </div>
         <Charts list={list} monthBase={monthBase} filters={filters} onToggle={toggle} />
         <IncidentTable list={list} total={all.length} selectedId={selId} onSelect={r => {
