@@ -27,7 +27,7 @@ export default function Filters({ all, filters, shown, onChange, onReset }: Prop
       <label htmlFor="fPc">Postcode
         <input id="fPc" inputMode="numeric" maxLength={4} placeholder="e.g. 7000" value={pc} aria-describedby="fPcNote"
           onChange={e => { setPc(e.target.value); const s = stateOfPostcode(e.target.value); if (s) onChange({ state: s }) }} />
-        <small id="fPcNote" className="when" aria-live="polite">{pc.length === 4 ? (pcState ? `Shows ${pcState}` : 'Not an Australian postcode') : ' '}</small>
+        <small id="fPcNote" className="when" aria-live="polite">{pc.length === 4 ? (!pcState ? 'Not an Australian postcode' : filters.state === pcState ? `Shows ${pcState}` : ' ') : ' '}</small>
       </label>
       {select('fSector', 'Sector', 'sector', 'All sectors', pairs(uniq(all, 'sector')))}
       {select('fSubSector', 'Sub-sector', 'subSector', filters.sector ? 'All sub-sectors' : 'Pick a sector first', pairs(subSectorsOf(all, filters.sector)), !filters.sector)}
