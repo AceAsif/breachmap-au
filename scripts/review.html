@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BreachMap AU: review news candidates</title>
+<style>
+  body{font:16px/1.5 system-ui,sans-serif;margin:0 auto;max-width:900px;padding:16px;background:#f6f7f5;color:#13242e}
+  article{background:#fff;border:1px solid #d5dde0;border-radius:12px;padding:12px 16px;margin:10px 0}
+  article.keep{border-color:#1b7f3b;box-shadow:inset 4px 0 #1b7f3b}
+  article.skip{opacity:.55}
+  small{color:#46596a}
+  button,label.file{font:inherit;min-height:40px;padding:4px 12px;border-radius:8px;border:1px solid #9aa9b0;background:#fff;cursor:pointer}
+  button[aria-pressed=true]{background:#13242e;color:#fff}
+  .bar{position:sticky;top:0;background:#f6f7f5;padding:8px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+</style>
+</head>
+<body>
+<h1>Review news candidates</h1>
+<p>Open <code>data/candidates.json</code> (made by <code>scripts/collect_news.py</code>). Mark each story <b>Keep</b> or <b>Skip</b>.
+Your marks are saved in this browser only. <b>Download drafts</b> gives the kept stories as incident drafts with the known parts
+filled in (link, date, the sector guess) and the rest blank, to check against the story and paste into
+<code>public/data/incidents_&lt;year&gt;.json</code>. Nothing is sent anywhere and no file is changed.</p>
+<div class="bar">
+  <label class="file">Open candidates.json <input id="file" type="file" accept=".json,application/json"></label>
+  <button id="drafts" type="button" disabled>Download drafts</button>
+  <span id="count" aria-live="polite"></span>
+</div>
+<main id="list"></main>
+<script type="module">
+import { drafts, parseCandidates } from './review.js'
+const KEY = 'bm-review'
+let marks = {}
+try { marks = JSON.parse(localStorage.getItem(KEY) || '{}') } catch {}
+let items = []
+const el = (tag, text, attrs = {}) => Object.assign(document.createElement(tag), text == null ? {} : { textContent: text }, attrs)
+
+function render() {
+  const list = document.getElementById('list')
+  list.replaceChildren(...items.map(c => {
+    const a = el('article', null, { className: marks[c.id] || '' })
+    const h = el('h2', null)
+    h.append(/^https?:\/\//.test(c.url) ? el('a', c.title, { href: c.url, target: '_blank', rel: 'noopener noreferrer' }) : el('span', c.title))
+    a.append(h, el('small', `${c.published} · ${c.feed} · sector guess: ${c.suggested_sector || 'none'} / ${c.suggested_sub_sector || '-'}`), el('p', c.summary))
+    if (c.already_on_site?.length) a.append(el('p', `Already on the site: ${c.already_on_site.join(', ')} (usually a follow-up, not a new incident)`))
+    for (const m of ['keep', 'skip']) {
+      const b = el('button', m === 'keep' ? 'Keep' : 'Skip', { type: 'button' })
+      b.setAttribute('aria-pressed', String(marks[c.id] === m))
+      b.onclick = () => { marks[c.id] = marks[c.id] === m ? '' : m; try { localStorage.setItem(KEY, JSON.stringify(marks)) } catch {} ; render() }
+      a.append(b, ' ')
+    }
+    return a
+  }))
+  const kept = items.filter(c => marks[c.id] === 'keep').length
+  document.getElementById('count').textContent = items.length ? `${items.length} stories, ${kept} kept, ${items.filter(c => marks[c.id] === 'skip').length} skipped` : ''
+  document.getElementById('drafts').disabled = !kept
+}
+
+document.getElementById('file').onchange = async e => {
+  const f = e.target.files?.[0]
+  if (!f) return
+  try { items = parseCandidates(await f.text()) } catch (err) { alert(`Not a candidates file: ${err.message}`); items = [] }
+  render()
+}
+document.getElementById('drafts').onclick = () => {
+  const blob = new Blob([JSON.stringify(drafts(items.filter(c => marks[c.id] === 'keep')), null, 2)], { type: 'application/json' })
+  el('a', null, { href: URL.createObjectURL(blob), download: 'incident-drafts.json' }).click()
+}
+</script>
+</body>
+</html>
