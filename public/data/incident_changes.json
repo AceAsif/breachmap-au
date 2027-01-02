@@ -1,0 +1,4205 @@
+{
+ "AU26-001": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "lon"
+   ]
+  }
+ ],
+ "AU26-002": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "attack_type",
+    "date_reported",
+    "organisation"
+   ]
+  }
+ ],
+ "AU26-003": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "sector",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-004": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-005": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "place",
+    "state",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-006": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-007": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "affected_text",
+    "attack_type",
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "source_url",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-008": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-009": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "place",
+    "source_url",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-010": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "place",
+    "status"
+   ]
+  }
+ ],
+ "AU26-011": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "affected_count",
+    "attack_type",
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "month",
+    "place",
+    "source_url",
+    "state",
+    "status",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-012": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "place",
+    "source_url",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-013": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "aliases",
+    "date_reported",
+    "lat",
+    "lon",
+    "sector"
+   ]
+  }
+ ],
+ "AU26-014": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "affected_count",
+    "lat",
+    "location_basis",
+    "lon",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-015": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "attack_type",
+    "lat",
+    "lon",
+    "source_url",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-016": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "attack_type",
+    "date_reported",
+    "lat",
+    "lon",
+    "source_url",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-017": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "pr": 22,
+   "fields": [
+    "lat",
+    "lon"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "affected_count",
+    "affected_text",
+    "lat",
+    "location_basis",
+    "lon",
+    "organisation",
+    "place",
+    "state"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 1,
+   "fields": [
+    "aliases"
+   ]
+  }
+ ],
+ "AU26-018": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "aliases",
+    "attack_type",
+    "date_reported",
+    "lat",
+    "lon",
+    "organisation"
+   ]
+  }
+ ],
+ "AU26-019": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "lon",
+    "place",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-020": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "lat",
+    "lon",
+    "sector",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-021": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "place",
+    "source_url",
+    "state",
+    "status"
+   ]
+  }
+ ],
+ "AU26-022": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "place"
+   ]
+  }
+ ],
+ "AU26-023": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-024": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon"
+   ]
+  }
+ ],
+ "AU26-025": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "lat",
+    "location_basis",
+    "lon",
+    "sector"
+   ]
+  }
+ ],
+ "AU26-026": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 1,
+   "fields": [
+    "aliases"
+   ]
+  }
+ ],
+ "AU26-027": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-028": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "attack_type",
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 1,
+   "fields": [
+    "aliases"
+   ]
+  }
+ ],
+ "AU26-029": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "attack_type",
+    "lat",
+    "lon"
+   ]
+  }
+ ],
+ "AU26-030": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "source_url"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 1,
+   "fields": [
+    "aliases"
+   ]
+  }
+ ],
+ "AU26-031": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "affected_count",
+    "affected_text",
+    "attack_type",
+    "lat",
+    "lon",
+    "source_url",
+    "status",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-032": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sector",
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "month",
+    "place",
+    "sector",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-033": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "affected_count",
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-034": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "affected_text",
+    "date_reported",
+    "lat",
+    "lon",
+    "organisation"
+   ]
+  }
+ ],
+ "AU26-035": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "month"
+   ]
+  }
+ ],
+ "AU26-036": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "affected_count",
+    "affected_text",
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-037": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "aliases",
+    "attack_type",
+    "lat",
+    "location_basis",
+    "lon",
+    "source_url"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 1,
+   "fields": [
+    "aliases"
+   ]
+  }
+ ],
+ "AU26-038": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "attack_type",
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "source_url",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-039": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "place",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-040": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "affected_text",
+    "date_reported",
+    "lat"
+   ]
+  }
+ ],
+ "AU26-041": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "place"
+   ]
+  }
+ ],
+ "AU26-042": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "attack_type",
+    "lat",
+    "location_basis",
+    "lon",
+    "place",
+    "source_url",
+    "state",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-043": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "affected_count",
+    "affected_text",
+    "attack_type",
+    "date_reported",
+    "lat",
+    "lon",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-044": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon"
+   ]
+  }
+ ],
+ "AU26-045": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "attack_type",
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-046": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "attack_type",
+    "lat",
+    "location_basis",
+    "lon",
+    "place",
+    "source_url",
+    "state"
+   ]
+  }
+ ],
+ "AU26-047": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "attack_type",
+    "lat",
+    "lon",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-048": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "lat",
+    "location_basis",
+    "lon",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-049": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "aliases",
+    "date_reported",
+    "lat",
+    "lon"
+   ]
+  }
+ ],
+ "AU26-050": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "source_url",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-051": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "lat",
+    "location_basis",
+    "lon",
+    "place",
+    "sector",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-052": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "attack_type",
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "place",
+    "source_url",
+    "state",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-053": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "attack_type",
+    "lat",
+    "lon",
+    "organisation",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-054": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "attack_type",
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon"
+   ]
+  }
+ ],
+ "AU26-055": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "lat",
+    "location_basis",
+    "lon",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-056": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-057": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "month",
+    "sector",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-058": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-059": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-060": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-061": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-062": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "affected_count",
+    "affected_text",
+    "date_reported",
+    "lat",
+    "lon",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-063": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "sector",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-064": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "lat",
+    "location_basis",
+    "lon",
+    "sector",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-065": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-066": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "attack_type",
+    "lat",
+    "location_basis",
+    "lon",
+    "place",
+    "state"
+   ]
+  }
+ ],
+ "AU26-067": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "lon",
+    "organisation",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-068": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "aliases",
+    "lat",
+    "organisation",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-069": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "place",
+    "state",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-070": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "sector",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-071": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "month",
+    "sector",
+    "source_url",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-072": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "lat",
+    "location_basis",
+    "lon",
+    "place",
+    "source_url",
+    "status"
+   ]
+  }
+ ],
+ "AU26-073": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "aliases",
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "organisation",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-074": [
+  {
+   "date": "2026-12-22",
+   "pr": 8,
+   "fields": [
+    "date_reported",
+    "summary"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "lat",
+    "location_basis",
+    "lon",
+    "organisation",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-075": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "attack_type",
+    "lat",
+    "location_basis",
+    "lon"
+   ]
+  }
+ ],
+ "AU26-076": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "affected_count",
+    "affected_text",
+    "aliases",
+    "attack_type",
+    "lat",
+    "lon",
+    "organisation",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-077": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-078": [
+  {
+   "date": "2026-12-22",
+   "pr": 8,
+   "fields": [
+    "date_reported",
+    "summary"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon"
+   ]
+  }
+ ],
+ "AU26-079": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "lon",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-080": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "attack_type",
+    "lat",
+    "lon",
+    "place",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-081": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "place",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-082": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "location_basis",
+    "lon"
+   ]
+  }
+ ],
+ "AU26-083": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-084": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "organisation",
+    "sector"
+   ]
+  }
+ ],
+ "AU26-085": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "lat",
+    "location_basis",
+    "lon",
+    "source_url",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-086": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "aliases",
+    "lat",
+    "location_basis",
+    "lon",
+    "organisation"
+   ]
+  }
+ ],
+ "AU26-087": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-088": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "source_url",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-089": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-090": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "month",
+    "place",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-091": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-092": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-093": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "attack_type",
+    "lat",
+    "location_basis",
+    "lon"
+   ]
+  }
+ ],
+ "AU26-094": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-095": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-096": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "attack_type",
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "organisation",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-097": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-098": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon"
+   ]
+  }
+ ],
+ "AU26-099": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "aliases",
+    "lat",
+    "lon",
+    "organisation"
+   ]
+  }
+ ],
+ "AU26-100": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-101": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "aliases",
+    "attack_type",
+    "lat",
+    "location_basis",
+    "lon",
+    "organisation",
+    "source_url",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-102": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "aliases",
+    "attack_type",
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "organisation",
+    "place",
+    "source_url",
+    "state"
+   ]
+  }
+ ],
+ "AU26-103": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-104": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-105": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "lat",
+    "lon",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-106": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "lat",
+    "lon",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-107": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-108": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-109": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 1,
+   "fields": [
+    "aliases"
+   ]
+  }
+ ],
+ "AU26-110": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-111": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-112": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-113": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "aliases",
+    "lat",
+    "lon",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-114": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-115": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-116": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "lat",
+    "lon",
+    "organisation",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-117": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "lon",
+    "sector",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-118": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "affected_count",
+    "aliases",
+    "lat",
+    "lon",
+    "organisation",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-119": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "affected_text",
+    "aliases",
+    "lat",
+    "lon",
+    "organisation",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-120": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-121": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "lat",
+    "lon",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-122": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "lat",
+    "lon",
+    "organisation"
+   ]
+  }
+ ],
+ "AU26-123": [
+  {
+   "date": "2026-12-22",
+   "pr": 8,
+   "fields": [
+    "date_reported",
+    "source_url"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "aliases",
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-124": [
+  {
+   "date": "2026-12-22",
+   "pr": 8,
+   "fields": [
+    "date_reported"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "aliases",
+    "attack_type",
+    "date_reported",
+    "lat",
+    "lon",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-125": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "affected_count",
+    "aliases",
+    "lat",
+    "lon",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-126": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "affected_count",
+    "aliases",
+    "date_reported",
+    "lat",
+    "lon",
+    "organisation",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-127": [
+  {
+   "date": "2026-12-22",
+   "pr": 8,
+   "fields": [
+    "summary"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "affected_text",
+    "aliases",
+    "attack_type",
+    "date_reported",
+    "lat",
+    "lon",
+    "source_url",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-128": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-129": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-130": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "lon",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-131": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "aliases",
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "month",
+    "organisation",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-132": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "aliases",
+    "lat",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-133": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "affected_count",
+    "affected_text",
+    "aliases",
+    "lat",
+    "lon",
+    "organisation",
+    "source_url",
+    "threat_actor"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 1,
+   "fields": [
+    "aliases"
+   ]
+  }
+ ],
+ "AU26-134": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "lat",
+    "lon",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-135": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "affected_count",
+    "date_reported",
+    "lat",
+    "lon",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-136": [
+  {
+   "date": "2026-12-23",
+   "pr": 22,
+   "fields": [
+    "lat",
+    "lon"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "location_basis",
+    "lon",
+    "place",
+    "state",
+    "status",
+    "threat_actor"
+   ]
+  }
+ ],
+ "AU26-137": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "aliases",
+    "date_reported",
+    "lat",
+    "lon",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-138": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "aliases",
+    "date_reported",
+    "lat",
+    "lon",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-139": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "lon",
+    "status"
+   ]
+  }
+ ],
+ "AU26-140": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "lon",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-141": [
+  {
+   "date": "2026-12-22",
+   "pr": 8,
+   "fields": [
+    "affected_count",
+    "source_url"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "affected_count",
+    "affected_text",
+    "lat",
+    "lon",
+    "source_url"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 1,
+   "fields": [
+    "aliases"
+   ]
+  }
+ ],
+ "AU26-142": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "aliases",
+    "lat",
+    "lon"
+   ]
+  }
+ ],
+ "AU26-143": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "lat",
+    "lon"
+   ]
+  }
+ ],
+ "AU26-144": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "lat",
+    "lon",
+    "source_url"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 1,
+   "fields": [
+    "aliases"
+   ]
+  }
+ ],
+ "AU26-145": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-146": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "attack_type",
+    "lat",
+    "lon",
+    "sector",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-147": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "affected_text",
+    "aliases",
+    "lat",
+    "lon",
+    "organisation",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-148": [
+  {
+   "date": "2026-12-22",
+   "pr": 8,
+   "fields": [
+    "source_url",
+    "summary"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "affected_text",
+    "aliases",
+    "lat",
+    "lon",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-149": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-150": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-151": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-152": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "aliases",
+    "lat",
+    "lon",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-153": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-154": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "affected_count",
+    "affected_text",
+    "aliases",
+    "lat",
+    "location_basis",
+    "lon",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-155": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "aliases",
+    "date_reported",
+    "lat",
+    "lon",
+    "organisation",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-156": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "affected_count",
+    "affected_text",
+    "date_reported",
+    "lat",
+    "location_basis"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 1,
+   "fields": [
+    "aliases"
+   ]
+  }
+ ],
+ "AU26-157": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "aliases",
+    "lat",
+    "lon"
+   ]
+  }
+ ],
+ "AU26-158": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "date_reported",
+    "lat",
+    "lon"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 1,
+   "fields": [
+    "aliases"
+   ]
+  }
+ ],
+ "AU26-159": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-160": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-161": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "aliases",
+    "date_reported",
+    "lat",
+    "lon",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-162": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 1,
+   "fields": [
+    "aliases"
+   ]
+  }
+ ],
+ "AU26-163": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "affected_text",
+    "aliases",
+    "attack_type",
+    "lat",
+    "lon",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-164": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "affected_text",
+    "aliases",
+    "lat",
+    "lon",
+    "organisation"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 1,
+   "fields": [
+    "aliases"
+   ]
+  }
+ ],
+ "AU26-165": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "pr": 3,
+   "fields": [
+    "aliases",
+    "lat",
+    "location_basis",
+    "lon",
+    "organisation",
+    "source_url"
+   ]
+  }
+ ],
+ "AU26-166": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-167": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-168": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-169": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-170": [
+  {
+   "date": "2026-12-23",
+   "pr": 13,
+   "fields": [
+    "claimed_date"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-171": [
+  {
+   "date": "2026-12-23",
+   "pr": 13,
+   "fields": [
+    "claimed_date"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-172": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-173": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-174": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-175": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-176": [
+  {
+   "date": "2026-12-23",
+   "pr": 13,
+   "fields": [
+    "claimed_date"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-177": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-178": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-179": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-180": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-181": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "pr": 13,
+   "fields": [
+    "confirmed_date"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-182": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-183": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-184": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-185": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-186": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-187": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-188": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-189": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-190": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-191": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-192": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-193": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-194": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-195": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-196": [
+  {
+   "date": "2026-12-23",
+   "pr": 13,
+   "fields": [
+    "claimed_date"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-197": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-198": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-199": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-200": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-201": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-202": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-203": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-204": [
+  {
+   "date": "2026-12-23",
+   "pr": 13,
+   "fields": [
+    "claimed_date"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-205": [
+  {
+   "date": "2026-12-23",
+   "pr": 13,
+   "fields": [
+    "claimed_date"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-206": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-207": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-208": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-209": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-210": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-211": [
+  {
+   "date": "2026-12-23",
+   "pr": 22,
+   "fields": [
+    "lat",
+    "lon"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-212": [
+  {
+   "date": "2026-12-23",
+   "pr": 22,
+   "fields": [
+    "lat",
+    "lon"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-213": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-214": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-215": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-216": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-217": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-218": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-219": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-220": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-221": [
+  {
+   "date": "2026-12-23",
+   "pr": 13,
+   "fields": [
+    "claimed_date"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-222": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-223": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-224": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-225": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-226": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-227": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-228": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-229": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-230": [
+  {
+   "date": "2026-12-23",
+   "pr": 13,
+   "fields": [
+    "claimed_date"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-231": [
+  {
+   "date": "2026-12-23",
+   "pr": 13,
+   "fields": [
+    "claimed_date"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-232": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-233": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-234": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-235": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-236": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-237": [
+  {
+   "date": "2026-12-23",
+   "pr": 13,
+   "fields": [
+    "claimed_date"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-238": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-239": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-240": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-241": [
+  {
+   "date": "2026-12-24",
+   "pr": 15,
+   "fields": [
+    "entry_method"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-242": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-243": [
+  {
+   "date": "2026-12-16",
+   "pr": 7,
+   "fields": [
+    "sub_sector"
+   ]
+  }
+ ],
+ "AU26-245": [
+  {
+   "date": "2026-12-23",
+   "pr": 22,
+   "fields": [
+    "lat",
+    "lon"
+   ]
+  }
+ ],
+ "AU26-246": [
+  {
+   "date": "2026-12-23",
+   "pr": 22,
+   "fields": [
+    "lat",
+    "lon"
+   ]
+  }
+ ]
+}

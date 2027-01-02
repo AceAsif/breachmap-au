@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { shareUrl } from '../lib/share'
 import { adviceFor } from '../lib/advice'
-import { actorName, bySize, fmtDate, fmtN, hasPlace, safeUrl, statusSteps, type Incident } from '../lib/data'
+import { actorName, bySize, fmtDate, fmtN, hasPlace, loadJSON, safeUrl, statusSteps, type Incident } from '../lib/data'
 
 function ShareLink({ id }: { id: string }) {
   const [copied, setCopied] = useState(false)
@@ -15,6 +15,31 @@ function ShareLink({ id }: { id: string }) {
         <button type="button" className="btn" onClick={copy}>{copied ? 'Copied' : 'Copy link'}</button>
       </div>
     </div>
+  )
+}
+
+type ChangeLog = Record<string, { date: string; pr: number | null; fields: string[] }[]>
+let changeLog: Promise<ChangeLog> | null = null // loaded once, the first time an incident is opened
+
+/** The merged changes to one incident (public/data/incident_changes.json, made by scripts/incident_changes.py). */
+function Changes({ id }: { id: string }) {
+  const [log, setLog] = useState<ChangeLog | null>(null)
+  useEffect(() => {
+    (changeLog ??= loadJSON<ChangeLog>('incident_changes.json').catch(() => ({}))).then(setLog)
+  }, [])
+  const list = log?.[id] ?? []
+  if (!list.length) return null
+  return (
+    <details className="todo">
+      <summary>Changes to this entry ({list.length})</summary>
+      <ul>
+        {list.map(c => (
+          <li key={`${c.date}-${c.pr}`} className="when">
+            {fmtDate(c.date)}{c.pr && <> (<a href={`https://github.com/AceAsif/breachmap-au/pull/${c.pr}`}>#{c.pr}</a>)</>}: {c.fields.map(f => f.replace(/_/g, ' ')).join(', ')}
+          </li>
+        ))}
+      </ul>
+    </details>
   )
 }
 
@@ -49,6 +74,7 @@ function IncidentView({ r }: { r: Incident }) {
         ? <a className="src" href={link.href} target="_blank" rel="noopener noreferrer">Read the source on {link.hostname.replace(/^www\./, '')}</a>
         : <p className="when">Source: {r.source_url}</p>}
       <ShareLink key={r.id} id={r.id} />
+      <Changes id={r.id} />
       {advice.length > 0 && (
         <div className="todo">
           <h3>What to do now</h3>
